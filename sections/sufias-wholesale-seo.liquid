@@ -1,6 +1,6 @@
 {%- comment -%}
   Public part of the wholesale page: what Google and first-time visitors see without logging in.
-  Wholesale prices stay hidden; designs link to their retail pages.
+  Every design links to its product page, where buyers pick colours, add to cart and check out (no login).
 {%- endcomment -%}
 {{ 'sufias-wholesale.css' | asset_url | stylesheet_tag }}
 <section class="sw wseo" aria-labelledby="wseo-h">
@@ -33,7 +33,7 @@
                 <span class="wseo-card__title">{{ p.title | escape }}</span>
                 <span class="wseo-card__price">{% render 'sufias-wholesale-price', product: p %}</span>
                 <span class="wseo-card__meta">{{ p.variants.size }} colour{% if p.variants.size != 1 %}s{% endif %}</span>
-                <span class="wseo-card__btn">Choose colours</span>
+                <span class="wseo-card__btn">Choose colours &amp; order</span>
               </a>
             </li>
           {%- endfor -%}

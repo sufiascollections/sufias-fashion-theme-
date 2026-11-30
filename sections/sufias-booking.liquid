@@ -1,5 +1,5 @@
 {{ 'sufias-wholesale.css' | asset_url | stylesheet_tag }}
-<section class="sw" data-wholesale{% if customer %} data-customer="{{ customer.id }}"{% endif %}>
+<section class="sw">
   {%- comment -%}
     Banner: heading on the left, a floating fan of three suit photos on the right. Photos chosen in the theme editor
     are used first; otherwise the newest wholesale designs, one per colour family (no abayas, no coming-soon).
@@ -9,11 +9,10 @@
       <div class="sw-hero__text">
         <p class="sw-kicker">Sufias Fashion · Wholesale</p>
         <h1 class="sw-hero__title">Wholesale <span class="sw-hero__shine">embroidered</span> suits</h1>
-        <p class="sw-hero__lead">Open to everyone. Browse every design with its wholesale price, pick colours and order from 12 suits in total, mixing any designs.</p>
+        <p class="sw-hero__lead">Open to everyone, no login needed. Pick a design, choose colours, add to cart and check out. Min. 12 suits per order, mix any designs.</p>
         <nav class="sw-hero__actions" aria-label="Wholesale account">
-          <a class="sw-btn sw-btn--primary" href="{% if customer %}#wholesale-designs{% else %}#designs{% endif %}">Browse designs</a>
+          <a class="sw-btn sw-btn--primary" href="#designs">Browse designs</a>
           <a class="sw-btn sw-btn--ghost-light" href="/pages/sell">Sell with us</a>
-          {% if customer %}<button type="button" class="sw-btn sw-btn--ghost-light" data-wholesale-lock hidden>Lock</button>{% endif %}
         </nav>
       </div>
       <div class="sw-hero__fan" aria-hidden="true">
@@ -107,129 +106,6 @@
 
   {%- render 'sufias-coming-soon' -%}
 
-  {% unless customer %}
-  <div class="sw-gate sw-wrap" data-wholesale-signin>
-    <div class="sw-card sw-gate__card">
-      <h2 class="sw-h2">Continue your order</h2>
-      <p class="sw-muted">Log in with your email to continue. Your selected design, colours and quantities will be kept for your order.</p>
-      <a class="sw-btn sw-btn--primary sw-btn--block" data-wholesale-signin-link href="{{ routes.storefront_login_url | escape }}">Log in to continue order</a>
-      <p class="sw-status" data-wholesale-signin-status role="status" aria-live="polite"></p>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var link=document.querySelector('[data-wholesale-signin-link]');
-    if(!link)return;
-    var login=new URL(link.href,location.origin);
-    login.searchParams.set('return_to',location.pathname+location.search);
-    link.href=login.href;
-    if(new URLSearchParams(location.search).has('design')){
-      document.querySelector('[data-wholesale-signin-status]').textContent='Your design selection is ready. Log in to review quantities and continue to payment.';
-      document.querySelector('[data-wholesale-signin]').scrollIntoView({block:'center'});
-    }
-  })();
-  </script>
-  {% endunless %}
-  {%- if customer -%}<div class="sw-gate sw-wrap" data-wholesale-gate>
-    <div class="sw-card sw-gate__card">
-      {% if customer %}
-        <p class="sw-gate__hello">Assalam o Alaikum, {{ customer.first_name | default: customer.name | escape }}</p>
-        <p class="sw-status" data-wholesale-status role="status" aria-live="polite">Checking wholesale access…</p>
-        <form class="sw-form" data-wholesale-apply method="post" action="#" hidden>
-          <h2 class="sw-h2">Open your wholesale account</h2>
-          <p class="sw-muted">Fill this once. Your wholesale account opens straight away, no waiting.</p>
-          <label class="sw-field"><span>Your name</span><input name="name" value="{{ customer.name | escape }}" maxlength="150" autocomplete="name" required></label>
-          <label class="sw-field"><span>Business / shop name</span><input name="business" maxlength="200" minlength="2" autocomplete="organization" required></label>
-          <label class="sw-field"><span>Phone / WhatsApp</span><input name="phone" type="tel" value="{{ customer.phone | escape }}" maxlength="40" minlength="6" autocomplete="tel" required></label>
-          <button class="sw-btn sw-btn--primary sw-btn--block" type="submit">Open wholesale account</button>
-        </form>
-        <form class="sw-form" data-wholesale-unlock method="post" action="#" hidden>
-          <h2 class="sw-h2">Enter your monthly PIN</h2>
-          <p class="sw-muted">Enter your PIN once — wholesale and your ledger stay open on this device for one month from today.</p>
-          <label class="sw-field"><span>PIN</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="current-password" required></label>
-          <button class="sw-btn sw-btn--primary sw-btn--block" type="submit">Unlock wholesale</button>
-          <a class="sw-link" href="/pages/ledger">Forgot PIN?</a>
-        </form>
-      {% endif %}
-    </div>
-  </div>{%- endif -%}
-
-  {% if customer %}
-  <div class="sw-content" data-wholesale-content hidden>
-    <div class="sw-toolbar">
-      <div class="sw-wrap sw-toolbar__inner">
-        <label class="sw-search"><span class="sw-visually-hidden">Search designs</span><input type="search" placeholder="Search designs" data-wholesale-search autocomplete="off"></label>
-        <p class="sw-toolbar__meta" data-wholesale-unlocked></p>
-        <a class="sw-btn sw-btn--primary sw-toolbar__bag" href="#wholesale-bag">Your order <span class="sw-badge" data-wholesale-count>0</span></a>
-      </div>
-    </div>
-
-    <section class="sw-section sw-section--dark" data-upcoming-section hidden>
-      <div class="sw-wrap">
-        <div class="sw-section__head"><div><p class="sw-kicker">The next drops</p><h2 class="sw-h2">Coming soon</h2></div></div>
-        <div class="sw-grid" data-wholesale-upcoming></div>
-      </div>
-    </section>
-
-    <section class="sw-section" id="wholesale-designs">
-      <div class="sw-wrap">
-        <div class="sw-section__head">
-          <div><p class="sw-kicker">Available now</p><h2 class="sw-h2">Wholesale designs</h2></div>
-          <p class="sw-muted">Tap a design to see full details and order by colour. Minimum <strong data-wholesale-min>12</strong> suits per order. Mix any designs and colours.</p>
-        </div>
-        <div class="sw-grid" data-wholesale-products></div>
-      </div>
-    </section>
-
-    <section class="sw-section sw-section--soft" id="wholesale-bag">
-      <div class="sw-wrap sw-bag">
-        <div>
-          <p class="sw-kicker">Your order</p>
-          <h2 class="sw-h2">Bulk order</h2>
-          <p class="sw-muted">Place your order, then add your shipping address at checkout and choose how to pay.</p>
-          <ul class="sw-terms">
-            <li><strong>Payment:</strong> pay in advance by bank transfer, or choose cash on delivery (COD) and pay when the parcel arrives.</li>
-            <li><strong>Shipping:</strong> we ship with PostEx and send you the tracking number. <a href="https://postex.pk/tracking" target="_blank" rel="noopener">Track your parcel</a></li>
-            <li><strong>Returns:</strong> within 3 days of delivery, only if the suit is not worn or damaged. Return costs are paid by the owner of the goods.</li>
-          </ul>
-        </div>
-        <div class="sw-card sw-bag__card">
-          <div data-wholesale-bag></div>
-          <label class="sw-field"><span>Notes for Sufias (optional)</span><textarea data-wholesale-note maxlength="1000" rows="3" placeholder="Delivery city, packing, timing…"></textarea></label>
-          <button class="sw-btn sw-btn--primary sw-btn--block" type="button" data-wholesale-submit>Place order &amp; pay</button>
-          <p class="sw-status" data-wholesale-order-status role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <a class="sw-jump" href="#wholesale-bag" data-wholesale-jump hidden></a>
-  </div>
-
-  <div class="sw-modal" data-wholesale-modal hidden>
-    <div class="sw-modal__backdrop" data-wholesale-close></div>
-    <div class="sw-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="sw-modal-title" tabindex="-1">
-      <button type="button" class="sw-modal__close" data-wholesale-close aria-label="Close">&times;</button>
-      <div class="sw-gallery">
-        <div class="sw-gallery__track" data-wholesale-gallery></div>
-        <div class="sw-gallery__thumbs" data-wholesale-thumbs></div>
-      </div>
-      <div class="sw-detail">
-        <p class="sw-kicker" data-wholesale-detail-type></p>
-        <h2 class="sw-detail__title" id="sw-modal-title" data-wholesale-detail-title></h2>
-        <p class="sw-detail__price" data-wholesale-detail-price></p>
-        <div class="sw-detail__colours">
-          <div class="sw-detail__colours-head"><h3>Quantity by colour</h3><span class="sw-muted" data-wholesale-detail-min></span></div>
-          <div data-wholesale-detail-rows></div>
-        </div>
-        <div class="sw-detail__total"><span data-wholesale-detail-count>0 suits</span><strong data-wholesale-detail-total></strong></div>
-        <p class="sw-status" data-wholesale-detail-status role="status" aria-live="polite"></p>
-        <button type="button" class="sw-btn sw-btn--primary sw-btn--block" data-wholesale-detail-done>Done</button>
-        <div class="sw-detail__desc" data-wholesale-detail-desc></div>
-      </div>
-    </div>
-  </div>
-  <script src="{{ 'sufias-wholesale-secure.js' | asset_url }}" defer></script>
-  {% endif %}
 </section>
 {%- if settings.sufias_hide_abayas -%}<script>window.SufiasHideAbayas=true;</script>{%- endif -%}
 {% schema %}{"name":"Sufias Booking","tag":"section","class":"t4s-section sufias-booking-section","settings":[{"type":"checkbox","id":"ledger_enabled","label":"Save bookings to connected khata backend","default":true},{"type":"header","content":"Banner photos"},{"type":"paragraph","content":"Leave empty to show the newest wholesale designs, one per colour."},{"type":"image_picker","id":"hero_image_1","label":"Photo 1 (left)"},{"type":"image_picker","id":"hero_image_2","label":"Photo 2 (centre)"},{"type":"image_picker","id":"hero_image_3","label":"Photo 3 (right)"}],"presets":[{"name":"Sufias Booking"}]}{% endschema %}

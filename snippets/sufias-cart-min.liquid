@@ -1,0 +1,35 @@
+{%- comment -%}
+  Wholesale minimum on the normal Shopify cart: checkout opens only when the cart has at least
+  settings.sufias_min_suits suits in total (default 12, any designs mixed). Works for the cart page and the mini cart.
+  Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+{%- assign scm_min = settings.sufias_min_suits | default: 12 -%}
+<style>
+  .scm-note{margin:0 0 10px;padding:10px 12px;border:1px solid #E8C9A0;border-radius:10px;background:#FFF7EC;color:#7A3E12;font-size:14px;line-height:1.45;text-align:left}
+  .scm-note a{display:inline-flex;align-items:center;min-height:44px;color:#2A3544;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+<script>
+(function(){
+  var MIN = {{ scm_min | json }};
+  function note(btn, n){
+    var box = btn.parentNode, p = box.querySelector('.scm-note');
+    if (!p) { p = document.createElement('p'); p.className = 'scm-note'; p.setAttribute('role', 'alert'); box.insertBefore(p, btn); }
+    p.innerHTML = 'Minimum ' + MIN + ' suits per order (any designs). Your cart has ' + n + ', please add ' + (MIN - n) + ' more. <a href="/pages/booking">Add more designs</a>';
+  }
+  function sel(){ return '[name="checkout"], a[href$="/checkout"], a[href*="/checkout?"], .t4s-btn__checkout'; }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest(sel());
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json(); })
+      .then(function(c){ if ((c.item_count || 0) >= MIN) window.location.href = '/checkout'; else note(b, c.item_count || 0); })
+      .catch(function(){ window.location.href = '/checkout'; });
+  }, true);
+  {%- if template.name == 'cart' and cart.item_count > 0 and cart.item_count < scm_min %}
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('[name="checkout"]').forEach(function(b){ note(b, {{ cart.item_count }}); });
+  });
+  {%- endif %}
+})();
+</script>

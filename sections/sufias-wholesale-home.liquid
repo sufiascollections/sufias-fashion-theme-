@@ -1,7 +1,7 @@
 {%- comment -%} v3
   Sufias Wholesale Marketplace homepage: hero, trust tiles, categories, new wholesale designs
   (real products, "Sold by" from the product vendor), how it works, sellers (from shop vendors),
-  sell-with-us banner. Rules: minimum 12 suits per order (any designs mixed), 10% commission, free PostEx delivery,
+  sell-with-us banner. Rules: minimum 12 suits per order (any designs mixed), 10% commission, free delivery in Lahore (charges for other cities),
   advance or COD, 3-day returns. Wholesale prices open for approved buyers on /pages/booking.
 {%- endcomment -%}
 {%- liquid
@@ -31,7 +31,6 @@
 <div class="swh" id="swh-{{ section.id }}">
   {%- assign shop_link = s.shop_url | default: '/pages/booking' -%}
   {%- assign sell_link = s.sell_url | default: '/pages/sell' -%}
-  {%- assign base_price = settings.sufias_base_wholesale_price | default: 3500 -%}
 
   {%- comment -%} 1. Banner made by the owner (assets/sufias-hero-banner*.jpg). The whole banner, incl. the drawn button, links to wholesale. {%- endcomment -%}
   <section class="swh-banner">
@@ -46,17 +45,6 @@
   </section>
 
   {%- render 'sufias-promo-banner', place: 'home' -%}
-
-  {%- comment -%} 2. Trust numbers {%- endcomment -%}
-  <section class="swh-stats" aria-label="Wholesale terms">
-    <div class="swh-stats__in">
-      <div><b>{{ min_suits }}</b><span>suits minimum per order, any designs</span></div>
-      <div><b><small>from</small> Rs {{ base_price | times: 100 | money_without_currency | remove: '.00' }}</b><span>wholesale price per suit</span></div>
-      <div><b>Free</b><span>PostEx delivery, all Pakistan</span></div>
-      <div><b>COD</b><span>or advance payment</span></div>
-      <div><b>3 days</b><span>easy return window</span></div>
-    </div>
-  </section>
 
   {%- comment -%} 3. Search + categories {%- endcomment -%}
   <section class="swh-wrap swh-sec swh-find">
@@ -101,29 +89,6 @@
       {%- endfor -%}
     </div>
   </div></section>
-
-  {%- comment -%} 5. Bulk order calculator {%- endcomment -%}
-  <section class="swh-wrap swh-sec">
-    <div class="swh-calc" data-swh-calc data-price="{{ base_price }}" data-min="{{ min_suits }}">
-      <div class="swh-calc__text">
-        <p class="swh-kick swh-kick--gold">BULK ORDER PLANNER</p>
-        <h2 class="swh-h2 swh-h2--tight">Plan your bulk order</h2>
-        <p>Move the slider to see what your order will cost before you place it.</p>
-      </div>
-      <div class="swh-calc__box">
-        <label class="swh-calc__lab" for="swh-qty-{{ section.id }}">Number of suits <output data-calc-qty>{{ min_suits | times: 2 }}</output></label>
-        <input id="swh-qty-{{ section.id }}" type="range" min="{{ min_suits }}" max="{{ min_suits | times: 20 }}" step="1" value="{{ min_suits | times: 2 }}" data-calc-range>
-        <div class="swh-calc__rows">
-          <div><span>Designs</span><b>Mix any designs</b></div>
-          <div><span>Price per suit, from</span><b>Rs {{ base_price | times: 100 | money_without_currency | remove: '.00' }}</b></div>
-          <div><span>PostEx delivery</span><b>Free</b></div>
-          <div class="swh-calc__total"><span>Estimated total</span><b data-calc-total></b></div>
-        </div>
-        <a class="swh-btn swh-btn--gold swh-calc__btn" href="{{ shop_link }}">Start your wholesale order</a>
-        <p class="swh-calc__note">Price shown is the standard wholesale rate. Some designs have their own rate.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="swh-wrap swh-sec" id="shop">
     <div class="swh-head">
@@ -185,7 +150,7 @@
             {%- if fabric != blank -%}<div class="swh-pc__m">{{ fabric | escape }}</div>{%- endif -%}
             <div class="swh-pc__price">{% render 'sufias-wholesale-price', product: p %}</div>
             <div class="swh-pc__m">Mix with any design · {% if p.available %}In stock{% else %}Coming soon{% endif %}</div>
-            <a class="swh-btn swh-btn--green swh-pc__btn" href="/pages/booking?design={{ p.id }}">Order wholesale</a>
+            <a class="swh-btn swh-btn--green swh-pc__btn" href="{{ p.url }}">Order now</a>
           </div>
         </article>
       {%- else -%}
@@ -223,7 +188,7 @@
     <ol class="swh-time">
       <li><span>1</span><h3>Browse designs</h3><p>Every design and its wholesale price is open to everyone.</p></li>
       <li><span>2</span><h3>Pick colours</h3><p>Set a quantity for each colour you want.</p></li>
-      <li><span>3</span><h3>Place your order</h3><p>Log in once and choose how to pay.</p></li>
+      <li><span>3</span><h3>Add to cart</h3><p>No login needed. Check out and pay COD or advance.</p></li>
       <li><span>4</span><h3>Receive with PostEx</h3><p>You get the tracking number on WhatsApp.</p></li>
     </ol>
   </section>

@@ -1,7 +1,8 @@
 {%- comment -%}
   Wholesale order box on the product page, quick view and quick shop (replaces add to cart).
-  Buyers pick a quantity per colour (minimum 12 suits per order in total, any designs and colours mixed), then
-  "Order" opens /pages/booking with the design and colour quantities filled in (?design=<id>&qty=<variant id>:<n>,...).
+  Buyers pick a quantity per colour, then "Add to cart" puts those colours in the normal Shopify cart (/cart/add.js)
+  and opens /cart. Checkout is the normal Shopify checkout (guest, COD or advance). Minimum 12 suits per order in
+  total, any designs mixed: enforced on the cart page and mini cart (snippets/sufias-cart-min.liquid).
   Accepts: product, type ('main', 'main_sticky', ...). Renders nothing in the sticky bar.
 {%- endcomment -%}
 {%- assign mk_in_range = false -%}
@@ -22,10 +23,6 @@
   unless mk_colour_opt
     assign mk_colour_opt = product.options_with_values | where: 'name', 'Colour' | first
   endunless
-  assign mk_wp = product.metafields.custom.wholesale_price.value | plus: 0
-  if mk_wp <= 0
-    assign mk_wp = settings.sufias_base_wholesale_price | default: 3500
-  endif
   assign mk_vendor = product.vendor | downcase
   assign mk_uid = type | default: 'main' | append: '-' | append: product.id
   assign mk_pos = 0
@@ -33,7 +30,7 @@
     assign mk_pos = mk_colour_opt.position | minus: 1
   endif
 -%}
-<div class="smk" data-smk data-smk-min="{{ mk_min }}" data-smk-price="{{ mk_wp }}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}">
+<div class="smk" data-smk data-smk-min="{{ mk_min }}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}">
   <div class="smk__seller">
     <span class="smk__av" aria-hidden="true">{% if mk_vendor contains 'sufias' or mk_vendor == blank %}S{% else %}{{ product.vendor | slice: 0 | upcase }}{% endif %}</span>
     <span>Sold by {% if mk_vendor contains 'sufias' or mk_vendor == blank %}<strong>Sufias Fashion</strong><small>Official store · Lahore</small>{% else %}<a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor | escape }}</a><small>Verified seller</small>{% endif %}</span>
@@ -53,7 +50,7 @@
           assign mk_name = v.title | replace: 'Default Title', 'Standard'
         endif
       -%}
-      <div class="smk__row{% unless v.available %} smk__row--off{% endunless %}" data-smk-row data-variant="{{ v.id }}">
+      <div class="smk__row{% unless v.available %} smk__row--off{% endunless %}" data-smk-row data-variant="{{ v.id }}" data-price="{{ v.price }}">
         <span class="smk__sw" data-smk-sw="{{ mk_name | escape }}">{%- if v.featured_image -%}{{ v.featured_image | image_url: width: 96 | image_tag: alt: '', loading: 'lazy', width: 40, height: 40 }}{%- endif -%}</span>
         <span class="smk__name">{{ mk_name | escape }}{% unless v.available %}<small>Sold out</small>{% endunless %}</span>
         <span class="smk__step">
@@ -72,17 +69,18 @@
 
   <div class="smk__sum">
     <div class="smk__bar"><span data-smk-bar></span></div>
-    <p class="smk__count"><em><strong data-smk-count>0</strong> / {{ mk_min }} suits for a full order</em> <span data-smk-total></span></p>
+    <p class="smk__count"><em><strong data-smk-count>0</strong> / {{ mk_min }} suits in your order</em> <span data-smk-total></span></p>
   </div>
 
-  <a class="smk__btn" data-smk-btn href="/pages/booking?design={{ product.id }}">Order wholesale</a>
-  <p class="smk__hint" data-smk-hint>Pick colours above, or tap Order to choose on the next page.</p>
+  <button type="button" class="smk__btn" data-smk-btn>Add to cart</button>
+  <p class="smk__hint" data-smk-hint role="status" aria-live="polite">Pick how many suits you want in each colour.</p>
+  <a class="smk__cart" href="{{ routes.cart_url }}" data-smk-cart hidden>View cart and checkout</a>
 
   <ul class="smk__trust">
-    <li><span aria-hidden="true">🚚</span>Free PostEx delivery all over Pakistan</li>
+    <li><span aria-hidden="true">🚚</span>Free delivery in Lahore · delivery charges for other cities</li>
     <li><span aria-hidden="true">💵</span>Advance payment or cash on delivery</li>
     <li><span aria-hidden="true">↩</span>3-day return if unworn and undamaged</li>
-    <li><span aria-hidden="true">🔒</span>Log in with your free Sufias account to order</li>
+    <li><span aria-hidden="true">✓</span>No login needed, order as a guest</li>
   </ul>
 </div>
 <style>
@@ -120,6 +118,10 @@
   .smk__count span{font-weight:700;color:#2A3544}
   .smk__btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:12px 16px;border-radius:10px;background:#2A3544;color:#fff!important;font-size:17px;font-weight:700;text-align:center;text-decoration:none!important}
   .smk__btn:hover,.smk__btn:focus-visible{background:#1E2733}
+  .smk__btn{border:0;cursor:pointer;font-family:inherit}
+  .smk__btn[aria-busy="true"]{opacity:.7;cursor:wait}
+  .smk__cart{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid #2A3544;border-radius:10px;color:#2A3544!important;font-weight:600;font-size:15px;text-decoration:none!important}
+  .smk__cart[hidden]{display:none}
   .smk__hint{margin-top:8px!important;font-size:13px;color:#5F6877;text-align:center}
   .smk__hint.is-warn{color:#9a3b2f}
   .smk__trust{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #EFE9DD;display:grid;grid-template-columns:1fr;gap:8px;font-size:14px;color:#2A3544}
@@ -139,27 +141,28 @@
     var c = SH[k] || (window.CSS && CSS.supports('color', k) ? k : '');
     if (c) s.style.setProperty('--smk-c', c);
   });
-  var min = +box.dataset.smkMin || 12, price = +box.dataset.smkPrice || 0;
+  var min = +box.dataset.smkMin || 12;
   var rows = [].slice.call(box.querySelectorAll('[data-smk-row]'));
-  var btn = box.querySelector('[data-smk-btn]'), hint = box.querySelector('[data-smk-hint]'), base = btn.getAttribute('href');
+  var btn = box.querySelector('[data-smk-btn]'), hint = box.querySelector('[data-smk-hint]'), inCart = 0;
   function fmt(n){ return 'Rs ' + n.toLocaleString('en-PK'); }
   function update(){
-    var total = 0, parts = [];
+    var total = 0, money = 0, items = [];
     rows.forEach(function(r){
       var i = r.querySelector('input'), q = Math.max(0, Math.min(1000, Math.floor(+i.value || 0)));
       i.value = q; r.classList.toggle('is-on', q > 0);
       r.querySelector('[data-smk-minus]').disabled = i.disabled || q === 0;
-      if (q) { total += q; parts.push(r.dataset.variant + ':' + q); }
+      if (q) { total += q; money += q * (+r.dataset.price || 0) / 100; items.push({ id: +r.dataset.variant, quantity: q }); }
     });
     box.querySelector('[data-smk-count]').textContent = total;
-    box.querySelector('[data-smk-total]').textContent = total ? fmt(total * price) : '';
-    var bar = box.querySelector('[data-smk-bar]'); bar.style.width = Math.min(100, total / min * 100) + '%'; bar.classList.toggle('is-ok', total >= min);
-    btn.setAttribute('href', base + (parts.length ? '&qty=' + parts.join(',') : ''));
-    btn.textContent = total ? 'Order ' + total + ' suits' : 'Order wholesale';
-    hint.classList.toggle('is-warn', total > 0 && total < min);
-    hint.textContent = !total ? 'Pick colours above, or tap Order to choose on the next page.'
-      : total < min ? 'You can order ' + total + ' from this design. Add ' + (min - total) + ' more from this or any other design on the next page (min. ' + min + ' per order).'
-      : 'Great! Your colours will be filled in on the order page.';
+    box.querySelector('[data-smk-total]').textContent = total ? fmt(money) : '';
+    var all = total + inCart; box.querySelector('[data-smk-count]').textContent = all;
+    var bar = box.querySelector('[data-smk-bar]'); bar.style.width = Math.min(100, all / min * 100) + '%'; bar.classList.toggle('is-ok', all >= min);
+    box._items = items;
+    btn.textContent = total ? 'Add ' + total + ' suit' + (total > 1 ? 's' : '') + ' to cart' : 'Add to cart';
+    hint.classList.remove('is-warn');
+    hint.textContent = !total ? (inCart ? 'You have ' + inCart + ' suits in your cart. Pick colours to add more.' : 'Pick how many suits you want in each colour.')
+      : all < min ? 'Min. ' + min + ' suits per order. Add this design, then ' + (min - all) + ' more from this or any other design.'
+      : 'Your order has ' + all + ' suits. Add to cart, then check out.';
   }
   rows.forEach(function(r){
     var i = r.querySelector('input');
@@ -174,9 +177,20 @@
     on.forEach(function(r, n){ r.querySelector('input').value = each + (n < extra ? 1 : 0); });
     update();
   });
-  btn.addEventListener('click', function(e){
-    var t = +box.querySelector('[data-smk-count]').textContent;
+  btn.addEventListener('click', function(){
+    var items = box._items || [];
+    if (!items.length) { hint.textContent = 'Please pick at least one colour above.'; hint.classList.add('is-warn'); return; }
+    btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Adding to cart…';
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: items }) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return j; }); })
+      .then(function(){ window.location.href = '{{ routes.cart_url }}'; })
+      .catch(function(err){
+        btn.removeAttribute('aria-busy'); btn.disabled = false; update();
+        hint.classList.add('is-warn');
+        hint.textContent = (err && (err.description || err.message)) || 'Could not add to cart. Please try again or message us on WhatsApp.';
+      });
   });
+  fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function(r){ return r.json(); }).then(function(c){ inCart = c.item_count || 0; box.querySelector('[data-smk-cart]').hidden = !inCart; update(); }).catch(function(){});
   update();
 })();
 </script>

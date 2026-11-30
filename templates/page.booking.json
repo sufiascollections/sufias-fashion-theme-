@@ -27,7 +27,7 @@
           "type": "point",
           "settings": {
             "title": "Delivery across Pakistan",
-            "text": "Shipped with PostEx from Lahore to every city, with a tracking number for each parcel."
+            "text": "Free delivery in Lahore. Other cities by PostEx with a delivery charge, and a tracking number for each parcel."
           }
         },
         "p4": {
@@ -41,21 +41,21 @@
           "type": "step",
           "settings": {
             "title": "Browse designs",
-            "text": "Every design and its wholesale price is open to everyone. No login needed to look."
+            "text": "Every design and its price is open to everyone. No login needed."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
             "title": "Choose colours",
-            "text": "Pick a quantity for each colour. Minimum 12 suits for the whole order, any designs mixed."
+            "text": "Open a design, pick a quantity for each colour and tap Add to cart. Minimum 12 suits for the whole order, any designs mixed."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "title": "Place your order",
-            "text": "Log in with your free account only when you send the order, so we know where to deliver."
+            "title": "Check out",
+            "text": "Open your cart and tap Check out. Enter your name, phone and address. No account or login needed."
           }
         },
         "s4": {
@@ -76,7 +76,7 @@
           "type": "faq",
           "settings": {
             "question": "Who can buy wholesale from Sufias Fashion?",
-            "answer": "Boutiques, shop owners, online sellers and resellers in Pakistan. Browse freely, then log in with a free account when you place your order."
+            "answer": "Boutiques, shop owners, online sellers and resellers in Pakistan. Anyone can order, no login or approval needed."
           }
         },
         "f3": {
@@ -90,14 +90,14 @@
           "type": "faq",
           "settings": {
             "question": "Do you deliver wholesale orders across Pakistan?",
-            "answer": "Yes. Wholesale orders are packed in Lahore and shipped with PostEx to all cities in Pakistan, including Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Peshawar. Once your parcel is booked we send you the PostEx tracking number, and you can track it at postex.pk/tracking."
+            "answer": "Yes. Wholesale orders are packed in Lahore and shipped with PostEx to all cities in Pakistan. Delivery is free in Lahore; other cities have a delivery charge. We deliver to Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Peshawar. Once your parcel is booked we send you the PostEx tracking number, and you can track it at postex.pk/tracking."
           }
         },
         "f5": {
           "type": "faq",
           "settings": {
             "question": "How do I pay for a wholesale order?",
-            "answer": "You can pay in advance by bank transfer, or choose cash on delivery (COD) and pay the PostEx rider when the parcel arrives. For advance payment, send the payment screenshot on WhatsApp. Your orders and payments are recorded in your own account ledger on sufias.com."
+            "answer": "You can pay in advance by bank transfer, or choose cash on delivery (COD) and pay the PostEx rider when the parcel arrives. For advance payment, send the payment screenshot on WhatsApp."
           }
         },
         "f6": {

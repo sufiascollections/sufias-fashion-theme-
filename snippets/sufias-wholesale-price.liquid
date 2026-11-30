@@ -1,14 +1,11 @@
 {%- comment -%}
-  Wholesale price of one suit, same rule as the ledger-app catalogue: the product's custom.wholesale_price
-  (rupees), otherwise the standard wholesale rate (Theme settings > Sufias wholesale, Rs 3,500).
-  Accepts: product, suffix (text after the price). Prints e.g. "Rs 3,500 <small>/ suit</small>".
+  Price of one suit, exactly what the cart and checkout charge: the product's Shopify price
+  (lowest variant price, "from" when colours have different prices) and its compare-at price if higher.
+  Accepts: product, suffix (text after the price). Prints e.g. "Rs 5,499 <small>/ suit</small>".
 {%- endcomment -%}
 {%- liquid
-  assign wp = product.metafields.custom.wholesale_price.value | plus: 0
-  if wp <= 0
-    assign wp = settings.sufias_base_wholesale_price | default: 3500
-  endif
-  assign wc = product.metafields.custom.wholesale_compare_price.value | plus: 0
+  assign wp = product.price
+  assign wc = product.compare_at_price | default: 0
   assign wp_unit = 'suit'
   assign wp_kind = product.type | append: ' ' | append: product.title | downcase
   if wp_kind contains 'abaya' or wp_kind contains 'frock' or wp_kind contains 'kurti' or wp_kind contains 'maxi' or product.tags contains 'abaya'
@@ -16,4 +13,4 @@
   endif
   assign wp_suffix = suffix | default: '/ suit' | replace: 'suit', wp_unit
 -%}
-<span class="sfm-wp">Rs {{ wp | times: 100 | money_without_currency | remove: '.00' }}</span>{% if wc > wp %} <s class="sfm-wp__was">Rs {{ wc | times: 100 | money_without_currency | remove: '.00' }}</s>{% endif %} <small class="sfm-wp__per">{{ wp_suffix }}</small>
+<span class="sfm-wp">{% if product.price_varies %}<small>from</small> {% endif %}Rs {{ wp | money_without_currency | remove: '.00' }}</span>{% if wc > wp %} <s class="sfm-wp__was">Rs {{ wc | money_without_currency | remove: '.00' }}</s>{% endif %} <small class="sfm-wp__per">{{ wp_suffix }}</small>
