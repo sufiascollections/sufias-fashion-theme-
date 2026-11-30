@@ -274,7 +274,7 @@
                             {%- endif -%}
                         {%- endif -%}
                      {%- endcapture -%}
-                     <p class="t4s-cart__tax">{{ taxes_shipping_checkout }}</p>
+                     {%- render 'sufias-cart-summary' -%}
 
                   {%- when 'agree' -%}
                      {%- capture terms_and_conditions -%}{%- assign page_url = settings.link_conditions -%}

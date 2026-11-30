@@ -1,0 +1,30 @@
+{%- comment -%}
+  Wholesale order summary on the cart page (replaces "Taxes and shipping calculated at checkout").
+  Shows suits, designs, delivery and payment rules, and what the buyer fills in on the next page.
+{%- endcomment -%}
+{%- liquid
+  assign scs_min = settings.sufias_min_suits | default: 12
+  assign scs_designs = cart.items | map: 'product_id' | uniq | size
+-%}
+<div class="scs" data-cart-summary>
+  <p class="scs__h">Your wholesale order</p>
+  <ul class="scs__list">
+    <li><span>Suits</span><b>{{ cart.item_count }}{% if cart.item_count < scs_min %} <em>(min. {{ scs_min }})</em>{% endif %}</b></li>
+    <li><span>Designs</span><b>{{ scs_designs }}</b></li>
+    <li><span>Suits total</span><b>{{ cart.total_price | money }}</b></li>
+    <li><span>Delivery</span><b>Free in Lahore · other cities charged</b></li>
+    <li><span>Payment</span><b>Cash on delivery or advance</b></li>
+  </ul>
+  <p class="scs__next">Next page: enter your name, phone, city and address, choose COD or advance, and place the order. No login needed.</p>
+</div>
+<style>
+  .scs{margin:0 0 14px;padding:14px;border:1px solid #E2DACB;border-radius:12px;background:#fff;text-align:left;color:#1F2833}
+  .scs__h{margin:0 0 8px;font-weight:700;font-size:16px}
+  .scs__list{list-style:none;margin:0;padding:0}
+  .scs__list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #EFE9DD;font-size:14px;line-height:1.35}
+  .scs__list li:first-child{border-top:0}
+  .scs__list span{color:#5F6877}
+  .scs__list b{text-align:right;font-weight:600}
+  .scs__list em{font-style:normal;color:#9a3b2f;font-weight:600}
+  .scs__next{margin:10px 0 0;font-size:13px;color:#5F6877;line-height:1.45}
+</style>
