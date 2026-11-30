@@ -107,6 +107,29 @@
 
   {%- render 'sufias-coming-soon' -%}
 
+  {% unless customer %}
+  <div class="sw-gate sw-wrap" data-wholesale-signin>
+    <div class="sw-card sw-gate__card">
+      <h2 class="sw-h2">Continue your order</h2>
+      <p class="sw-muted">Log in with your email to continue. Your selected design, colours and quantities will be kept for your order.</p>
+      <a class="sw-btn sw-btn--primary sw-btn--block" data-wholesale-signin-link href="{{ routes.storefront_login_url | escape }}">Log in to continue order</a>
+      <p class="sw-status" data-wholesale-signin-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var link=document.querySelector('[data-wholesale-signin-link]');
+    if(!link)return;
+    var login=new URL(link.href,location.origin);
+    login.searchParams.set('return_to',location.pathname+location.search);
+    link.href=login.href;
+    if(new URLSearchParams(location.search).has('design')){
+      document.querySelector('[data-wholesale-signin-status]').textContent='Your design selection is ready. Log in to review quantities and continue to payment.';
+      document.querySelector('[data-wholesale-signin]').scrollIntoView({block:'center'});
+    }
+  })();
+  </script>
+  {% endunless %}
   {%- if customer -%}<div class="sw-gate sw-wrap" data-wholesale-gate>
     <div class="sw-card sw-gate__card">
       {% if customer %}
