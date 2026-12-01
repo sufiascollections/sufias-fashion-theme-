@@ -68,7 +68,7 @@ t4sp-theme t4s-wrapper__{{ settings.general_layout }}{% if settings.animations_r
       {%- if template == 'search' and search.performed == true -%}{{ 'search.general.heading' | t: count: search.results_count }}: {{ 'search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}{%- elsif template == 'search.wishlist' %}{{ 'wishlist_page.meta' | t }}{%- elsif template == 'search.compare' %}{{ 'compare_page.meta' | t }}{%- else -%}{{ sufias_page_title }}{%- endif -%}
       {%- if current_tags -%}{%- assign meta_tags = current_tags | join: ', ' %} – {{ 'general.meta.tags' | t: tags: meta_tags -}}{%- endif -%}
       {%- if current_page != 1 %} – {{ 'general.meta.page' | t: page: current_page }}{%- endif -%}
-      {%- unless sufias_page_title contains sufias_shop_name %} – {{ sufias_shop_name }}{%- endunless -%}
+      {%- unless sufias_page_title contains 'Sufias' %} – {{ sufias_shop_name }}{%- endunless -%}
     {%- endcapture -%}
     <title>{{ seo_title | strip | escape_once }}</title>
     <meta name="description" content="{{ sufias_seo_description | escape_once }}">

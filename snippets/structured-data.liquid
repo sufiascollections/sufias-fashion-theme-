@@ -121,6 +121,30 @@ Renders breadcrumb and page-specific structured data.
     "url": {{ shop.url | append: page.url | json }}
   }
 </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "ClothingStore"],
+    "@id": {{ shop.url | append: '/#organization' | json }},
+    "name": "Sufias Fashion",
+    "url": {{ shop.url | json }},
+    {%- if settings.logo != blank -%}"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},{%- endif -%}
+    "description": "Wholesale embroidered 3-piece ladies suits from Lahore for boutiques and resellers across Pakistan. Min 12 suits per order, mix any designs.",
+    "telephone": "+92 301 4509210",
+    "email": "sufiasfashionofficial@gmail.com",
+    "priceRange": "Rs",
+    "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
+    "areaServed": {"@type": "Country", "name": "Pakistan"},
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+92 301 4509210", "contactType": "sales", "areaServed": "PK", "availableLanguage": ["English", "Urdu"]},
+    "sameAs": [
+      {%- assign sep = '' -%}
+      {%- if settings.social_facebook_link != blank -%}{{ sep }}{{ settings.social_facebook_link | json }}{%- assign sep = ',' -%}{%- endif -%}
+      {%- if settings.social_instagram_link != blank -%}{{ sep }}{{ settings.social_instagram_link | json }}{%- assign sep = ',' -%}{%- endif -%}
+      {%- if settings.social_youtube_link != blank -%}{{ sep }}{{ settings.social_youtube_link | json }}{%- assign sep = ',' -%}{%- endif -%}
+      {%- if settings.social_tiktok_link != blank -%}{{ sep }}{{ settings.social_tiktok_link | json }}{%- endif -%}
+    ]
+  }
+</script>
 {%- elsif request.page_type == 'product' -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {%- elsif request.page_type == 'article' -%}
