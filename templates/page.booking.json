@@ -27,7 +27,7 @@
           "type": "point",
           "settings": {
             "title": "Delivery across Pakistan",
-            "text": "Free delivery in Lahore. Other cities by PostEx with a delivery charge, and a tracking number for each parcel."
+            "text": "Free delivery in Lahore. Other cities Rs 350 by PostEx, with a tracking number for each parcel."
           }
         },
         "p4": {
@@ -90,7 +90,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you deliver wholesale orders across Pakistan?",
-            "answer": "Yes. Wholesale orders are packed in Lahore and shipped with PostEx to all cities in Pakistan. Delivery is free in Lahore; other cities have a delivery charge. We deliver to Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Peshawar. Once your parcel is booked we send you the PostEx tracking number, and you can track it at postex.pk/tracking."
+            "answer": "Yes. Wholesale orders are packed in Lahore and shipped with PostEx to all cities in Pakistan. Delivery is free in Lahore; other cities pay Rs 350 delivery. We deliver to Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Peshawar. Once your parcel is booked we send you the PostEx tracking number, and you can track it at postex.pk/tracking."
           }
         },
         "f5": {
