@@ -31,14 +31,15 @@
 <div class="swh" id="swh-{{ section.id }}">
   {%- assign shop_link = s.shop_url | default: '/pages/booking' -%}
   {%- assign sell_link = s.sell_url | default: '/pages/sell' -%}
+  {%- assign hero_link = s.hero_url | default: '/collections/winter-collection' -%}
 
-  {%- comment -%} 1. Banner made by the owner (assets/sufias-hero-banner*.jpg). The whole banner, incl. the drawn button, links to wholesale. {%- endcomment -%}
+  {%- comment -%} 1. Banner made by the owner (assets/sufias-hero-banner*.jpg). The whole banner, incl. the drawn button, links to the Winter collection (hero_url). {%- endcomment -%}
   <section class="swh-banner">
     <h1 class="swh-vh">Wholesale embroidered three-piece suits in Pakistan, Sufias wholesale marketplace</h1>
-    <a href="{{ shop_link }}" class="swh-banner__link" aria-label="Shop Wholesale: embroidered three-piece suits">
+    <a href="{{ hero_link }}" class="swh-banner__link" aria-label="Shop the winter wholesale collection: embroidered three-piece suits">
       <picture>
-        <source media="(max-width: 749px)" srcset="{{ 'sufias-hero-banner-mobile.jpg' | asset_url }}" width="800" height="1000">
-        <img src="{{ 'sufias-hero-banner.jpg' | asset_url }}" width="2172" height="724" alt="Wholesale collection: embroidered three-piece suits" fetchpriority="high" loading="eager">
+        <source media="(max-width: 749px)" srcset="{{ 'sufias-hero-banner-mobile.jpg' | asset_url }}" width="1012" height="724">
+        <img src="{{ 'sufias-hero-banner.jpg' | asset_url }}" width="2172" height="724" alt="Sufias Winter Wholesale Edit: embroidered three-piece suits" fetchpriority="high" loading="eager">
       </picture>
       <span class="swh-banner__btn" aria-hidden="true"></span>
     </a>
@@ -263,6 +264,7 @@
     { "type": "textarea", "id": "hero_text", "label": "Hero text", "default": "Embroidered 3-piece suits and winter cotton from Sufias and trusted sellers, all at wholesale prices. One place, many sellers." },
     { "type": "image_picker", "id": "hero_image_1", "label": "Hero photo 1 (empty = first product photo)" },
     { "type": "image_picker", "id": "hero_image_2", "label": "Hero photo 2 (empty = second product photo)" },
+    { "type": "url", "id": "hero_url", "label": "Hero banner link", "info": "Empty = Winter collection" },
     { "type": "url", "id": "shop_url", "label": "Shop Wholesale link" },
     { "type": "url", "id": "sell_url", "label": "Seller link" },
     { "type": "text", "id": "products_title", "label": "Products heading", "default": "More wholesale designs" },
