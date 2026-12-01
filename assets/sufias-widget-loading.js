@@ -38,11 +38,19 @@
     if (document.readyState === 'complete') scheduleGoogle();
     else window.addEventListener('load', scheduleGoogle, {once: true});
   }
-  /* Wait for the shopper's first scroll or tap when app scripts are being held back (sufias-app-delay). */
-  if (!editor && typeof window.sufiasAppsReleased === 'function' && !window.sufiasAppsReleased()) {
-    document.addEventListener('sufias:interacted', afterLoad, {once: true});
-  } else {
+  /* The Google store-rating badge is about 300 KB of Google scripts. Load it only after the shopper really
+     scrolls, taps or types, so it never competes with the banner and product photos on first load. */
+  if (editor) {
     afterLoad();
+  } else {
+    const EVENTS = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
+    const onInteract = (e) => {
+      /* A scroll event with the page still at the top comes from a resize (test tools), not the shopper. */
+      if (e.type === 'scroll' && window.scrollY < 1) return;
+      EVENTS.forEach(name => window.removeEventListener(name, onInteract, {passive: true}));
+      afterLoad();
+    };
+    EVENTS.forEach(name => window.addEventListener(name, onInteract, {passive: true}));
   }
 
   const observed = new WeakSet();

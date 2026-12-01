@@ -279,7 +279,7 @@ endif -%}
             {%- when 'one_media_size' %}{% assign media = product_media.first -%}
                 <div data-product-single-media-group class="t4s-product__one_media t4s-pr" timeline hdt-reveal="slide-in">
                   <div data-t4s-gallery data-t4s-thumb-false data-main-media class="t4s-row t4s-g-0 t4s-product__media t4s_{{ image_ratio }} t4s_position_{{ se_stts.image_position }} t4s_{{ se_stts.image_size }}">
-                    {%- render 'product-thumbnail', media: media, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, class_pswp_disable: class_pswp_disable, variants_size: 1 -%}
+                    {%- render 'product-thumbnail', media: media, eager: true, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, class_pswp_disable: class_pswp_disable, variants_size: 1 -%}
                   </div>
                   <div data-product-single-badge data-sort="sale,new,soldout,preOrder,custom" class="t4s-single-product-badge lazyloadt4s t4s-pa t4s-pe-none t4s-op-0" data-rendert4s="css:{{ 'single-pr-badge.css' | asset_url }}"></div>
                   {%- render 'product-btns', se_stts: se_stts, product: product -%}
@@ -307,7 +307,7 @@ endif -%}
                     if media.preview_image and media.preview_image.alt contains 'break--360'
                       break
                     endif
-                    render 'product-thumbnail', media: media, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
+                    render 'product-thumbnail', media: media, eager: forloop.first, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
                   endfor
                   if has_media_360
                     render 'product-360', product: product, se_id: se_id
@@ -362,7 +362,7 @@ endif -%}
                     if media.preview_image and media.preview_image.alt contains 'break--360'
                       break
                     endif
-                    render 'product-thumbnail', media: media, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: false, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, class_col: class_col, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
+                    render 'product-thumbnail', media: media, eager: forloop.first, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: false, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, class_col: class_col, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
                   endfor
                   if has_media_360
                     render 'product-360', product: product, se_id: se_id, class_col: class_col

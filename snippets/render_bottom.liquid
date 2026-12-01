@@ -501,7 +501,6 @@
 {%- if enable_quickshop %}{{ 'qs-product.css' | asset_url | stylesheet_tag }}{% endif -%}
 </template>
 <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'drawer.min.css' | asset_url }}" media="all">
 <link rel="stylesheet" href="{{ 'line-awesome.min.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- if settings.colors_css %}<link rel="stylesheet" href="{{ 'colors.css' | asset_url }}" media="print" onload="this.media='all'">{% endif -%}
 {%- if settings.custom_css_t4s %}{{- 'custom.css' | asset_url | stylesheet_tag:preload:true -}}{% endif -%}

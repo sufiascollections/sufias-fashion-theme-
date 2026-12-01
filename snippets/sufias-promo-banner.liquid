@@ -18,7 +18,7 @@
       {%- if img1 != blank -%}
         {{ img1 | image_url: width: 300 | image_tag: alt: '', width: 180, height: 240, loading: 'lazy', sizes: '140px', widths: '150,300' }}
       {%- else -%}
-        <img src="{{ 'sufias-promo-left.jpg' | asset_url }}" alt="" width="480" height="640" loading="lazy">
+        {%- assign promo_src = 'sufias-promo-left.jpg' | asset_url -%}<img src="{{ promo_src }}&width=300" srcset="{{ promo_src }}&width=150 150w, {{ promo_src }}&width=300 300w, {{ promo_src }} 480w" sizes="140px" alt="" width="480" height="640" loading="lazy" decoding="async">
       {%- endif -%}
     </span>
     <span class="spb-mid">
@@ -31,7 +31,7 @@
       {%- if img2 != blank -%}
         {{ img2 | image_url: width: 300 | image_tag: alt: '', width: 180, height: 240, loading: 'lazy', sizes: '140px', widths: '150,300' }}
       {%- else -%}
-        <img src="{{ 'sufias-promo-right.jpg' | asset_url }}" alt="" width="480" height="640" loading="lazy">
+        {%- assign promo_src = 'sufias-promo-right.jpg' | asset_url -%}<img src="{{ promo_src }}&width=300" srcset="{{ promo_src }}&width=150 150w, {{ promo_src }}&width=300 300w, {{ promo_src }} 480w" sizes="140px" alt="" width="480" height="640" loading="lazy" decoding="async">
       {%- endif -%}
     </span>
   </a>

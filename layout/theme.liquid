@@ -45,7 +45,11 @@ t4sp-theme t4s-wrapper__{{ settings.general_layout }}{% if settings.animations_r
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.body_bg }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    {%- render 'homepage-image-preload', page_content: content_for_layout -%}
+    {%- render 'homepage-image-preload' -%}
+    {%- comment -%} Marketplace headings (Playfair) are the first big text on most pages: fetch the font early. {%- endcomment -%}
+    {%- if settings.sufias_heading_font != blank and settings.sufias_heading_font.system? == false -%}
+      <link rel="preload" as="font" href="{{ settings.sufias_heading_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endif -%}
     <link rel="preconnect" href="https://cdn.shopify.com">
     
     {%- if settings.favicon != blank %}<link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">{% endif -%}

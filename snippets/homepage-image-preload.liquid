@@ -1,16 +1,10 @@
 {% doc %}
-  Preloads the first eager slideshow image using its rendered responsive sources.
+  Homepage: preloads the owner's Winter hero banner (sections/sufias-wholesale-home) so it starts downloading
+  before the CSS and scripts. Keep the srcsets in sync with that section.
 {% enddoc %}
 {%- if request.page_type == 'index' -%}
-  {%- assign rendered_images = page_content | split: '<img ' -%}
-  {%- for rendered_image in rendered_images -%}
-    {%- assign image_attributes = rendered_image | split: '>' | first -%}
-    {%- if image_attributes contains 'class="t4s-img-as-bg' and image_attributes contains 'loading="eager"' and image_attributes contains ' srcset="' -%}
-      {%- assign image_src = image_attributes | split: 'src="' | last | split: '"' | first -%}
-      {%- assign image_srcset = image_attributes | split: 'srcset="' | last | split: '"' | first -%}
-      {%- assign image_sizes = image_attributes | split: 'sizes="' | last | split: '"' | first -%}
-      <link rel="preload" as="image" href="{{ image_src }}" imagesrcset="{{ image_srcset }}" imagesizes="{{ image_sizes }}" fetchpriority="high">
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
+  {%- assign hero_m = 'sufias-hero-banner-mobile.jpg' | asset_url -%}
+  {%- assign hero_d = 'sufias-hero-banner.jpg' | asset_url -%}
+  <link rel="preload" as="image" media="(max-width: 749px)" imagesrcset="{{ hero_m }}&width=480 480w, {{ hero_m }}&width=640 640w, {{ hero_m }}&width=720 720w, {{ hero_m }} 828w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 750px)" imagesrcset="{{ hero_d }}&width=1100 1100w, {{ hero_d }}&width=1600 1600w, {{ hero_d }} 2172w" imagesizes="100vw" fetchpriority="high">
 {%- endif -%}
