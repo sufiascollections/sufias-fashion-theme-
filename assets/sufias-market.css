@@ -140,4 +140,4 @@ body{color:#2A3544}
 
 /* Speed: product photo slider (fade). Photos behind the shown one are hidden, so the browser does not download all of them at once
    and the shown photo counts as the main image. A photo that is fading in or out has an inline opacity and stays visible. */
-[data-main-media].is-fade [data-main-slide]:not(.is-selected):not([style*="opacity"]){visibility:hidden}
+[data-main-media].is-fade [data-main-slide]:not(.is-selected):not([style*="opacity"]){visibility:hidden;transition:opacity .3s ease-in-out}
