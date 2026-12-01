@@ -4,5 +4,13 @@
   <span>Wholesale only · Min. {{ settings.sufias_min_suits | default: 12 }} suits per order · mix any designs</span><span>Free delivery in Lahore · Rs 350 other cities</span><span>Pay advance or COD · 3-day returns</span>
 </div>
 {%- endunless -%}
+{%- comment -%} Ledger button: only for approved sellers (Shopify customer tag "wholesale-seller", added when the owner approves a seller). Buyers never see it. {%- endcomment -%}
+{%- if customer and customer.tags contains 'wholesale-seller' -%}
+<div class="sfm-seller-bar">
+  <span class="sfm-seller-bar__txt">Seller account</span>
+  <a class="sfm-seller-bar__btn" href="/pages/ledger">My ledger</a>
+  <a class="sfm-seller-bar__link" href="/pages/sell">My designs</a>
+</div>
+{%- endif -%}
 {%- if settings.sufias_wholesale_only -%}<style>.t4s-badge-sale,.t4s-badge-item.t4s-badge-sale{display:none!important}.t4s-product-wrapper .t4s-product-vendor{display:none!important}#es-sticky,.es-sticky-btn,.es-button,.es-form-container{display:none!important}</style>{%- endif -%}
 {%- if settings.sufias_heading_font -%}<style>{{ settings.sufias_heading_font | font_face: font_display: 'swap' }}</style>{%- endif -%}

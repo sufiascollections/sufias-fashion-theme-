@@ -15,14 +15,17 @@
       <a href="/pages/faq">Questions and answers</a>
       <a href="/blogs/news">Wholesale guides (blog)</a>
       <a href="/pages/about-us">About Sufias</a>
-      <a href="/pages/ledger">Account Statement</a>
       <a href="/account">My account</a>
     </nav>
     <nav class="sfm-footer__col" aria-label="Sellers">
       <div class="sfm-footer__h">Sellers</div>
       <a href="/pages/sell">Sell with us</a>
       <a href="/pages/sell">Seller rules (10% commission)</a>
+      {%- if customer and customer.tags contains 'wholesale-seller' -%}
+      <a href="/pages/ledger">My ledger</a>
+      {%- else -%}
       <a href="/account/login">Seller login</a>
+      {%- endif -%}
     </nav>
     <div class="sfm-footer__col">
       <div class="sfm-footer__h">Contact</div>
