@@ -206,6 +206,10 @@
         "code_cus_css": ".SectionID {\nbackground-color:red\n}"
       }
     },
+    "seo_text": {
+      "type": "sufias-collection-seo",
+      "settings": {}
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -336,6 +340,7 @@
     "top",
     "heading_template",
     "main",
+    "seo_text",
     "sidebar"
   ]
 }
