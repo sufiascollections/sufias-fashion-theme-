@@ -30,5 +30,10 @@ Returns a distinct SEO title for products identified in the duplicate-title repo
         assign resolved_title = 'sufias_seo_titles.emerald_printed' | t
     endcase
   endif
+  if request.page_type == 'product'
+    unless resolved_title contains 'Wholesale'
+      assign resolved_title = resolved_title | append: ' | Wholesale'
+    endunless
+  endif
   echo resolved_title | strip
 -%}
