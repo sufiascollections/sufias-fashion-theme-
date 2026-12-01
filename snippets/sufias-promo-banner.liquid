@@ -9,8 +9,8 @@
   assign img2 = settings.sufias_promo_img2
   assign kicker = settings.sufias_promo_kicker
   assign t1 = settings.sufias_promo_title | default: 'Wholesale'
-  assign t2 = settings.sufias_promo_title2 | default: 'Launch'
-  assign dline = settings.sufias_promo_date | default: 'Starts 1 Dec · Min. 12 suits per order'
+  assign t2 = settings.sufias_promo_title2 | default: 'Now Open'
+  assign dline = settings.sufias_promo_date | default: 'Order today · Min. 12 suits per order'
 -%}
 <div class="spb-wrap">
   <a class="spb" href="{{ link }}" aria-label="{{ t1 }} {{ t2 }}. {{ dline }}">

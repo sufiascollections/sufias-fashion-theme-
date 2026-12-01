@@ -1477,8 +1477,7 @@
               "lb_cl": "",
               "icons_op": "0",
               "icon": ""
-            },
-            "disabled": true
+            }
           },
           "mb_nav-0": {
             "type": "menu",
@@ -1709,10 +1708,6 @@
             "type": "tax",
             "settings": {}
           },
-          "mini_cart-2": {
-            "type": "agree",
-            "settings": {}
-          },
           "mini_cart-3": {
             "type": "btnc",
             "settings": {
@@ -1753,7 +1748,6 @@
         "block_order": [
           "mini_cart-0",
           "mini_cart-1",
-          "mini_cart-2",
           "mini_cart-3",
           "mini_cart-4",
           "mini_cart-5",
@@ -1763,11 +1757,11 @@
           "style": "1",
           "pos": "2",
           "enable_pr": true,
-          "enable_calc_ship": true,
+          "enable_calc_ship": false,
           "enable_note": true,
           "enable_rates": true,
-          "enable_discount": true,
-          "enable_gift_wrap": true,
+          "enable_discount": false,
+          "enable_gift_wrap": false,
           "ship_df_country": "United States"
         }
       },
