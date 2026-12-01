@@ -90,6 +90,11 @@ else
 endif
 
 assign product_media = product.media
+# The photo shown first (selected colour's photo, else the first photo) loads eagerly: snippets/product-thumbnail
+assign lcp_media_id = product_media.first.id
+if current_variant.featured_media
+  assign lcp_media_id = current_variant.featured_media.id
+endif
 assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
 assign media_size = product_media.size
 if media_size < 1
@@ -307,7 +312,11 @@ endif -%}
                     if media.preview_image and media.preview_image.alt contains 'break--360'
                       break
                     endif
-                    render 'product-thumbnail', media: media, eager: forloop.first, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
+                    assign lcp_eager = false
+                    if media.id == lcp_media_id
+                      assign lcp_eager = true
+                    endif
+                    render 'product-thumbnail', media: media, eager: lcp_eager, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: enable_video_autoplaying, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
                   endfor
                   if has_media_360
                     render 'product-360', product: product, se_id: se_id
@@ -362,7 +371,11 @@ endif -%}
                     if media.preview_image and media.preview_image.alt contains 'break--360'
                       break
                     endif
-                    render 'product-thumbnail', media: media, eager: forloop.first, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: false, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, class_col: class_col, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
+                    assign lcp_eager = false
+                    if media.id == lcp_media_id
+                      assign lcp_eager = true
+                    endif
+                    render 'product-thumbnail', media: media, eager: lcp_eager, imgatt: imgatt, variant_images: variant_images, loop: enable_video_looping, mute: enable_video_muting, autoplay: false, height: height, se_id: se_id, isMediaHidden: isMediaHidden, current_option1: current_option1, current_option2: current_option2, current_option3: current_option3, class_col: class_col, ops_name: ops_name, ops_name_1: ops_name_1, ops_name_2: ops_name_2, ops_name_3: ops_name_3, class_pswp_disable: class_pswp_disable, variants_size: variants_size
                   endfor
                   if has_media_360
                     render 'product-360', product: product, se_id: se_id, class_col: class_col
