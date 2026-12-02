@@ -647,26 +647,6 @@
               "sp_bettewn_item": 20
             }
           },
-          "mega_6hDfqc": {
-            "type": "mega",
-            "settings": {
-              "title": "Silk",
-              "url": "",
-              "open_link": "_blank",
-              "icon": "",
-              "cus_cl": false,
-              "cl": "#ec0101",
-              "lb": "",
-              "lb_cl": "#00badb",
-              "pos_sub": "bottom",
-              "wid": "cus",
-              "cus_wid": 1200,
-              "id": 2,
-              "enable_packery": true,
-              "r_s_h_item": "30",
-              "r_s_v_item": "30"
-            }
-          },
           "334013b4-82f3-4046-8371-eaf3c3340153": {
             "type": "drop",
             "disabled": true,
@@ -788,7 +768,6 @@
         },
         "block_order": [
           "drop_X6hEGj",
-          "mega_6hDfqc",
           "334013b4-82f3-4046-8371-eaf3c3340153",
           "drop_awyTQR",
           "drop_JD8UT4",
