@@ -647,6 +647,26 @@
               "sp_bettewn_item": 20
             }
           },
+          "mega_KxxePU": {
+            "type": "mega",
+            "settings": {
+              "title": "Silk",
+              "url": "shopify://collections/sheesha-silk",
+              "open_link": "_self",
+              "icon": "silk",
+              "cus_cl": true,
+              "cl": "#1D7ED3",
+              "lb": "",
+              "lb_cl": "#1D7ED3",
+              "pos_sub": "bottom",
+              "wid": "cus",
+              "cus_wid": 1200,
+              "id": 1,
+              "enable_packery": true,
+              "r_s_h_item": "20",
+              "r_s_v_item": "30"
+            }
+          },
           "334013b4-82f3-4046-8371-eaf3c3340153": {
             "type": "drop",
             "disabled": true,
@@ -768,6 +788,7 @@
         },
         "block_order": [
           "drop_X6hEGj",
+          "mega_KxxePU",
           "334013b4-82f3-4046-8371-eaf3c3340153",
           "drop_awyTQR",
           "drop_JD8UT4",
