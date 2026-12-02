@@ -86,7 +86,23 @@
   </section>
   <script>
     (function(){var r=document.currentScript.previousElementSibling,t=r.querySelector('[data-cc-track]');
-      r.querySelectorAll('[data-cc-dir]').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.swh-cc__card');var step=c?c.getBoundingClientRect().width+16:300;t.scrollBy({left:step*+b.getAttribute('data-cc-dir'),behavior:'smooth'});});});})();
+      function step(){var c=t.querySelector('.swh-cc__card');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||16):300;}
+      function go(dir){var end=t.scrollLeft+t.clientWidth>=t.scrollWidth-8;if(dir>0&&end){t.scrollTo({left:0,behavior:'smooth'});}else if(dir<0&&t.scrollLeft<=4){t.scrollTo({left:t.scrollWidth,behavior:'smooth'});}else{t.scrollBy({left:step()*dir,behavior:'smooth'});}}
+      r.querySelectorAll('[data-cc-dir]').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-cc-dir'));hold(6000);});});
+      /* Auto-slide every 3.5s; pauses on hover, touch, keyboard focus, when off screen, and for visitors who ask for reduced motion. */
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      var timer=null,inView=false,paused=false,holdT=null;
+      function start(){stop();if(inView&&!paused)timer=setInterval(function(){go(1);},3500);}
+      function stop(){if(timer){clearInterval(timer);timer=null;}}
+      function hold(ms){paused=true;stop();clearTimeout(holdT);holdT=setTimeout(function(){paused=false;start();},ms);}
+      t.addEventListener('mouseenter',function(){paused=true;stop();});
+      t.addEventListener('mouseleave',function(){paused=false;start();});
+      t.addEventListener('touchstart',function(){hold(6000);},{passive:true});
+      t.addEventListener('focusin',function(){paused=true;stop();});
+      t.addEventListener('focusout',function(){paused=false;start();});
+      if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;inView?start():stop();},{threshold:.4}).observe(t);}else{inView=true;start();}
+      document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+    })();
   </script>
   {%- endif -%}
 
