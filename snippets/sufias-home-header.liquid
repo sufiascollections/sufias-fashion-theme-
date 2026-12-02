@@ -3,7 +3,7 @@
   with a white logo and white menu, then turns solid white with the normal logo once it sticks on scroll.
   The hero gets top padding the size of the header (sufias-home.css), so the banner's own text is never covered.
 {%- endcomment -%}
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="sfx-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.9 -0.9 -0.9 0 2.75"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="sfx-white" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.1 -1.1 -1.1 0 3.15"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
 <style>
   html.sfx-home .t4s-section-header{margin-bottom:calc(-1 * var(--sfx-hh, 84px));z-index:460}
   html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-header__wrapper{

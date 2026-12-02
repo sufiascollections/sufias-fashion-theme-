@@ -90,34 +90,9 @@
   </script>
   {%- endif -%}
 
-  {%- render 'sufias-promo-banner', place: 'home' -%}
+  {%- comment -%} Announcement banner removed from the homepage by the owner (2026-12-02); snippets/sufias-promo-banner.liquid kept. {%- endcomment -%}
 
-  {%- comment -%} 3. Search + categories {%- endcomment -%}
-  <section class="swh-wrap swh-sec swh-find">
-    <div class="swh-find__head">
-      <div>
-        <p class="swh-kick">SHOP BY CATEGORY</p>
-        <h2 class="swh-h2 swh-h2--tight">What are you buying today?</h2>
-      </div>
-      <form class="swh-search" action="{{ routes.search_url }}" role="search"><input type="search" name="q" placeholder="Search suit, colour or design no." aria-label="Search designs"><button type="submit">Search</button></form>
-    </div>
-    {%- if section.blocks.size > 0 -%}
-    <div class="swh-catrow">
-      {%- for block in section.blocks -%}
-        {%- unless block.type == 'category' -%}{%- continue -%}{%- endunless -%}
-        {%- assign c = block.settings.collection -%}
-        {%- assign c_count = 0 -%}
-        {%- for cp in c.products limit: 250 -%}{%- if cp.available and cp.tags contains 'booking' -%}{%- if settings.sufias_hide_abayas -%}{%- if cp.type == 'Abaya' or cp.tags contains 'abaya' or cp.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}{%- assign c_count = c_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
-        {%- if c_count == 0 -%}{%- continue -%}{%- endif -%}
-        {%- assign cimg = block.settings.image | default: c.featured_image | default: c.products[0].featured_media.preview_image -%}
-        <a class="swh-catc" href="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
-          <span class="swh-catc__img">{%- if cimg != blank -%}{{ cimg | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 750px) 280px, 44vw', alt: '' }}{%- endif -%}</span>
-          <span class="swh-catc__t">{{ block.settings.title | default: c.title | escape }}<small>{{ c_count }} design{% if c_count != 1 %}s{% endif %}</small></span>
-        </a>
-      {%- endfor -%}
-    </div>
-    {%- endif -%}
-  </section>
+  {%- comment -%} Shop-by-category row removed by the owner (2026-12-02): the collection cards above replace it. The 'category' blocks are no longer shown. {%- endcomment -%}
 
   {%- comment -%} 4. New drop with prices {%- endcomment -%}
   <section class="hsD swh-mt"><div class="hsD__in">
