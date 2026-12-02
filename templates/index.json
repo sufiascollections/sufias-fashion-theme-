@@ -58,7 +58,7 @@
     },
     "sufias_home_blog": {
       "type": "sufias-home-blog",
-      "settings": {"blog": "news", "heading": "Wholesale guides for boutiques", "limit": 4}
+      "settings": {"blog": "news", "heading": "Wholesale guides for boutiques", "limit": 6}
     },
     "home_blog": {
       "type": "blog-post",
