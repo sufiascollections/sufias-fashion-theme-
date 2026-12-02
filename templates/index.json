@@ -56,6 +56,10 @@
         "sell_url": "shopify://pages/sell"
       }
     },
+    "sufias_home_blog": {
+      "type": "sufias-home-blog",
+      "settings": {"blog": "news", "heading": "Wholesale guides for boutiques", "limit": 4}
+    },
     "home_blog": {
       "type": "blog-post",
       "settings": {
@@ -1231,6 +1235,7 @@
   },
   "order": [
     "sufias_wholesale_home",
+    "sufias_home_blog",
     "slideshow_KMf3zM",
     "categories_section_i4cq3z",
     "featured_collection_Ck7dUN",
