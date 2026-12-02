@@ -1,0 +1,36 @@
+{%- comment -%}
+  Homepage only (rendered from sections/header-inline.liquid): the header floats on the dark hero banner
+  with a white logo and white menu, then turns solid white with the normal logo once it sticks on scroll.
+  The hero gets top padding the size of the header (sufias-home.css), so the banner's own text is never covered.
+{%- endcomment -%}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="sfx-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.9 -0.9 -0.9 0 2.75"/></filter></svg>
+<style>
+  html.sfx-home .t4s-section-header{margin-bottom:calc(-1 * var(--sfx-hh, 84px));z-index:460}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-header__wrapper{
+    --h-text-color:#fff;--h-text-color-rgb:255,255,255;--h-text-color-hover:#E3C98F;--h-bg-color:transparent;
+    background:transparent!important;border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-nav__ul>li>a,
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .sfh-links a{color:#fff!important}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-nav__ul>li>a:hover,
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .sfh-links a:hover{color:#E3C98F!important}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-nav__ul>li:last-child>a{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(227,201,143,.6)}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-site-nav__icon,
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-site-nav__icon a,
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-push-menu-btn{color:#fff!important}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .t4s-count-box{--h-count-bgcolor:#C9A45C;--h-count-color:#1E2733}
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .header__normal-logo,
+  html.sfx-home:not(.is-header--stuck) .t4s-section-header .header__mobile-logo{filter:url(#sfx-white)}
+  html.sfx-home .swh-banner{padding-top:var(--sfx-hh, 84px);background:#172834}
+  html.sfx-home .swh-banner__link::before{content:"";position:absolute;left:0;right:0;top:0;height:5%;background:linear-gradient(#172834,rgba(23,40,52,0));z-index:1;pointer-events:none}
+  @media (max-width:749px){
+    html.sfx-home .swh-banner{background:#1F2F3D}
+    html.sfx-home .swh-banner__link::before{background:linear-gradient(#1F2F3D,rgba(31,47,61,0))}
+  }
+</style>
+<script>
+  (function(){
+    var d=document.documentElement;d.classList.add('sfx-home');
+    function set(){var h=document.querySelector('.t4s-section-header');if(h&&h.offsetHeight)d.style.setProperty('--sfx-hh',h.offsetHeight+'px');}
+    set();document.addEventListener('DOMContentLoaded',set);window.addEventListener('load',set);window.addEventListener('resize',set);
+  })();
+</script>

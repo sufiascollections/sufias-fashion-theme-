@@ -297,3 +297,39 @@
 .swh-stats b small{font-size:.55em;font-weight:500;margin-right:.2em;text-transform:lowercase}
 .hsD__code{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C9A45C;font-weight:600;margin:2px 0 2px}
 .swh-pc__code{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A8843E;margin:2px 0}
+
+/* Collection cards slider under the hero (2026-12-02). Swipe on phones, about 3.5 cards on desktop. */
+.swh-cc{padding-top:32px}
+.swh-cc__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.swh-cc__nav{display:none;gap:10px}
+.swh-cc__btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--g);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.swh-cc__btn:hover{background:var(--g);border-color:var(--g);color:#fff}
+.swh-cc__track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.swh-cc__track::-webkit-scrollbar{display:none}
+.swh-cc__card{position:relative;flex:0 0 74%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#E7DFD2;isolation:isolate}
+.swh .swh-cc__card img{position:absolute;inset:0;transition:transform .6s ease}
+.swh-cc__card::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(17,24,33,.78),rgba(17,24,33,0));z-index:1}
+.swh-cc__card:hover img{transform:scale(1.04)}
+.swh-cc__name{position:absolute;left:18px;bottom:18px;right:64px;z-index:2;color:#fff;font-family:var(--swh-head,'Playfair Display',serif);font-size:24px;line-height:1.15;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.swh-cc__go{position:absolute;right:16px;bottom:16px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.swh-cc__card:hover .swh-cc__go{background:var(--gold);border-color:var(--gold);color:var(--g2)}
+.swh-cc__card--sell{background:var(--g2)}
+.swh-cc__card--sell::after{display:none}
+.swh-cc__sell{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px 22px;border:1px solid rgba(201,164,92,.55);border-radius:16px;background:radial-gradient(120% 80% at 100% 0%,rgba(201,164,92,.22),rgba(201,164,92,0) 60%)}
+.swh-cc__sellk{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:600}
+.swh-cc__sellt{font-family:var(--swh-head,'Playfair Display',serif);font-size:30px;line-height:1.1;color:#FBF6EE;font-weight:600}
+.swh-cc__sellp{font-size:15px;line-height:1.5;color:rgba(251,246,238,.82)}
+.swh-cc__sellb{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--gold);color:var(--g2);font-weight:600;font-size:15px}
+.swh-cc__card--sell:hover .swh-cc__sellb{background:#D8B874}
+@media (min-width:750px){
+  .swh-cc{padding-top:48px}
+  .swh-cc__track{gap:16px;padding:0 24px 6px;scroll-padding-left:24px}
+  .swh-cc__card{flex-basis:calc((100% - 32px)/2.4)}
+  .swh-cc__nav{display:flex}
+  .swh-cc__name{font-size:28px;left:24px;bottom:22px}
+  .swh-cc__go{right:20px;bottom:20px}
+}
+@media (min-width:1100px){
+  .swh-cc__card{flex-basis:calc((100% - 48px)/3.5)}
+  .swh-cc__track{padding-left:max(24px,calc((100% - 1200px)/2 + 24px));scroll-padding-left:max(24px,calc((100% - 1200px)/2 + 24px))}
+}

@@ -48,6 +48,48 @@
     </a>
   </section>
 
+  {%- comment -%} 2. Collection cards slider (blocks of type "card"; the last card always invites sellers). Swipe on phones, arrows on desktop. {%- endcomment -%}
+  {%- assign has_cards = false -%}
+  {%- for block in section.blocks -%}{%- if block.type == 'card' -%}{%- assign has_cards = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if has_cards -%}
+  <section class="swh-cc" aria-label="Shop by collection">
+    <div class="swh-cc__head swh-wrap">
+      <div>
+        <p class="swh-kick">OUR COLLECTIONS</p>
+        <h2 class="swh-h2 swh-h2--tight">Shop by collection</h2>
+      </div>
+      <div class="swh-cc__nav">
+        <button type="button" class="swh-cc__btn" data-cc-dir="-1" aria-label="Previous collections"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="swh-cc__btn" data-cc-dir="1" aria-label="Next collections"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="swh-cc__track" data-cc-track>
+      {%- for block in section.blocks -%}
+        {%- unless block.type == 'card' -%}{%- continue -%}{%- endunless -%}
+        {%- assign c = block.settings.collection -%}
+        {%- assign cimg = block.settings.image | default: c.featured_image | default: c.products[0].featured_media.preview_image -%}
+        <a class="swh-cc__card" href="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+          {%- if cimg != blank -%}{{ cimg | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 340px, (min-width: 750px) 40vw, 74vw', alt: '' }}{%- endif -%}
+          <span class="swh-cc__name">{{ block.settings.title | default: c.title | escape }}</span>
+          <span class="swh-cc__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+      {%- endfor -%}
+      <a class="swh-cc__card swh-cc__card--sell" href="{{ sell_link }}">
+        <span class="swh-cc__sell">
+          <span class="swh-cc__sellk">FOR SELLERS</span>
+          <span class="swh-cc__sellt">Sell with us</span>
+          <span class="swh-cc__sellp">List your suits on Sufias. We take the orders, ship with PostEx and pay you after delivery.</span>
+          <span class="swh-cc__sellb">Start selling</span>
+        </span>
+      </a>
+    </div>
+  </section>
+  <script>
+    (function(){var r=document.currentScript.previousElementSibling,t=r.querySelector('[data-cc-track]');
+      r.querySelectorAll('[data-cc-dir]').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.swh-cc__card');var step=c?c.getBoundingClientRect().width+16:300;t.scrollBy({left:step*+b.getAttribute('data-cc-dir'),behavior:'smooth'});});});})();
+  </script>
+  {%- endif -%}
+
   {%- render 'sufias-promo-banner', place: 'home' -%}
 
   {%- comment -%} 3. Search + categories {%- endcomment -%}
@@ -62,6 +104,7 @@
     {%- if section.blocks.size > 0 -%}
     <div class="swh-catrow">
       {%- for block in section.blocks -%}
+        {%- unless block.type == 'category' -%}{%- continue -%}{%- endunless -%}
         {%- assign c = block.settings.collection -%}
         {%- assign c_count = 0 -%}
         {%- for cp in c.products limit: 250 -%}{%- if cp.available and cp.tags contains 'booking' -%}{%- if settings.sufias_hide_abayas -%}{%- if cp.type == 'Abaya' or cp.tags contains 'abaya' or cp.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}{%- assign c_count = c_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
@@ -283,9 +326,18 @@
         { "type": "text", "id": "title", "label": "Name" },
         { "type": "image_picker", "id": "image", "label": "Photo (empty = collection photo)" }
       ]
+    },
+    {
+      "type": "card",
+      "name": "Collection card (slider)",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Name on photo" },
+        { "type": "image_picker", "id": "image", "label": "Photo (empty = collection photo)" }
+      ]
     }
   ],
-  "max_blocks": 8,
+  "max_blocks": 16,
   "presets": [{ "name": "Sufias wholesale home" }]
 }
 {% endschema %}

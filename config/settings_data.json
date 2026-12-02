@@ -634,7 +634,7 @@
               "title": "WHOLESALE",
               "url": "shopify://pages/booking",
               "open_link": "_self",
-              "menu": "main-menu",
+              "menu": "",
               "icon": "",
               "cus_cl": false,
               "cl": "#1d1c1a",
@@ -665,7 +665,8 @@
               "enable_packery": true,
               "r_s_h_item": "20",
               "r_s_v_item": "30"
-            }
+            },
+            "disabled": true
           },
           "334013b4-82f3-4046-8371-eaf3c3340153": {
             "type": "drop",
@@ -690,10 +691,10 @@
           "drop_awyTQR": {
             "type": "drop",
             "settings": {
-              "title": "WINTER",
-              "url": "shopify://collections/winter-collection",
+              "title": "COLLECTIONS",
+              "url": "/collections",
               "open_link": "_self",
-              "menu": "",
+              "menu": "collections-menu",
               "icon": "",
               "cus_cl": false,
               "cl": "#9b2c2c",
@@ -788,9 +789,9 @@
         },
         "block_order": [
           "drop_X6hEGj",
+          "drop_awyTQR",
           "mega_7NKt4c",
           "334013b4-82f3-4046-8371-eaf3c3340153",
-          "drop_awyTQR",
           "drop_JD8UT4",
           "556a85dc-041d-4d44-8c22-263ed70a8b48",
           "drop_YXhthE",
@@ -1512,10 +1513,10 @@
           "menu_ecD4UE": {
             "type": "menu",
             "settings": {
-              "title": "WINTER",
-              "url": "shopify://collections/winter-collection",
+              "title": "COLLECTIONS",
+              "url": "/collections",
               "open_link": "_self",
-              "menu": "",
+              "menu": "collections-menu",
               "lb": "",
               "lb_cl": "",
               "icons_op": "2",

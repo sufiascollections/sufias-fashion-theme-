@@ -39,13 +39,45 @@
             "collection": "2-piece",
             "title": "Maxi Chiffon"
           }
+        },
+        "card_silk": {
+          "type": "card",
+          "settings": {
+            "collection": "silk-collection",
+            "title": "Silk"
+          }
+        },
+        "card_winter": {
+          "type": "card",
+          "settings": {
+            "collection": "winter-collection",
+            "title": "Winter"
+          }
+        },
+        "card_abaya": {
+          "type": "card",
+          "settings": {
+            "collection": "abaya-collections",
+            "title": "Abaya"
+          }
+        },
+        "card_summer": {
+          "type": "card",
+          "settings": {
+            "collection": "lawn-3-piece",
+            "title": "Summer"
+          }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
         "cat_3",
-        "cat_4"
+        "cat_4",
+        "card_silk",
+        "card_winter",
+        "card_abaya",
+        "card_summer"
       ],
       "settings": {
         "show_topbar": false,
