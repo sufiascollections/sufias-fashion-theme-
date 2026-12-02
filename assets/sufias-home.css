@@ -299,7 +299,7 @@
 .swh-pc__code{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A8843E;margin:2px 0}
 
 /* Collection cards slider under the hero (2026-12-02). Swipe on phones, about 3.5 cards on desktop. */
-.swh-cc{padding-top:32px}
+.swh-cc{padding-top:32px;scroll-margin-top:90px}
 .swh-cc__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
 .swh-cc__nav{display:none;gap:10px}
 .swh-cc__btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--g);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}

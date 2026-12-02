@@ -52,7 +52,7 @@
   {%- assign has_cards = false -%}
   {%- for block in section.blocks -%}{%- if block.type == 'card' -%}{%- assign has_cards = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- if has_cards -%}
-  <section class="swh-cc" aria-label="Shop by collection">
+  <section class="swh-cc" id="collections" aria-label="Shop by collection">
     <div class="swh-cc__head swh-wrap">
       <div>
         <p class="swh-kick">OUR COLLECTIONS</p>

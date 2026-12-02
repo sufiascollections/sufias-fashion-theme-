@@ -692,7 +692,7 @@
             "type": "drop",
             "settings": {
               "title": "COLLECTIONS",
-              "url": "/collections",
+              "url": "/#collections",
               "open_link": "_self",
               "menu": "collections-menu",
               "icon": "",
@@ -1514,7 +1514,7 @@
             "type": "menu",
             "settings": {
               "title": "COLLECTIONS",
-              "url": "/collections",
+              "url": "/#collections",
               "open_link": "_self",
               "menu": "collections-menu",
               "lb": "",
