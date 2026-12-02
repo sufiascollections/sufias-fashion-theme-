@@ -10,6 +10,7 @@
 {
   "current": {
     "purchase_code": "",
+    "body_bg": "#FBF6EE",
     "use_rtl": "0",
     "header_design": "inline",
     "logo": "shopify://shop_images/Gemini_Generated_Image_8gdnq48gdnq48gdn.jpg",
@@ -21,7 +22,25 @@
     "logo_tr": "shopify://shop_images/header-logo-01.png",
     "logo_tr_width": 160,
     "mobile_nav_type": "1",
+    "heading_color": "#1F2833",
+    "text_color": "#57524a",
+    "accent_color": "#2A3544",
+    "secondary_color": "#1d1c1a",
+    "border_color": "#EADCCB",
+    "border_primary_color": "#1d1c1a",
     "price_primary": "#2A3544",
+    "price_secondary": "#6e685f",
+    "link_color": "#57524a",
+    "link_color_hover": "#2A3544",
+    "btn_bg": "#2A3544",
+    "btn_color": "#ffffff",
+    "cl_lazyload": "#2A3544",
+    "bg_lazyload": "#f3ece0",
+    "bg_tooltip": "#1d1c1a",
+    "cl_tooltip": "#ffffff",
+    "sw_primary": "#1d1c1a",
+    "sw_secondary": "#6e685f",
+    "sw_border": "#EADCCB",
     "font_source": "2",
     "fnt_fm_sp2": "poppins_n4",
     "fnt_fm_sp3": "libre_baskerville_n4",
@@ -35,6 +54,10 @@
     "label_sale_style": "2",
     "use_new_badge": false,
     "sale_badge_color": "#9b2c2c",
+    "new_badge_color": "#2A3544",
+    "preorder_badge_color": "#8b6b3d",
+    "soldout_badge_color": "#6e685f",
+    "custom_badge_color": "#2f6b4f",
     "enable_quickview": false,
     "type_qv": "2",
     "enable_quickshop": false,
@@ -605,6 +628,45 @@
       "header-inline": {
         "type": "header-inline",
         "blocks": {
+          "drop_X6hEGj": {
+            "type": "drop",
+            "settings": {
+              "title": "WHOLESALE",
+              "url": "shopify://pages/booking",
+              "open_link": "_self",
+              "menu": "main-menu",
+              "icon": "",
+              "cus_cl": false,
+              "cl": "#1d1c1a",
+              "lb": "",
+              "lb_cl": "",
+              "lazy_mn": true,
+              "pos_sub": "bottom",
+              "pos": "left",
+              "item_fsize": 13,
+              "sp_bettewn_item": 20
+            }
+          },
+          "mega_6hDfqc": {
+            "type": "mega",
+            "settings": {
+              "title": "Silk",
+              "url": "",
+              "open_link": "_self",
+              "icon": "",
+              "cus_cl": false,
+              "cl": "#ec0101",
+              "lb": "",
+              "lb_cl": "#00badb",
+              "pos_sub": "bottom",
+              "wid": "cus",
+              "cus_wid": 1200,
+              "id": 1,
+              "enable_packery": true,
+              "r_s_h_item": "20",
+              "r_s_v_item": "30"
+            }
+          },
           "334013b4-82f3-4046-8371-eaf3c3340153": {
             "type": "drop",
             "disabled": true,
@@ -704,25 +766,6 @@
               "sp_bettewn_item": 20
             }
           },
-          "drop_X6hEGj": {
-            "type": "drop",
-            "settings": {
-              "title": "WHOLESALE",
-              "url": "shopify://pages/booking",
-              "open_link": "_self",
-              "menu": "main-menu",
-              "icon": "",
-              "cus_cl": false,
-              "cl": "#1d1c1a",
-              "lb": "",
-              "lb_cl": "",
-              "lazy_mn": true,
-              "pos_sub": "bottom",
-              "pos": "left",
-              "item_fsize": 13,
-              "sp_bettewn_item": 20
-            }
-          },
           "drop_swh_sell": {
             "type": "drop",
             "settings": {
@@ -745,6 +788,7 @@
         },
         "block_order": [
           "drop_X6hEGj",
+          "mega_6hDfqc",
           "334013b4-82f3-4046-8371-eaf3c3340153",
           "drop_awyTQR",
           "drop_JD8UT4",
@@ -1027,18 +1071,18 @@
           "btn_config-0": {
             "type": "custom1",
             "settings": {
-              "color_primary": "#2A3544",
+              "color_primary": "#2a3544",
               "color_second": "#ffffff",
-              "color_primary_hover": "#1E2733",
+              "color_primary_hover": "#1e2733",
               "color_second_hover": "#ffffff"
             }
           },
           "btn_config-1": {
             "type": "custom2",
             "settings": {
-              "color_primary": "#F4E4CF",
+              "color_primary": "#f4e4cf",
               "color_second": "#1d1c1a",
-              "color_primary_hover": "#C9A45C",
+              "color_primary_hover": "#c9a45c",
               "color_second_hover": "#1d1c1a"
             }
           }
@@ -1438,6 +1482,19 @@
       "mb_nav": {
         "type": "mb_nav",
         "blocks": {
+          "menu_4j8pPA": {
+            "type": "menu",
+            "settings": {
+              "title": "WHOLESALE",
+              "url": "shopify://pages/booking",
+              "open_link": "_self",
+              "menu": "",
+              "lb": "",
+              "lb_cl": "",
+              "icons_op": "2",
+              "icon": "las la-chair"
+            }
+          },
           "menu_Dg8hwd": {
             "type": "menu",
             "disabled": true,
@@ -1507,39 +1564,6 @@
               "icon": ""
             }
           },
-          "menu_4j8pPA": {
-            "type": "menu",
-            "settings": {
-              "title": "WHOLESALE",
-              "url": "shopify://pages/booking",
-              "open_link": "_self",
-              "menu": "",
-              "lb": "",
-              "lb_cl": "",
-              "icons_op": "2",
-              "icon": "las la-chair"
-            }
-          },
-          "mb_nav-4": {
-            "type": "wis",
-            "settings": {}
-          },
-          "mb_nav-5": {
-            "type": "sea",
-            "settings": {}
-          },
-          "mb_nav-6": {
-            "type": "acc",
-            "settings": {}
-          },
-          "mb_nav-8": {
-            "type": "lang",
-            "settings": {}
-          },
-          "mb_nav-9": {
-            "type": "cur",
-            "settings": {}
-          },
           "menu_swh_sell": {
             "type": "menu",
             "settings": {
@@ -1578,6 +1602,26 @@
               "icons_op": "0",
               "icon": ""
             }
+          },
+          "mb_nav-4": {
+            "type": "wis",
+            "settings": {}
+          },
+          "mb_nav-5": {
+            "type": "sea",
+            "settings": {}
+          },
+          "mb_nav-6": {
+            "type": "acc",
+            "settings": {}
+          },
+          "mb_nav-8": {
+            "type": "lang",
+            "settings": {}
+          },
+          "mb_nav-9": {
+            "type": "cur",
+            "settings": {}
           }
         },
         "block_order": [
@@ -2364,27 +2408,22 @@
       "extras": {
         "type": "extras",
         "settings": {}
+      },
+      "sufias-market-footer": {
+        "type": "sufias-market-footer",
+        "settings": {
+          "about": "Pakistan's wholesale suits marketplace. Embroidered suits from Sufias and verified sellers, for boutiques and online sellers.",
+          "whatsapp": "923014509210",
+          "whatsapp_label": "+92 301 4509210",
+          "email": "sufiasfashionofficial@gmail.com",
+          "address": "Plot 500, Pindi Stop, Maulana Shaukat Ali Road, Kot Lakhpat, Lahore"
+        }
       }
     },
     "content_for_index": [],
     "blocks": {
       "442549160356511856": {
         "type": "shopify://apps/ck-whatsapp/blocks/app-embed-block/ce4c5d89-06d5-4502-b18d-35d424a3f693",
-        "disabled": false,
-        "settings": {}
-      },
-      "1232542678405107163": {
-        "type": "shopify://apps/instafeed/blocks/head-block/c447db20-095d-4a10-9725-b5977662c9d5",
-        "disabled": false,
-        "settings": {}
-      },
-      "17754088914158789468": {
-        "type": "shopify://apps/easysell-cod-form/blocks/app-embed/7bfd0a95-6839-4f02-b2ee-896832dbe67e",
-        "disabled": false,
-        "settings": {}
-      },
-      "14060646107696862457": {
-        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
       },
@@ -2404,29 +2443,6 @@
         "disabled": true,
         "settings": {}
       }
-    },
-    "body_bg": "#FBF6EE",
-    "heading_color": "#1F2833",
-    "text_color": "#57524a",
-    "accent_color": "#2A3544",
-    "secondary_color": "#1d1c1a",
-    "border_color": "#EADCCB",
-    "border_primary_color": "#1d1c1a",
-    "price_secondary": "#6e685f",
-    "link_color": "#57524a",
-    "link_color_hover": "#2A3544",
-    "btn_bg": "#2A3544",
-    "btn_color": "#ffffff",
-    "cl_lazyload": "#2A3544",
-    "bg_lazyload": "#f3ece0",
-    "bg_tooltip": "#1d1c1a",
-    "cl_tooltip": "#ffffff",
-    "sw_primary": "#1d1c1a",
-    "sw_secondary": "#6e685f",
-    "sw_border": "#EADCCB",
-    "new_badge_color": "#2A3544",
-    "preorder_badge_color": "#8b6b3d",
-    "soldout_badge_color": "#6e685f",
-    "custom_badge_color": "#2f6b4f"
+    }
   }
 }

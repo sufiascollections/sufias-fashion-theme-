@@ -12,7 +12,7 @@
         <a class="shb-link" href="{{ a.url }}">
           <div class="shb-img">
             {%- if a.image -%}
-            {{ a.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,480,640', sizes: '(min-width: 990px) 380px, (min-width: 600px) 45vw, 85vw', alt: a.image.alt | default: a.title }}
+            {{ a.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,480,640', sizes: '(min-width: 990px) 280px, (min-width: 600px) 45vw, 85vw', alt: a.image.alt | default: a.title }}
             {%- endif -%}
           </div>
           <div class="shb-body">
@@ -41,7 +41,7 @@
 .shb-ex{font-size:15px;line-height:1.5;color:var(--mut);margin:0}
 .shb-more{margin-top:auto;padding-top:6px;color:var(--g);font-weight:600;text-decoration:underline;min-height:32px;display:flex;align-items:center}
 @media (min-width:600px){.shb-grid{grid-auto-columns:46%}}
-@media (min-width:990px){.shb-grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}.shb-link:hover .shb-title{text-decoration:underline}}
+@media (min-width:990px){.shb-grid{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}.shb-link:hover .shb-title{text-decoration:underline}}
 </style>
 {%- endif -%}
 {% schema %}

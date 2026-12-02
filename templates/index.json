@@ -50,18 +50,23 @@
       "settings": {
         "show_topbar": false,
         "min_suits": 12,
-        "collection": "new-arrivals",
-        "products_limit": 8,
         "shop_url": "shopify://pages/booking",
-        "sell_url": "shopify://pages/sell"
+        "sell_url": "shopify://pages/sell",
+        "collection": "new-arrivals",
+        "products_limit": 8
       }
     },
     "sufias_home_blog": {
       "type": "sufias-home-blog",
-      "settings": {"blog": "news", "heading": "Wholesale guides for boutiques", "limit": 6}
+      "settings": {
+        "blog": "news",
+        "heading": "Wholesale guides for boutiques",
+        "limit": 4
+      }
     },
     "home_blog": {
       "type": "blog-post",
+      "disabled": true,
       "settings": {
         "design_heading": "1",
         "heading_align": "t4s-text-center",
@@ -100,8 +105,7 @@
         "layout": "t4s-container-wrap",
         "mg": ",,50px,",
         "mg_mb": ",,30px,"
-      },
-      "disabled": true
+      }
     },
     "home_faq": {
       "type": "accordion",
@@ -172,6 +176,7 @@
         "faq_6",
         "faq_7"
       ],
+      "disabled": true,
       "settings": {
         "design_heading": "1",
         "heading_align": "t4s-text-center",
@@ -192,8 +197,7 @@
         "custom_width": 900,
         "mg": ",,50px,",
         "mg_mb": ",,30px,"
-      },
-      "disabled": true
+      }
     },
     "slideshow_KMf3zM": {
       "type": "slideshow",
@@ -411,6 +415,7 @@
         "image_parent_afrRAp",
         "image_parent_DbAXJf"
       ],
+      "disabled": true,
       "settings": {
         "se_height": "t4s_ratioadapt_f",
         "custom_dk": true,
@@ -449,8 +454,7 @@
         "pd_mb": "",
         "use_cus_css": true,
         "code_cus_css": "@media (max-width: 767px) {\n  .SectionID .t4s-slideshow-inner { height: 300px; }\n  .SectionID .t4s-slideshow-inner::before { padding-top: 0; }\n  .SectionID .t4s-slideshow-inner::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.42));\n    z-index: 1;\n    pointer-events: none;\n  }\n  .SectionID .t4s-content-position { width: 100%; max-width: none; padding-left: 0 !important; padding-right: 0 !important; }\n  .SectionID #b_custom_text_4f4kY7 { width: 100%; font-size: clamp(38px, 15.5vw, 62px); line-height: 1.05 !important; }\n  .SectionID #b_custom_text_4f4kY7 { font-weight: 300; text-shadow: 0 2px 8px rgba(0,0,0,.7); animation: none; opacity: 1; }\n  .SectionID #b_custom_button_mobile_order { animation: none; opacity: 1; background: transparent; color: #ffffff; border: 1px solid #ffffff; }\n}\n@media (min-width: 768px) {\n  .SectionID #b_custom_button_mobile_order { display: none; }\n}"
-      },
-      "disabled": true
+      }
     },
     "categories_section_i4cq3z": {
       "type": "categories_section",
@@ -539,6 +543,7 @@
         "collection_item_B6dacP",
         "view_all_abpAf4"
       ],
+      "disabled": true,
       "name": "Categories Section",
       "settings": {
         "top_heading": "",
@@ -567,11 +572,11 @@
         "pd_mb": "",
         "use_cus_css": false,
         "code_cus_css": ""
-      },
-      "disabled": true
+      }
     },
     "featured_collection_Ck7dUN": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "Featured collection",
       "settings": {
         "design_heading": "2",
@@ -642,11 +647,11 @@
         "pd_mb": "",
         "use_cus_css": false,
         "code_cus_css": ""
-      },
-      "disabled": true
+      }
     },
     "featured_collection_xwPW7d": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "Featured collection",
       "settings": {
         "design_heading": "3",
@@ -717,8 +722,7 @@
         "pd_mb": "",
         "use_cus_css": false,
         "code_cus_css": ""
-      },
-      "disabled": true
+      }
     },
     "scrolling_text_9LWWeE": {
       "type": "scrolling-text",
@@ -839,6 +843,7 @@
         "image_parent_9ETQk9",
         "image_parent_VDXrgz"
       ],
+      "disabled": true,
       "settings": {
         "se_height": "t4s_ratioadapt_f",
         "custom_dk": true,
@@ -877,8 +882,7 @@
         "pd_mb": "",
         "use_cus_css": false,
         "code_cus_css": ".SectionID {\nbackground-color:red\n}"
-      },
-      "disabled": true
+      }
     },
     "featured_collection_f86ECd": {
       "type": "featured-collection",
@@ -1001,6 +1005,7 @@
         "1646035040fee424aa-2",
         "1646035040fee424aa-1"
       ],
+      "disabled": true,
       "settings": {
         "design_heading": "6",
         "heading_align": "t4s-text-center",
@@ -1036,8 +1041,7 @@
         "pd_mb": "",
         "use_cus_css": false,
         "code_cus_css": ".SectionID {\nbackground-color:red\n}"
-      },
-      "disabled": true
+      }
     },
     "164620932069107a3a": {
       "type": "shipping",
@@ -1089,6 +1093,7 @@
         "164620932047c7965f-2",
         "164620932047c7965f-3"
       ],
+      "disabled": true,
       "settings": {
         "design_heading": "2",
         "heading_align": "t4s-text-center",
@@ -1132,8 +1137,7 @@
         "pd_mb": "55px,,25px,",
         "use_cus_css": false,
         "code_cus_css": ".SectionID {\nbackground-color:red\n}"
-      },
-      "disabled": true
+      }
     },
     "contact_form_8wCgc4": {
       "type": "contact-form",
@@ -1181,38 +1185,15 @@
     },
     "176859285929332e05": {
       "type": "_blocks",
-      "settings": {},
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "17899103807e2996f2": {
       "type": "apps",
-      "blocks": {
-        "instafeed_app_block_tEPjfM": {
-          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
-          "settings": {
-            "title": "",
-            "title_color": "",
-            "title_size_v2": 0,
-            "alignment": "center",
-            "instafeed_margin_top": 0,
-            "instafeed_margin_bottom": 0,
-            "instafeed_margin_sides": 0,
-            "show_instagram_link": false,
-            "link_alignment": "left",
-            "link_color": "#1d1c1a",
-            "background_color": "",
-            "feed_id": "",
-            "html_area": ""
-          }
-        }
-      },
-      "block_order": [
-        "instafeed_app_block_tEPjfM"
-      ],
+      "disabled": true,
       "settings": {
         "include_margins": true
-      },
-      "disabled": true
+      }
     },
     "main_pagebrands_hRaJnx": {
       "type": "main-pagebrands",
