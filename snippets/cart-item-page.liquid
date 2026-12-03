@@ -40,7 +40,7 @@
                  <a href="{{ item_url }}" class="t4s-page_cart__title">{{ item_pr.title }}</a>
                  <div class="t4s-page_cart__meta">
                     {%- assign qv_key = item_pr.id -%}
-                    {%- unless item_pr.has_only_default_variant or item_variant.title contains 'mczr_price_' -%}{%- assign qv_key = item_id -%}{%- for option in item.options_with_values -%}<p class="t4s-cart_meta_variant">{{ option.name }}: <strong>{{ option.value }}</strong></p>{%- endfor -%}{%- endunless -%}                    
+                    {%- unless item_pr.has_only_default_variant or item_variant.title contains 'mczr_price_' -%}{%- assign qv_key = item_id -%}{%- for option in item.options_with_values -%}{%- assign sfx_on = option.name | downcase -%}<p class="t4s-cart_meta_variant">{{ option.name }}: {% if sfx_on == 'color' or sfx_on == 'colour' %}<strong class="sfx-opt">{%- render 'sufias-colour-swatch', name: option.value, image: item_variant.featured_image -%}{{ option.value }}</strong>{% else %}<strong>{{ option.value }}</strong>{% endif %}</p>{%- endfor -%}{%- endunless -%}                    
                     {%- if item.selling_plan_allocation != blank %}<p class="t4s-cart_selling_plan">{{ item.selling_plan_allocation.selling_plan.name }}</p>{% endif -%}
                     {%- assign property_size = item.properties | size -%}
                     {%- if property_size > 0 -%}

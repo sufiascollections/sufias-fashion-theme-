@@ -152,3 +152,21 @@ body{color:#2A3544}
 .sfm-seller-bar__btn:hover{background:#D8B874}
 .sfm-seller-bar__link{color:#F3E9D6!important;border:1px solid rgba(243,233,214,.45)}
 @media (max-width:420px){.sfm-seller-bar__txt{display:none}.sfm-seller-bar{gap:10px}}
+
+/* Colour chip next to the colour name in the mini cart and cart page (snippets/sufias-colour-swatch.liquid) */
+.sfx-opt{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.sfx-sw{flex:0 0 auto;display:inline-block;width:20px;height:20px;border-radius:5px;overflow:hidden;background:var(--sfx-c,#ddd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);vertical-align:middle}
+.sfx-sw img{display:block;width:100%;height:100%;object-fit:cover}
+.t4s-page_cart__meta .sfx-sw{width:22px;height:22px}
+
+/* Add to cart: suit photo flies into the cart icon (snippets/sufias-marketplace-cta.liquid) */
+.sfx-fly{position:fixed;z-index:2147483000;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:14px;overflow:visible;pointer-events:none;will-change:transform,opacity}
+.sfx-fly__img{display:block;width:100%;height:100%;border-radius:14px;object-fit:cover;background:#F1ECE2;border:3px solid #fff;box-shadow:0 10px 28px rgba(31,40,51,.35)}
+.sfx-fly__n{position:absolute;right:-8px;top:-8px;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:#C9A45C;color:#1F2833;font:700 14px/28px system-ui,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sfx-fly__dots{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);display:flex;gap:3px}
+.sfx-fly__dots i{width:12px;height:12px;border-radius:50%;background:var(--sfx-c,#ddd);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sfx-bump{animation:sfx-bump .55s ease}
+@keyframes sfx-bump{0%{transform:scale(1)}35%{transform:scale(1.35)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+.sfx-added{position:fixed;z-index:2147483001;left:50%;top:16px;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:#2A3544;color:#fff;font:600 15px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(31,40,51,.3);transition:opacity .25s,transform .25s;pointer-events:none}
+.sfx-added.is-in{opacity:1;transform:translate(-50%,0)}
+.sfx-added b{color:#E6C98A}

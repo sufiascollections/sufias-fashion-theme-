@@ -1,0 +1,23 @@
+{%- comment -%}
+  Small colour chip for a colour name (same colours as the product page "Choose colours" box).
+  Usage: {% render 'sufias-colour-swatch', name: 'Navy Blue', image: variant.featured_image, class: 'my-class' %}
+  Known names use the hex list below; unknown names fall back to the variant image, then to the CSS colour name.
+{%- endcomment -%}
+{%- liquid
+  assign sw_key = name | downcase | remove: ' ' | remove: '-' | remove: '_' | remove: '/' | remove: '.' | remove: "'"
+  assign sw_map = 'navyblue:#1f2a44,navy:#1f2a44,magenta:#b0175f,black:#111111,white:#ffffff,purple:#5b2a6e,olivegreen:#6b7b2f,olive:#6b7b2f,maroon:#6b1d2a,mehroon:#7b1e2b,burgundy:#800020,bottlegreen:#0b4d34,emeraldgreen:#047857,sagegreen:#9caf88,mintgreen:#a8e0c5,teal:#0f5257,deepteal:#0f5257,royalblue:#2a4fb5,skyblue:#87bde3,blue:#2c5aa0,pink:#e58fb0,hotpink:#e0157a,teapink:#f1c4c4,dustyrose:#c08081,peach:#f6a68a,mustard:#d4a017,yellow:#e9c23a,cream:#f3e9d2,beige:#e3d3bd,skinbeige:#e3d3bd,grey:#8a8f93,gray:#8a8f93,lightgrey:#d3d3d3,charcoalgrey:#36454f,brown:#6f4e37,camel:#c19a6b,lilac:#c49ad8,mauve:#b784a7,plum:#6e1f5c,red:#b3202a,orange:#e07a2b,green:#2f7d4a,rust:#a5482b,firozi:#2fb3b3,ferozi:#2fb3b3,offwhite:#f4efe4' | split: ','
+  assign sw_hex = ''
+  for sw_pair in sw_map
+    assign sw_kv = sw_pair | split: ':'
+    if sw_kv[0] == sw_key
+      assign sw_hex = sw_kv[1]
+      break
+    endif
+  endfor
+  if sw_hex == '' and image == blank
+    assign sw_hex = sw_key
+  endif
+-%}
+<span class="sfx-sw{% if class %} {{ class }}{% endif %}" aria-hidden="true"{% if sw_hex != '' %} style="--sfx-c:{{ sw_hex }}"{% endif %}>
+  {%- if sw_hex == '' and image != blank -%}{{ image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22 }}{%- endif -%}
+</span>
