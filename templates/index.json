@@ -95,7 +95,10 @@
             "label": "Summer",
             "kicker": "SUMMER WHOLESALE",
             "title": "Summer Lawn Suits",
-            "text": "Light, breathable lawn 3-piece suits in fresh prints. Stock up early for the season."
+            "text": "Light, breathable lawn 3-piece suits in fresh prints. Stock up early for the season.",
+            "image_1": "shopify://shop_images/deep-plum-floral-embroidered-3-piece-lawn-suit.png",
+            "image_2": "shopify://shop_images/leaf-green-lawn-3-piece-suit.png",
+            "image_3": "shopify://shop_images/3-piece-printed-lawn-suit-lilac-floral.png"
           }
         },
         "show_abaya": {
