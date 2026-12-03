@@ -67,6 +67,46 @@
             "collection": "lawn-3-piece",
             "title": "Summer"
           }
+        },
+        "show_winter": {
+          "type": "show",
+          "settings": {
+            "collection": "winter-collection",
+            "label": "Winter",
+            "kicker": "WINTER WHOLESALE 2026",
+            "title": "Winter Cotton Suits",
+            "text": "Embroidered winter cotton 3-piece suits at wholesale rates. Warm fabric, neat stitching, packed and shipped from Lahore."
+          }
+        },
+        "show_silk": {
+          "type": "show",
+          "settings": {
+            "collection": "silk-collection",
+            "label": "Silk",
+            "kicker": "FESTIVE WHOLESALE",
+            "title": "Sheesha Silk Suits",
+            "text": "Rich sheesha silk 3-piece suits with fine embroidery. Made for wedding and festive season orders."
+          }
+        },
+        "show_summer": {
+          "type": "show",
+          "settings": {
+            "collection": "lawn-3-piece",
+            "label": "Summer",
+            "kicker": "SUMMER WHOLESALE",
+            "title": "Summer Lawn Suits",
+            "text": "Light, breathable lawn 3-piece suits in fresh prints. Stock up early for the season."
+          }
+        },
+        "show_abaya": {
+          "type": "show",
+          "settings": {
+            "collection": "abaya-collections",
+            "label": "Abaya",
+            "kicker": "ABAYA WHOLESALE",
+            "title": "Abaya Collection",
+            "text": "Graceful everyday and occasion abayas in modest cuts and soft, easy-care fabrics."
+          }
         }
       },
       "block_order": [
@@ -77,7 +117,11 @@
         "card_silk",
         "card_winter",
         "card_abaya",
-        "card_summer"
+        "card_summer",
+        "show_winter",
+        "show_silk",
+        "show_summer",
+        "show_abaya"
       ],
       "settings": {
         "show_topbar": false,

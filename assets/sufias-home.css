@@ -333,3 +333,52 @@
   .swh-cc__card{flex-basis:calc((100% - 48px)/3.5)}
   .swh-cc__track{padding-left:max(24px,calc((100% - 1200px)/2 + 24px));scroll-padding-left:max(24px,calc((100% - 1200px)/2 + 24px))}
 }
+
+/* Collection showcase (2026-12-03): text left, auto-sliding photo spread right. Mobile: photos first, text below. */
+.swh-sx__in{max-width:1280px;margin:0 auto;padding:0 16px;display:grid;gap:22px}
+.swh-sx__text{order:2;display:grid}
+.swh-sx__copy{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+.swh-sx__copy.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .15s,transform .6s ease .15s,visibility 0s}
+.swh-sx__kick{font-size:12px;letter-spacing:.18em;font-weight:700;color:#A8843E;margin:0 0 10px!important}
+.swh .swh-sx__h{font-family:var(--swh-head,'Playfair Display',serif);font-size:32px;line-height:1.1;font-weight:600;color:var(--ink)}
+.swh .swh-sx__p{font-size:16px;line-height:1.6;color:var(--mut);margin:12px 0 0!important;max-width:440px}
+.swh .swh-sx__meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0!important}
+.swh-sx__meta span{font-size:13px;line-height:1.3;padding:7px 12px;border-radius:999px;background:#F1ECE2;color:var(--ink);border:1px solid var(--line)}
+.swh .swh-sx__btn{margin-top:20px;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--g);color:#fff;font-weight:600;font-size:15px;transition:background .2s,gap .2s}
+.swh .swh-sx__btn:hover{background:var(--g2);gap:14px}
+.swh-sx__dots{grid-area:2/1;display:flex;align-items:center;gap:6px;margin-top:18px}
+.swh-sx__dot{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;transition:width .4s ease}
+.swh-sx__dot i{display:block;position:relative;width:100%;height:3px;border-radius:3px;background:#DCD3C3;overflow:hidden}
+.swh-sx__dot i::after{content:"";position:absolute;inset:0;width:0;background:var(--g)}
+.swh-sx__dot.is-on{width:88px}
+.swh-sx__dot.is-on i::after{animation:swhSxFill var(--sx-dur,5500ms) linear forwards}
+.swh-sx.is-paused .swh-sx__dot.is-on i::after{animation-play-state:paused}
+.swh-sx.is-still .swh-sx__dot.is-on i::after{animation:none;width:100%}
+@keyframes swhSxFill{from{width:0}to{width:100%}}
+.swh-sx__stage{order:1;position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#1E2733;isolation:isolate}
+.swh-sx__slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.swh-sx__slide.is-on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s ease,visibility 0s}
+.swh-sx__pics{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.swh-sx__pic{position:relative;overflow:hidden;display:block}
+.swh-sx__pic:nth-child(3){display:none}
+.swh .swh-sx__pic img{object-position:center 22%;transform:scale(1.08);transition:transform 7s ease-out}
+.swh-sx__slide.is-on .swh-sx__pic img{transform:scale(1)}
+.swh-sx__slide::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 55% at 50% 52%,rgba(17,24,33,.5),rgba(17,24,33,0) 75%),linear-gradient(to top,rgba(17,24,33,.45),rgba(17,24,33,0) 45%)}
+.swh-sx__label{position:absolute;left:0;right:0;top:50%;z-index:2;transform:translateY(-50%);text-align:center;padding-left:.42em;color:#FBF6EE;font-family:var(--swh-head,'Playfair Display',serif);font-weight:600;font-size:40px;line-height:1;letter-spacing:.42em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.swh-sx__label::after{content:"";display:block;width:56px;height:2px;margin:18px auto 0;background:#C9A45C;transform:translateX(-.21em)}
+.swh-sx.is-still .swh-sx__pic img{transform:none;transition:none}
+@media (min-width:750px){
+  .swh-sx__in{padding:0 24px}
+  .swh-sx__stage{aspect-ratio:16/10}
+  .swh-sx__pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .swh-sx__pic:nth-child(3){display:block}
+  .swh-sx__label{font-size:64px}
+  .swh .swh-sx__h{font-size:40px}
+}
+@media (min-width:990px){
+  .swh-sx__in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:center}
+  .swh-sx__text{order:0}
+  .swh-sx__stage{order:0;aspect-ratio:auto;height:560px}
+  .swh .swh-sx__h{font-size:46px}
+  .swh-sx__label{font-size:76px}
+}

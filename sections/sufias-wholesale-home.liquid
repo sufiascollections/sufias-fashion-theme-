@@ -128,6 +128,86 @@
     </div>
   </div></section>
 
+  {%- comment -%} 5. Collection showcase (2026-12-03): text left, big photo spread right; auto-slides between "show" blocks (Winter, Silk, ...). Progress dashes are clickable. {%- endcomment -%}
+  {%- assign sx_n = 0 -%}
+  {%- for block in section.blocks -%}{%- if block.type == 'show' and block.settings.collection != blank -%}{%- assign sx_n = sx_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if sx_n > 0 -%}
+  <section class="swh-sx swh-mt" aria-roledescription="carousel" aria-label="Wholesale collections" data-sx>
+    <div class="swh-sx__in">
+      <div class="swh-sx__text">
+        {%- assign sx_i = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- unless block.type == 'show' and block.settings.collection != blank -%}{%- continue -%}{%- endunless -%}
+          {%- assign c = block.settings.collection -%}
+          <div class="swh-sx__copy{% if sx_i == 0 %} is-on{% endif %}" data-sx-copy{% if sx_i != 0 %} aria-hidden="true"{% endif %} {{ block.shopify_attributes }}>
+            <p class="swh-sx__kick">{{ block.settings.kicker | default: 'WHOLESALE COLLECTION' | escape }}</p>
+            <h2 class="swh-sx__h">{{ block.settings.title | default: c.title | escape }}</h2>
+            {%- if block.settings.text != blank -%}<p class="swh-sx__p">{{ block.settings.text | escape }}</p>{%- endif -%}
+            <p class="swh-sx__meta"><span>{{ c.products_count }} design{% if c.products_count != 1 %}s{% endif %}</span><span>Min. {{ settings.sufias_min_suits | default: 12 }} suits per order, mix any designs</span></p>
+            <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          {%- assign sx_i = sx_i | plus: 1 -%}
+        {%- endfor -%}
+        <div class="swh-sx__dots" role="tablist" aria-label="Choose collection">
+          {%- assign sx_i = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- unless block.type == 'show' and block.settings.collection != blank -%}{%- continue -%}{%- endunless -%}
+            <button type="button" class="swh-sx__dot{% if sx_i == 0 %} is-on{% endif %}" role="tab" aria-selected="{% if sx_i == 0 %}true{% else %}false{% endif %}" aria-label="{{ block.settings.title | default: block.settings.collection.title | escape }}" data-sx-dot="{{ sx_i }}"><i></i></button>
+            {%- assign sx_i = sx_i | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="swh-sx__stage">
+        {%- assign sx_i = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- unless block.type == 'show' and block.settings.collection != blank -%}{%- continue -%}{%- endunless -%}
+          {%- assign c = block.settings.collection -%}
+          <a class="swh-sx__slide{% if sx_i == 0 %} is-on{% endif %}" href="{{ c.url }}" data-sx-slide{% if sx_i != 0 %} aria-hidden="true" tabindex="-1"{% endif %} aria-label="{{ block.settings.title | default: c.title | escape }}">
+            <span class="swh-sx__pics">
+              {%- assign used = 0 -%}
+              {%- for img in (1..3) -%}
+                {%- assign key = 'image_' | append: img -%}
+                {%- assign pic = block.settings[key] -%}
+                {%- if pic == blank -%}{%- assign pidx = img | minus: 1 -%}{%- assign pic = c.products[pidx].featured_media.preview_image -%}{%- endif -%}
+                {%- if pic != blank -%}<span class="swh-sx__pic">{{ pic | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 270px, 50vw', alt: '' }}</span>{%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span class="swh-sx__label" aria-hidden="true">{{ block.settings.label | default: c.title | upcase | escape }}</span>
+          </a>
+          {%- assign sx_i = sx_i | plus: 1 -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  <script>
+    (function(){var r=document.currentScript.previousElementSibling;if(!r||!r.hasAttribute('data-sx'))return;
+      var copies=r.querySelectorAll('[data-sx-copy]'),slides=r.querySelectorAll('[data-sx-slide]'),dots=r.querySelectorAll('[data-sx-dot]'),n=slides.length,cur=0,timer=null,inView=false,paused=false,DUR=5500;
+      if(n<2){dots.forEach(function(d){d.hidden=true});return;}
+      var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(still)r.classList.add('is-still');
+      r.style.setProperty('--sx-dur',DUR+'ms');
+      function show(i){cur=(i+n)%n;[copies,slides,dots].forEach(function(list){list.forEach(function(el,k){var on=k===cur;el.classList.toggle('is-on',on);
+        if(el.hasAttribute('data-sx-dot'))el.setAttribute('aria-selected',on);else el.setAttribute('aria-hidden',!on);
+        var f=el.hasAttribute('data-sx-slide')?el:el.querySelector('a');if(f){on?f.removeAttribute('tabindex'):f.setAttribute('tabindex','-1');}});});
+        /* restart the dash fill animation */
+        var bar=dots[cur].querySelector('i');bar.style.animation='none';bar.offsetWidth;bar.style.animation='';}
+      function start(){stop();if(!still&&inView&&!paused){r.classList.remove('is-paused');timer=setInterval(function(){show(cur+1);},DUR);}else{r.classList.add('is-paused');}}
+      function stop(){if(timer){clearInterval(timer);timer=null;}}
+      dots.forEach(function(d){d.addEventListener('click',function(){show(+d.getAttribute('data-sx-dot'));start();});});
+      r.addEventListener('mouseenter',function(){paused=true;start();});
+      r.addEventListener('mouseleave',function(){paused=false;start();});
+      r.addEventListener('focusin',function(){paused=true;start();});
+      r.addEventListener('focusout',function(){paused=false;start();});
+      /* swipe on phones */
+      var x0=null;var st=r.querySelector('.swh-sx__stage');
+      st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;paused=true;start();},{passive:true});
+      st.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(cur+(dx<0?1:-1));}}x0=null;paused=false;start();},{passive:true});
+      if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;start();},{threshold:.35}).observe(r);}else{inView=true;start();}
+      document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+    })();
+  </script>
+  {%- endif -%}
+
   <section class="swh-wrap swh-sec" id="shop">
     <div class="swh-head">
       <h2 class="swh-h2">{{ s.products_title }}</h2>
@@ -198,26 +278,7 @@
   </section>
 
 
-  {%- comment -%} 7. Why buy here: photo collage {%- endcomment -%}
-  <section class="hsB swh-mt"><div class="hsB__in">
-    <div>
-      <p class="hs-eb">FOR BOUTIQUES &amp; ONLINE SELLERS</p>
-      <h2 class="hs-h">Why shop owners buy from Sufias</h2>
-      <ul class="swh-ticks">
-        <li><b>Factory-direct</b> from Sufias and checked sellers in Lahore</li>
-        <li><b>Quality checked</b> before any design goes live</li>
-        <li><b>New designs every week</b> in winter cotton, lawn and chiffon</li>
-        <li><b>Account statement</b> online: every order and payment in one place</li>
-        <li><b>WhatsApp support</b> from a real person in Lahore</li>
-      </ul>
-      <div class="hs-btns"><a class="hs-btn hs-green" href="{{ shop_link }}">Shop Wholesale</a><a class="hs-btn hs-line hs-line--g" href="{{ sell_link }}">Sell on Sufias</a></div>
-    </div>
-    <div class="hsB__pics">
-      <div>{%- if hero_img_2 != blank -%}{{ hero_img_2 | image_url: width: 900 | image_tag: alt: 'Sufias embroidered 3-piece suit, wholesale', loading: 'lazy', widths: '450,700,900', sizes: '(min-width: 750px) 330px, 55vw' }}{%- endif -%}</div>
-      <div>{%- if col_img_3 != blank -%}{{ col_img_3 | image_url: width: 600 | image_tag: alt: 'Sufias embroidered 3-piece suit, wholesale', loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 750px) 250px, 42vw' }}{%- endif -%}</div>
-      <div>{%- if col_img_4 != blank -%}{{ col_img_4 | image_url: width: 600 | image_tag: alt: 'Sufias embroidered 3-piece suit, wholesale', loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 750px) 250px, 42vw' }}{%- endif -%}</div>
-    </div>
-  </div></section>
+  {%- comment -%} 'Why shop owners buy from Sufias' collage removed by the owner (2026-12-03); the collection showcase above the product grid replaces it. {%- endcomment -%}
 
   {%- comment -%} 8. How it works: timeline {%- endcomment -%}
   <section class="swh-wrap swh-sec" id="how">
@@ -319,6 +380,20 @@
       ]
     },
     {
+      "type": "show",
+      "name": "Collection showcase slide",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Big word on the photo", "info": "e.g. WINTER" },
+        { "type": "text", "id": "kicker", "label": "Small line above heading" },
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Short text" },
+        { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty = 1st product)" },
+        { "type": "image_picker", "id": "image_2", "label": "Photo 2 (empty = 2nd product)" },
+        { "type": "image_picker", "id": "image_3", "label": "Photo 3 (empty = 3rd product)" }
+      ]
+    },
+    {
       "type": "card",
       "name": "Collection card (slider)",
       "settings": [
@@ -328,7 +403,7 @@
       ]
     }
   ],
-  "max_blocks": 16,
+  "max_blocks": 24,
   "presets": [{ "name": "Sufias wholesale home" }]
 }
 {% endschema %}
