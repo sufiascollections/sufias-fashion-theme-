@@ -21,6 +21,7 @@
 -%}
 {%- assign body_bold = s.body_font | font_modify: 'weight', 'bold' -%}
 {{ 'sufias-home.css' | asset_url | stylesheet_tag }}
+{%- assign today_ymd = 'now' | date: '%Y%m%d' -%}
 <style>
   {{ s.heading_font | font_face: font_display: 'swap' }}
   {{ s.body_font | font_face: font_display: 'swap' }}
@@ -68,8 +69,10 @@
         {%- unless block.type == 'card' -%}{%- continue -%}{%- endunless -%}
         {%- assign c = block.settings.collection -%}
         {%- assign cimg = block.settings.image | default: c.featured_image | default: c.products[0].featured_media.preview_image -%}
-        <a class="swh-cc__card" href="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+        {%- assign sufias_soon = false -%}{%- if block.settings.soon != blank -%}{%- assign sufias_soon = true -%}{%- assign soon_till = block.settings.soon_until | remove: '-' | strip -%}{%- if soon_till != blank and today_ymd >= soon_till -%}{%- assign sufias_soon = false -%}{%- endif -%}{%- endif -%}
+        <a class="swh-cc__card{% if sufias_soon %} is-soon{% endif %}" href="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
           {%- if cimg != blank -%}{{ cimg | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 340px, (min-width: 750px) 40vw, 74vw', alt: '' }}{%- endif -%}
+          {%- if sufias_soon -%}<span class="swh-soon-tag"><b>Coming soon</b><span>{{ block.settings.soon | escape }}</span></span>{%- endif -%}
           <span class="swh-cc__name">{{ block.settings.title | default: c.title | escape }}</span>
           <span class="swh-cc__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </a>
@@ -138,12 +141,17 @@
         {%- for block in section.blocks -%}
           {%- unless block.type == 'show' and block.settings.collection != blank -%}{%- continue -%}{%- endunless -%}
           {%- assign c = block.settings.collection -%}
-          <div class="swh-sx__copy{% if sx_i == 0 %} is-on{% endif %}" data-sx-copy{% if sx_i != 0 %} aria-hidden="true"{% endif %} {{ block.shopify_attributes }}>
-            <p class="swh-sx__kick">{{ block.settings.kicker | default: 'WHOLESALE COLLECTION' | escape }}</p>
+          {%- assign sufias_soon = false -%}{%- if block.settings.soon != blank -%}{%- assign sufias_soon = true -%}{%- assign soon_till = block.settings.soon_until | remove: '-' | strip -%}{%- if soon_till != blank and today_ymd >= soon_till -%}{%- assign sufias_soon = false -%}{%- endif -%}{%- endif -%}
+          <div class="swh-sx__copy{% if sx_i == 0 %} is-on{% endif %}{% if sufias_soon %} is-soon{% endif %}" data-sx-copy{% if sx_i != 0 %} aria-hidden="true"{% endif %} {{ block.shopify_attributes }}>
+            <p class="swh-sx__kick">{% if sufias_soon %}<span class="swh-sx__kdot" aria-hidden="true"></span>COMING SOON &middot; {% endif %}{{ block.settings.kicker | default: 'WHOLESALE COLLECTION' | escape }}</p>
             <h2 class="swh-sx__h">{{ block.settings.title | default: c.title | escape }}</h2>
             {%- if block.settings.text != blank -%}<p class="swh-sx__p">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if sufias_soon -%}
+            <p class="swh-sx__launch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>New season launch</small>{{ block.settings.soon | escape }}</span></p>
+            {%- else -%}
             <p class="swh-sx__meta"><span>{{ c.products_count }} design{% if c.products_count != 1 %}s{% endif %}</span><span>Min. {{ settings.sufias_min_suits | default: 12 }} suits per order, mix any designs</span></p>
-            <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            {%- endif -%}
+            <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>{% if sufias_soon %}Preview {{ block.settings.label | default: c.title | capitalize | escape }} collection{% else %}Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale{% endif %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           {%- assign sx_i = sx_i | plus: 1 -%}
         {%- endfor -%}
@@ -161,7 +169,8 @@
         {%- for block in section.blocks -%}
           {%- unless block.type == 'show' and block.settings.collection != blank -%}{%- continue -%}{%- endunless -%}
           {%- assign c = block.settings.collection -%}
-          <a class="swh-sx__slide{% if sx_i == 0 %} is-on{% endif %}" href="{{ c.url }}" data-sx-slide{% if sx_i != 0 %} aria-hidden="true" tabindex="-1"{% endif %} aria-label="{{ block.settings.title | default: c.title | escape }}">
+          {%- assign sufias_soon = false -%}{%- if block.settings.soon != blank -%}{%- assign sufias_soon = true -%}{%- assign soon_till = block.settings.soon_until | remove: '-' | strip -%}{%- if soon_till != blank and today_ymd >= soon_till -%}{%- assign sufias_soon = false -%}{%- endif -%}{%- endif -%}
+          <a class="swh-sx__slide{% if sx_i == 0 %} is-on{% endif %}{% if sufias_soon %} is-soon{% endif %}" href="{{ c.url }}" data-sx-slide{% if sx_i != 0 %} aria-hidden="true" tabindex="-1"{% endif %} aria-label="{{ block.settings.title | default: c.title | escape }}">
             <span class="swh-sx__pics">
               {%- assign used = 0 -%}
               {%- for img in (1..3) -%}
@@ -172,6 +181,7 @@
               {%- endfor -%}
             </span>
             <span class="swh-sx__label" aria-hidden="true">{{ block.settings.label | default: c.title | upcase | escape }}</span>
+            {%- if sufias_soon -%}<span class="swh-sx__soon" aria-hidden="true"><span>Coming soon</span><b>{{ block.settings.soon | escape }}</b></span>{%- endif -%}
           </a>
           {%- assign sx_i = sx_i | plus: 1 -%}
         {%- endfor -%}
@@ -385,7 +395,10 @@
         { "type": "textarea", "id": "text", "label": "Short text" },
         { "type": "image_picker", "id": "image_1", "label": "Photo 1 (empty = 1st product)" },
         { "type": "image_picker", "id": "image_2", "label": "Photo 2 (empty = 2nd product)" },
-        { "type": "image_picker", "id": "image_3", "label": "Photo 3 (empty = 3rd product)" }
+        { "type": "image_picker", "id": "image_3", "label": "Photo 3 (empty = 3rd product)" },
+        { "type": "header", "content": "Coming soon" },
+        { "type": "text", "id": "soon", "label": "Launch date (shows a Coming soon banner)", "info": "e.g. 1 Jan 2027. Leave empty for no banner." },
+        { "type": "text", "id": "soon_until", "label": "Hide banner automatically on", "info": "Date as YYYY-MM-DD, e.g. 2027-01-01" }
       ]
     },
     {
@@ -394,7 +407,10 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "title", "label": "Name on photo" },
-        { "type": "image_picker", "id": "image", "label": "Photo (empty = collection photo)" }
+        { "type": "image_picker", "id": "image", "label": "Photo (empty = collection photo)" },
+        { "type": "header", "content": "Coming soon" },
+        { "type": "text", "id": "soon", "label": "Launch date (shows a Coming soon banner)", "info": "e.g. 1 Jan 2027. Leave empty for no banner." },
+        { "type": "text", "id": "soon_until", "label": "Hide banner automatically on", "info": "Date as YYYY-MM-DD, e.g. 2027-01-01" }
       ]
     }
   ],

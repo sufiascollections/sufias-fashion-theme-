@@ -65,7 +65,9 @@
           "type": "card",
           "settings": {
             "collection": "lawn-3-piece",
-            "title": "Summer"
+            "title": "Summer",
+            "soon": "1 Jan 2027",
+            "soon_until": "2027-01-01"
           }
         },
         "show_winter": {
@@ -96,9 +98,11 @@
           "settings": {
             "collection": "lawn-3-piece",
             "label": "Summer",
-            "kicker": "SUMMER WHOLESALE",
+            "kicker": "SUMMER 2027",
             "title": "Summer Lawn Suits",
-            "text": "Light, breathable lawn 3-piece suits in fresh prints. Stock up early for the season.",
+            "text": "Our new summer lawn 3-piece suits in fresh prints. Full collection launches on 1 January 2027. Preview the designs and plan your order early.",
+            "soon": "1 January 2027",
+            "soon_until": "2027-01-01",
             "image_1": "shopify://shop_images/deep-plum-floral-embroidered-3-piece-lawn-suit.png",
             "image_2": "shopify://shop_images/leaf-green-lawn-3-piece-suit.png",
             "image_3": "shopify://shop_images/3-piece-printed-lawn-suit-lilac-floral.png"

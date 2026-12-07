@@ -334,11 +334,27 @@
         "sidebar_bdr": 0,
         "sidebar_pd": 15
       }
+    },
+    "coming_soon": {
+      "type": "sufias-coming-soon",
+      "settings": {
+        "collection": "lawn-3-piece",
+        "kicker": "Coming soon",
+        "heading": "New Summer Collection 2027",
+        "text": "Fresh lawn 3-piece suits for the new season. The full summer range goes live on 1 January 2027. You can already see some designs below and plan your wholesale order.",
+        "day": "1",
+        "month": "January",
+        "year": "2027",
+        "until": "2027-01-01",
+        "button_label": "Ask on WhatsApp",
+        "button_link": "https://wa.me/923014509210"
+      }
     }
   },
   "order": [
     "top",
     "heading_template",
+    "coming_soon",
     "main",
     "seo_text",
     "sidebar"
