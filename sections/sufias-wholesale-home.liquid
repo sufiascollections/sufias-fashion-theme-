@@ -151,7 +151,7 @@
             {%- else -%}
             <p class="swh-sx__meta"><span>{{ c.products_count }} design{% if c.products_count != 1 %}s{% endif %}</span><span>Min. {{ settings.sufias_min_suits | default: 12 }} suits per order, mix any designs</span></p>
             {%- endif -%}
-            <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>{% if sufias_soon %}Preview {{ block.settings.label | default: c.title | capitalize | escape }} collection{% else %}Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale{% endif %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>{% if sufias_soon %}See {{ block.settings.label | default: c.title | capitalize | escape }} launch details{% else %}Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale{% endif %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           {%- assign sx_i = sx_i | plus: 1 -%}
         {%- endfor -%}
