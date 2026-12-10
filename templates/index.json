@@ -1299,10 +1299,17 @@
         "mg_mb": "30px,,30px,",
         "pd_mb": ""
       }
+    },
+    "sufias_seo_links": {
+      "type": "sufias-seo-links",
+      "settings": {
+        "heading": "Popular wholesale searches"
+      }
     }
   },
   "order": [
     "sufias_wholesale_home",
+    "sufias_seo_links",
     "sufias_home_blog",
     "slideshow_KMf3zM",
     "categories_section_i4cq3z",

@@ -1,0 +1,26 @@
+{%- comment -%} "Popular wholesale searches": internal links to the keyword landing pages (helps Google find and rank them). {%- endcomment -%}
+<section class="sseo-links" aria-labelledby="sseo-links-{{ section.id }}">
+  <div class="sseo-links__in">
+    <h2 id="sseo-links-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <ul role="list">
+      <li><a href="/pages/3-piece-wholesale-suits-pakistan">3 piece wholesale suits in Pakistan</a></li>
+      <li><a href="/pages/wholesale-embroidered-suits-pakistan">Embroidered suits wholesale</a></li>
+      <li><a href="/pages/wholesale-ladies-suits-lahore">Wholesale ladies suits dealer in Lahore</a></li>
+      <li><a href="/pages/wholesale-ladies-suits-karachi">Wholesale ladies suits in Karachi</a></li>
+      <li><a href="/collections/winter-collection">Winter cotton suits wholesale</a></li>
+      <li><a href="/blogs/news/buy-wholesale-ladies-suits-online-pakistan">How to buy wholesale suits online</a></li>
+    </ul>
+  </div>
+</section>
+<style>
+.sseo-links{background:#FBF9F4;border-top:1px solid #e7e2d6;padding:28px 0}
+.sseo-links__in{max-width:1180px;margin:0 auto;padding:0 16px}
+.sseo-links h2{font-family:var(--font-heading-family,'Playfair Display',Georgia,serif);font-weight:500;font-size:20px;color:#2A3544;margin:0 0 12px}
+.sseo-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sseo-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #d9cfb9;border-radius:999px;background:#fff;color:#2A3544;text-decoration:none;font-size:14px;font-weight:600}
+.sseo-links a:hover{border-color:#C9A45C}
+@media (min-width:750px){.sseo-links__in{padding:0 32px}.sseo-links h2{font-size:24px}}
+</style>
+{% schema %}
+{"name":"Wholesale search links","settings":[{"type":"text","id":"heading","label":"Heading","default":"Popular wholesale searches"}],"presets":[{"name":"Wholesale search links"}]}
+{% endschema %}
