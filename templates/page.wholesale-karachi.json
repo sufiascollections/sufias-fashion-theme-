@@ -155,6 +155,13 @@
         "link21": {
           "type": "link",
           "settings": {
+            "label": "3 piece suit wholesale price guide",
+            "url": "/blogs/news/3-piece-suit-wholesale-price-pakistan"
+          }
+        },
+        "link22": {
+          "type": "link",
+          "settings": {
             "label": "Guide: start a boutique with wholesale suits",
             "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
           }
@@ -181,7 +188,8 @@
         "link18",
         "link19",
         "link20",
-        "link21"
+        "link21",
+        "link22"
       ],
       "settings": {
         "crumb": "Wholesale Suits Karachi",

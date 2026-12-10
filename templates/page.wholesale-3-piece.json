@@ -65,7 +65,7 @@
           "type": "section",
           "settings": {
             "heading": "Wholesale price of 3 piece suits in Pakistan",
-            "body": "<p>Wholesale price depends on fabric and embroidery. Embroidered winter cotton suits cost less than heavy silk or chiffon party suits. On Sufias you can see the exact wholesale price per suit on every design before you order, and the total in your cart. There is no extra charge for mixing designs.</p><p>Compared with buying from a market shop, ordering online saves you the trip and lets you see every colour before you pay.</p>"
+            "body": "<p>Wholesale price depends on fabric and embroidery. Embroidered winter cotton suits cost less than heavy silk or chiffon party suits. On Sufias you can see the exact wholesale price per suit on every design before you order, and the total in your cart. There is no extra charge for mixing designs. See our <a href=\"/blogs/news/3-piece-suit-wholesale-price-pakistan\">3 piece suit wholesale price guide</a> for current rates and a starting budget.</p><p>Compared with buying from a market shop, ordering online saves you the trip and lets you see every colour before you pay.</p>"
           }
         },
         "section9": {
@@ -197,6 +197,13 @@
         "link27": {
           "type": "link",
           "settings": {
+            "label": "3 piece suit wholesale price guide",
+            "url": "/blogs/news/3-piece-suit-wholesale-price-pakistan"
+          }
+        },
+        "link28": {
+          "type": "link",
+          "settings": {
             "label": "Guide: start a boutique with wholesale suits",
             "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
           }
@@ -229,7 +236,8 @@
         "link24",
         "link25",
         "link26",
-        "link27"
+        "link27",
+        "link28"
       ],
       "settings": {
         "crumb": "3 Piece Wholesale Suits",

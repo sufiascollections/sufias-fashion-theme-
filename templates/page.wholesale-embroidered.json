@@ -141,6 +141,13 @@
         "link19": {
           "type": "link",
           "settings": {
+            "label": "3 piece suit wholesale price guide",
+            "url": "/blogs/news/3-piece-suit-wholesale-price-pakistan"
+          }
+        },
+        "link20": {
+          "type": "link",
+          "settings": {
             "label": "Guide: start a boutique with wholesale suits",
             "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
           }
@@ -165,7 +172,8 @@
         "link16",
         "link17",
         "link18",
-        "link19"
+        "link19",
+        "link20"
       ],
       "settings": {
         "crumb": "Embroidered Suits Wholesale",
