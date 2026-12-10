@@ -34,12 +34,16 @@
     if collection and collection.handle == c.handle
       assign is_cur = true
     endif
+    assign c_label = c.title
+    if c.handle == 'abaya-collections'
+      assign c_label = 'Abayas'
+    endif
     capture item
       echo '<a href="' | append: c.url | append: '"'
       if is_cur
         echo ' class="is-active" aria-current="page"'
       endif
-      echo '>' | append: c.title | append: '</a>'
+      echo '>' | append: c_label | append: '</a>'
     endcapture
     if c.handle == 'new-arrivals'
       assign first_html = item
