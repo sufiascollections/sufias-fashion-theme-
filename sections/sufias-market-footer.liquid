@@ -14,7 +14,7 @@
       <a href="/policies/refund-policy">Return policy (3 days)</a>
       <a href="/pages/faq">Questions and answers</a>
       <a href="/blogs/news">Wholesale guides (blog)</a>
-      <a href="/pages/about-us">About Sufias</a>
+      <a href="/pages/about-us">About us</a>
       <a href="/account">My account</a>
     </nav>
     <nav class="sfm-footer__col" aria-label="Sellers">
@@ -29,6 +29,7 @@
     </nav>
     <div class="sfm-footer__col">
       <div class="sfm-footer__h">Contact</div>
+      <a href="/pages/contact">Contact us</a>
       {%- if s.whatsapp != blank -%}<a href="https://wa.me/{{ s.whatsapp | remove: '+' | remove: ' ' }}" rel="noopener">WhatsApp {{ s.whatsapp_label }}</a>{%- endif -%}
       {%- if s.email != blank -%}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif -%}
       {%- if s.address != blank -%}<p>{{ s.address }}</p>{%- endif -%}

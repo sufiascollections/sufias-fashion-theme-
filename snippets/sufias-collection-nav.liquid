@@ -1,0 +1,83 @@
+{%- comment -%}
+  Collections bar under the header (rendered inside sections/header-inline.liquid, so it sticks with the header).
+  Lists every Shopify collection that has at least one design the site actually shows:
+  in stock + tagged 'booking' (same rule as the product grids), abayas skipped while sufias_hide_abayas is on.
+  So a new collection appears here by itself once it has a live design, and an empty one disappears.
+  'new-arrivals' goes first; the last link (All designs) opens the full wholesale page.
+{%- endcomment -%}
+{%- liquid
+  assign skip_handles = 'all,frontpage,home-page,homepage' | split: ','
+  assign first_html = ''
+  assign rest_html = ''
+  for c in collections
+    if skip_handles contains c.handle
+      continue
+    endif
+    assign show_c = false
+    for p in c.products limit: 60
+      if p.available and p.tags contains 'booking'
+        assign show_c = true
+        if settings.sufias_hide_abayas
+          if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya'
+            assign show_c = false
+          endif
+        endif
+        if show_c
+          break
+        endif
+      endif
+    endfor
+    unless show_c
+      continue
+    endunless
+    assign is_cur = false
+    if collection and collection.handle == c.handle
+      assign is_cur = true
+    endif
+    capture item
+      echo '<a href="' | append: c.url | append: '"'
+      if is_cur
+        echo ' class="is-active" aria-current="page"'
+      endif
+      echo '>' | append: c.title | append: '</a>'
+    endcapture
+    if c.handle == 'new-arrivals'
+      assign first_html = item
+    else
+      assign rest_html = rest_html | append: item
+    endif
+  endfor
+-%}
+{%- if first_html != blank or rest_html != blank -%}
+<nav class="sfc-nav" aria-label="Collections">
+  <div class="sfc-nav__in">
+    {{- first_html -}}{{- rest_html -}}
+    <a href="/pages/booking" class="sfc-nav__all{% if request.path == '/pages/booking' %} is-active{% endif %}">All designs</a>
+  </div>
+</nav>
+<style>
+  .sfc-nav{background:#2A3544;border-top:1px solid rgba(201,164,92,.35)}
+  .sfc-nav__in{position:relative;display:flex;gap:0 34px;max-width:1400px;margin:0 auto;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sfc-nav__in::-webkit-scrollbar{display:none}
+  .sfc-nav__in>:first-child{margin-left:auto}
+  .sfc-nav__in>:last-child{margin-right:auto}
+  .sfc-nav a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;color:#FBF6EE!important;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  .sfc-nav a:hover{color:#E3C98F!important}
+  .sfc-nav a.is-active{border-bottom-color:#C9A45C}
+  .sfc-nav__in.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .sfc-nav a.sfc-nav__all{color:#C9A45C!important}
+  .sfc-nav a.sfc-nav__all:hover{color:#E3C98F!important}
+  @media (max-width:1024px){
+    .sfc-nav__in{gap:0 24px;padding:0 16px}
+    .sfc-nav a{font-size:12px;letter-spacing:.08em}
+  }
+</style>
+<script>
+  (function(){
+    var n=document.querySelector('.sfc-nav__in');if(!n)return;
+    function fit(){n.classList.toggle('is-scroll',n.scrollWidth>n.clientWidth+2&&n.scrollLeft+n.clientWidth<n.scrollWidth-8);}
+    var a=n.querySelector('a.is-active');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;
+    fit();n.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);
+  })();
+</script>
+{%- endif -%}
