@@ -705,7 +705,8 @@
               "pos": "left",
               "item_fsize": 13,
               "sp_bettewn_item": 20
-            }
+            },
+            "disabled": true
           },
           "drop_JD8UT4": {
             "type": "drop",
@@ -784,7 +785,8 @@
               "pos": "left",
               "item_fsize": 13,
               "sp_bettewn_item": 20
-            }
+            },
+            "disabled": true
           }
         },
         "block_order": [
