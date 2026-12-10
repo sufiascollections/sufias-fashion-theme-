@@ -4,83 +4,96 @@
   in stock + tagged 'booking' (same rule as the product grids), abayas skipped while sufias_hide_abayas is on.
   So a new collection appears here by itself once it has a live design, and an empty one disappears.
   'new-arrivals' goes first; the last link (All designs) opens the full wholesale page.
+  Desktop: hovering (or keyboard-focusing) a collection opens a dropdown panel with up to 5 of its designs
+  (photo, name, price) + "View all". Phones: no dropdown, a tap opens the collection page.
+  Panel photos use loading="lazy" inside a hidden panel, so they only download when a panel is opened.
 {%- endcomment -%}
-{%- liquid
-  assign skip_handles = 'all,frontpage,home-page,homepage' | split: ','
-  assign first_html = ''
-  assign rest_html = ''
-  for c in collections
-    if skip_handles contains c.handle
-      continue
-    endif
-    assign show_c = false
-    for p in c.products limit: 60
-      if p.available and p.tags contains 'booking'
-        assign show_c = true
-        if settings.sufias_hide_abayas
-          if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya'
-            assign show_c = false
-          endif
-        endif
-        if show_c
-          break
-        endif
-      endif
-    endfor
-    unless show_c
-      continue
-    endunless
-    assign is_cur = false
-    if collection and collection.handle == c.handle
-      assign is_cur = true
-    endif
-    assign c_label = c.title
-    if c.handle == 'abaya-collections'
-      assign c_label = 'Abayas'
-    endif
-    capture item
-      echo '<a href="' | append: c.url | append: '"'
-      if is_cur
-        echo ' class="is-active" aria-current="page"'
-      endif
-      echo '>' | append: c_label | append: '</a>'
-    endcapture
-    if c.handle == 'new-arrivals'
-      assign first_html = item
-    else
-      assign rest_html = rest_html | append: item
-    endif
-  endfor
--%}
+{%- assign skip_handles = 'all,frontpage,home-page,homepage' | split: ',' -%}
+{%- assign first_html = '' -%}
+{%- assign rest_html = '' -%}
+{%- for c in collections -%}
+  {%- if skip_handles contains c.handle -%}{%- continue -%}{%- endif -%}
+  {%- assign n_shown = 0 -%}
+  {%- capture cards -%}
+    {%- for p in c.products limit: 60 -%}
+      {%- unless p.available and p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}
+      {%- if settings.sufias_hide_abayas -%}
+        {%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}
+      {%- endif -%}
+      {%- assign n_shown = n_shown | plus: 1 -%}
+      <a class="sfc-card" href="{{ p.url }}">
+        <span class="sfc-card__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 300 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="300" height="{{ 300 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}</span>
+        <span class="sfc-card__t">{{ p.title }}</span>
+        <span class="sfc-card__p">{{ p.price | money }}</span>
+      </a>
+      {%- if n_shown >= 5 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if n_shown == 0 -%}{%- continue -%}{%- endif -%}
+  {%- assign c_label = c.title -%}
+  {%- if c.handle == 'abaya-collections' -%}{%- assign c_label = 'Abayas' -%}{%- endif -%}
+  {%- capture item -%}
+    <div class="sfc-item">
+      <a class="sfc-link{% if collection and collection.handle == c.handle %} is-active" aria-current="page{% endif %}" href="{{ c.url }}">{{ c_label }}</a>
+      <div class="sfc-drop">
+        <div class="sfc-drop__in">
+          <div class="sfc-drop__head"><span>{{ c_label }}</span><a href="{{ c.url }}">View all designs &rarr;</a></div>
+          <div class="sfc-drop__grid">{{ cards }}</div>
+        </div>
+      </div>
+    </div>
+  {%- endcapture -%}
+  {%- if c.handle == 'new-arrivals' -%}
+    {%- assign first_html = item -%}
+  {%- else -%}
+    {%- assign rest_html = rest_html | append: item -%}
+  {%- endif -%}
+{%- endfor -%}
 {%- if first_html != blank or rest_html != blank -%}
 <nav class="sfc-nav" aria-label="Collections">
   <div class="sfc-nav__in">
     {{- first_html -}}{{- rest_html -}}
-    <a href="/pages/booking" class="sfc-nav__all{% if request.path == '/pages/booking' %} is-active{% endif %}">All designs</a>
+    <div class="sfc-item"><a href="/pages/booking" class="sfc-link sfc-nav__all{% if request.path == '/pages/booking' %} is-active{% endif %}">All designs</a></div>
   </div>
 </nav>
 <style>
-  .sfc-nav{background:#2A3544;border-top:1px solid rgba(201,164,92,.35)}
-  .sfc-nav__in{position:relative;display:flex;gap:0 34px;max-width:1400px;margin:0 auto;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sfc-nav{position:relative;background:#2A3544;border-top:1px solid rgba(201,164,92,.35)}
+  .sfc-nav__in{display:flex;gap:0 34px;max-width:1400px;margin:0 auto;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .sfc-nav__in::-webkit-scrollbar{display:none}
   .sfc-nav__in>:first-child{margin-left:auto}
   .sfc-nav__in>:last-child{margin-right:auto}
-  .sfc-nav a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;color:#FBF6EE!important;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-  .sfc-nav a:hover{color:#E3C98F!important}
-  .sfc-nav a.is-active{border-bottom-color:#C9A45C}
-  .sfc-nav__in.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .sfc-nav a.sfc-nav__all{color:#C9A45C!important}
-  .sfc-nav a.sfc-nav__all:hover{color:#E3C98F!important}
+  .sfc-item{flex:0 0 auto;display:flex}
+  .sfc-link{display:flex;align-items:center;min-height:44px;color:#FBF6EE!important;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  .sfc-link:hover,.sfc-item:hover>.sfc-link{color:#E3C98F!important}
+  .sfc-link.is-active,.sfc-item:hover>.sfc-link{border-bottom-color:#C9A45C}
+  .sfc-link.sfc-nav__all{color:#C9A45C!important}
+  .sfc-drop{display:none}
+  @media (min-width:1025px) and (hover:hover){
+    .sfc-drop{position:absolute;left:0;right:0;top:100%;z-index:50;background:#FBF6EE;border-top:2px solid #C9A45C;box-shadow:0 18px 40px rgba(31,40,51,.18)}
+    .sfc-item:hover>.sfc-drop,.sfc-item:focus-within>.sfc-drop{display:block}
+    .sfc-drop__in{max-width:1200px;margin:0 auto;padding:22px 30px 26px}
+    .sfc-drop__head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+    .sfc-drop__head span{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#1F2833}
+    .sfc-drop__head a{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2A3544!important;text-decoration:none;border-bottom:1px solid #C9A45C;padding:6px 0}
+    .sfc-drop__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+    .sfc-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#1F2833!important}
+    .sfc-card__img{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#ECE5D8}
+    .sfc-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .sfc-card:hover .sfc-card__img img{transform:scale(1.04)}
+    .sfc-card__t{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .sfc-card__p{font-size:13px;font-weight:600;color:#A8843E}
+  }
   @media (max-width:1024px){
     .sfc-nav__in{gap:0 24px;padding:0 16px}
-    .sfc-nav a{font-size:12px;letter-spacing:.08em}
+    .sfc-link{font-size:12px;letter-spacing:.08em}
+    .sfc-nav__in.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   }
 </style>
 <script>
   (function(){
     var n=document.querySelector('.sfc-nav__in');if(!n)return;
     function fit(){n.classList.toggle('is-scroll',n.scrollWidth>n.clientWidth+2&&n.scrollLeft+n.clientWidth<n.scrollWidth-8);}
-    var a=n.querySelector('a.is-active');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;
+    var a=n.querySelector('.sfc-link.is-active');if(a)n.scrollLeft=(a.offsetLeft-n.offsetLeft)-(n.clientWidth-a.offsetWidth)/2;
     fit();n.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);
   })();
 </script>
