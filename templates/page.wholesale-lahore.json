@@ -1,0 +1,216 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "sufias-keyword-landing",
+      "blocks": {
+        "point1": {
+          "type": "point",
+          "settings": {
+            "title": "Free delivery in Lahore",
+            "text": "No delivery charge for Lahore addresses. Enter a Lahore postal code (54xxx) at checkout to see the free option."
+          }
+        },
+        "point2": {
+          "type": "point",
+          "settings": {
+            "title": "No market trip needed",
+            "text": "See all designs, colours and wholesale prices online instead of visiting shop to shop."
+          }
+        },
+        "point3": {
+          "type": "point",
+          "settings": {
+            "title": "12 suits minimum",
+            "text": "Mix any designs and colours. Good for small boutiques and home sellers."
+          }
+        },
+        "point4": {
+          "type": "point",
+          "settings": {
+            "title": "Cash on delivery",
+            "text": "Pay when the parcel arrives, or pay in advance. Your choice."
+          }
+        },
+        "section5": {
+          "type": "section",
+          "settings": {
+            "heading": "Wholesale suits in Lahore, without the market rush",
+            "body": "<p>Lahore is one of Pakistan's biggest markets for ladies suits, and many buyers still go from shop to shop to compare designs and rates. With Sufias you can do the same from your phone: every design shows its colours and its wholesale price per suit, and you order straight from the website.</p><p>Our stock is embroidered 3 piece suits: shirt, trouser and dupatta, in winter cotton, khaddar, silk, chiffon and organza, with lawn coming for summer.</p>"
+          }
+        },
+        "section6": {
+          "type": "section",
+          "settings": {
+            "heading": "Free delivery to every area of Lahore",
+            "body": "<p>Delivery is free to Lahore addresses with a 54xxx postal code, which covers areas such as DHA, Gulberg, Johar Town, Model Town, Township, Iqbal Town, Samanabad, Shahdara and Cantt. Delivery is by PostEx with a tracking number. At checkout, type your Lahore postal code (it starts with 54) to see the free delivery option.</p>"
+          }
+        },
+        "section7": {
+          "type": "section",
+          "settings": {
+            "heading": "For boutiques, shops and online sellers in Lahore",
+            "body": "<p>Boutique owners, clothing shops and online resellers in Lahore order from us to keep new designs in stock without buying large lots. Start with 12 suits, sell them, and re-order the designs your customers like. See the <a href=\"/collections/new-arrivals\">newest designs</a> or the full <a href=\"/collections/winter-collection\">winter collection</a>.</p>"
+          }
+        },
+        "section8": {
+          "type": "section",
+          "settings": {
+            "heading": "Also delivering outside Lahore",
+            "body": "<p>Outside Lahore, delivery is Rs 350 per order to every city in Pakistan. See <a href=\"/pages/3-piece-wholesale-suits-pakistan\">3 piece wholesale suits in Pakistan</a> or <a href=\"/pages/wholesale-ladies-suits-karachi\">wholesale ladies suits in Karachi</a>.</p>"
+          }
+        },
+        "faq9": {
+          "type": "faq",
+          "settings": {
+            "question": "Where is Sufias Fashion in Lahore?",
+            "answer": "Sufias Fashion is in Kot Lakhpat, Lahore. Orders are placed online or on WhatsApp +92 301 4509210 and delivered to your address."
+          }
+        },
+        "faq10": {
+          "type": "faq",
+          "settings": {
+            "question": "Is delivery really free in Lahore?",
+            "answer": "Yes. Delivery is free for Lahore addresses. Enter a Lahore postal code (54xxx) at checkout to see the free option. Other cities pay Rs 350 per order."
+          }
+        },
+        "faq11": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum wholesale order?",
+            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+          }
+        },
+        "faq12": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery?",
+            "answer": "Yes. You can pay cash on delivery (COD) or pay in advance. You choose at checkout."
+          }
+        },
+        "faq13": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the return policy?",
+            "answer": "You can return a suit within 3 days of delivery if it is unworn and undamaged."
+          }
+        },
+        "faq14": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need an account to order?",
+            "answer": "No. Anyone can see the wholesale prices and order. Just add designs to the cart and check out as a guest."
+          }
+        },
+        "link15": {
+          "type": "link",
+          "settings": {
+            "label": "3 Piece Wholesale Suits in Pakistan",
+            "url": "/pages/3-piece-wholesale-suits-pakistan"
+          }
+        },
+        "link16": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits Dealer in Lahore",
+            "url": "/pages/wholesale-ladies-suits-lahore"
+          }
+        },
+        "link17": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits in Karachi",
+            "url": "/pages/wholesale-ladies-suits-karachi"
+          }
+        },
+        "link18": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Embroidered Suits Pakistan",
+            "url": "/pages/wholesale-embroidered-suits-pakistan"
+          }
+        },
+        "link19": {
+          "type": "link",
+          "settings": {
+            "label": "Winter cotton suits wholesale",
+            "url": "/collections/winter-collection"
+          }
+        },
+        "link20": {
+          "type": "link",
+          "settings": {
+            "label": "New wholesale arrivals",
+            "url": "/collections/new-arrivals"
+          }
+        },
+        "link21": {
+          "type": "link",
+          "settings": {
+            "label": "All 3-piece suits",
+            "url": "/collections/3-piece"
+          }
+        },
+        "link22": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale FAQ",
+            "url": "/pages/faq"
+          }
+        },
+        "link23": {
+          "type": "link",
+          "settings": {
+            "label": "Guide: start a boutique with wholesale suits",
+            "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
+          }
+        }
+      },
+      "block_order": [
+        "point1",
+        "point2",
+        "point3",
+        "point4",
+        "section5",
+        "section6",
+        "section7",
+        "section8",
+        "faq9",
+        "faq10",
+        "faq11",
+        "faq12",
+        "faq13",
+        "faq14",
+        "link15",
+        "link16",
+        "link17",
+        "link18",
+        "link19",
+        "link20",
+        "link21",
+        "link22",
+        "link23"
+      ],
+      "settings": {
+        "crumb": "Wholesale Suits Lahore",
+        "kicker": "Kot Lakhpat, Lahore · Free delivery in Lahore",
+        "h1": "Wholesale Ladies Suits Dealer in Lahore",
+        "intro": "<p>Sufias Fashion is a <strong>wholesale ladies suits dealer in Lahore</strong>. Buy embroidered 3 piece suits at wholesale price, see every price online, and get <strong>free delivery anywhere in Lahore</strong>. Minimum 12 suits per order, mix any designs.</p>",
+        "designs_heading": "Wholesale suits available in Lahore now",
+        "max_products": 12,
+        "why_heading": "Why Lahore shops order from Sufias"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -6,6 +6,17 @@ Returns a page-specific SEO description while preserving existing descriptions o
   case request.page_type
     when 'index'
       assign description = 'Buy embroidered 3-piece suits wholesale from Sufias, Lahore. Min. 12 suits per order, mix any designs. Free delivery in Lahore, Rs 350 to other cities, COD or advance.'
+    when 'page'
+      case page.handle
+        when '3-piece-wholesale-suits-pakistan'
+          assign description = 'Buy 3 piece ladies suits wholesale in Pakistan from Sufias, Lahore. Embroidered shirt, trouser & dupatta. Min 12 suits, mix designs, COD. Rs 350 delivery, free in Lahore.'
+        when 'wholesale-ladies-suits-lahore'
+          assign description = 'Wholesale ladies suits dealer in Lahore. Embroidered 3 piece suits with prices online, min 12 suits, mix any designs, COD and free delivery in Lahore.'
+        when 'wholesale-ladies-suits-karachi'
+          assign description = 'Order wholesale ladies suits to Karachi from Sufias. Embroidered 3 piece suits, prices online, min 12 suits, cash on delivery, Rs 350 delivery per order.'
+        when 'wholesale-embroidered-suits-pakistan'
+          assign description = 'Embroidered ladies suits at wholesale price: winter cotton, chikankari, silk & chiffon 3 piece. Min 12 suits, mix designs, COD all over Pakistan.'
+      endcase
     when 'cart'
       assign description = 'sufias_seo.cart' | t: shop: shop.name
     when 'search'

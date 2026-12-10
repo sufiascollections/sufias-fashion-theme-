@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "sufias-keyword-landing",
+      "blocks": {
+        "point1": {
+          "type": "point",
+          "settings": {
+            "title": "Real embroidery",
+            "text": "Necklines, sleeves, borders and dupattas with thread, chikankari and cutwork details."
+          }
+        },
+        "point2": {
+          "type": "point",
+          "settings": {
+            "title": "Many colours per design",
+            "text": "Most designs come in several colours, so your customers have a choice."
+          }
+        },
+        "point3": {
+          "type": "point",
+          "settings": {
+            "title": "12 suits minimum",
+            "text": "Mix any embroidered designs in one order."
+          }
+        },
+        "point4": {
+          "type": "point",
+          "settings": {
+            "title": "COD all over Pakistan",
+            "text": "Free delivery in Lahore, Rs 350 per order to other cities."
+          }
+        },
+        "section5": {
+          "type": "section",
+          "settings": {
+            "heading": "Embroidered 3 piece suits for every occasion",
+            "body": "<p>Embroidered suits are the best-selling item in most Pakistani boutiques. Our range covers daily and office wear in embroidered winter cotton, chikankari-style suits, and heavier silk and chiffon suits for weddings and parties. Each design is a full 3 piece set: shirt, trouser and dupatta.</p><p>See <a href=\"/collections/winter-collection\">embroidered winter suits</a>, <a href=\"/collections/party-wear\">party wear</a> and <a href=\"/collections/sheesha-silk\">sheesha silk</a>.</p>"
+          }
+        },
+        "section6": {
+          "type": "section",
+          "settings": {
+            "heading": "Wholesale price for resellers and boutiques",
+            "body": "<p>Every design shows its wholesale price per suit. Because the minimum is 12 suits for the whole order, a small boutique can take several embroidered designs at once and see which ones sell best before re-ordering.</p><p>Read our <a href=\"/blogs/news/winter-cotton-3-piece-suits-wholesale\">guide to winter cotton 3 piece suits wholesale</a>.</p>"
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum wholesale order?",
+            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery?",
+            "answer": "Yes. You can pay cash on delivery (COD) or pay in advance. You choose at checkout."
+          }
+        },
+        "faq9": {
+          "type": "faq",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "Delivery is free inside Lahore. For every other city in Pakistan delivery is Rs 350 per order, sent by PostEx with a tracking number."
+          }
+        },
+        "faq10": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the return policy?",
+            "answer": "You can return a suit within 3 days of delivery if it is unworn and undamaged."
+          }
+        },
+        "link11": {
+          "type": "link",
+          "settings": {
+            "label": "3 Piece Wholesale Suits in Pakistan",
+            "url": "/pages/3-piece-wholesale-suits-pakistan"
+          }
+        },
+        "link12": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits Dealer in Lahore",
+            "url": "/pages/wholesale-ladies-suits-lahore"
+          }
+        },
+        "link13": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits in Karachi",
+            "url": "/pages/wholesale-ladies-suits-karachi"
+          }
+        },
+        "link14": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Embroidered Suits Pakistan",
+            "url": "/pages/wholesale-embroidered-suits-pakistan"
+          }
+        },
+        "link15": {
+          "type": "link",
+          "settings": {
+            "label": "Winter cotton suits wholesale",
+            "url": "/collections/winter-collection"
+          }
+        },
+        "link16": {
+          "type": "link",
+          "settings": {
+            "label": "New wholesale arrivals",
+            "url": "/collections/new-arrivals"
+          }
+        },
+        "link17": {
+          "type": "link",
+          "settings": {
+            "label": "All 3-piece suits",
+            "url": "/collections/3-piece"
+          }
+        },
+        "link18": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale FAQ",
+            "url": "/pages/faq"
+          }
+        },
+        "link19": {
+          "type": "link",
+          "settings": {
+            "label": "Guide: start a boutique with wholesale suits",
+            "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
+          }
+        }
+      },
+      "block_order": [
+        "point1",
+        "point2",
+        "point3",
+        "point4",
+        "section5",
+        "section6",
+        "faq7",
+        "faq8",
+        "faq9",
+        "faq10",
+        "link11",
+        "link12",
+        "link13",
+        "link14",
+        "link15",
+        "link16",
+        "link17",
+        "link18",
+        "link19"
+      ],
+      "settings": {
+        "crumb": "Embroidered Suits Wholesale",
+        "kicker": "Embroidered 3 piece suits · Wholesale price",
+        "h1": "Embroidered Suits Wholesale in Pakistan",
+        "intro": "<p>Sufias Fashion sells <strong>embroidered ladies suits at wholesale price</strong>: winter cotton, khaddar, chikankari, silk and chiffon 3 piece suits with embroidered shirts and dupattas. Order online from 12 suits, mix any designs, and pay cash on delivery anywhere in Pakistan.</p>",
+        "designs_heading": "Embroidered suits at wholesale price",
+        "product_filter": "embroidered",
+        "max_products": 12,
+        "why_heading": "What you get with Sufias embroidered suits"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

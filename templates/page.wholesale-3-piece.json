@@ -1,0 +1,250 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "sufias-keyword-landing",
+      "blocks": {
+        "point1": {
+          "type": "point",
+          "settings": {
+            "title": "Small minimum order",
+            "text": "Only 12 suits per order in total. Mix any designs and colours, so you can test new styles without big risk."
+          }
+        },
+        "point2": {
+          "type": "point",
+          "settings": {
+            "title": "Prices shown openly",
+            "text": "The wholesale price of every design is on the website. No login, no hidden rate list, no calling around."
+          }
+        },
+        "point3": {
+          "type": "point",
+          "settings": {
+            "title": "Cash on delivery",
+            "text": "Pay COD or in advance. Delivery by PostEx with a tracking number to every city in Pakistan."
+          }
+        },
+        "point4": {
+          "type": "point",
+          "settings": {
+            "title": "New designs every season",
+            "text": "Embroidered winter cotton, khaddar, silk and chiffon now, with lawn coming for summer. New designs are added often."
+          }
+        },
+        "section5": {
+          "type": "section",
+          "settings": {
+            "heading": "What is a 3 piece suit?",
+            "body": "<p>A 3 piece suit is the classic Pakistani ladies outfit: a <strong>shirt (kameez)</strong>, a <strong>trouser or shalwar</strong> and a matching <strong>dupatta</strong>. Shops, boutiques and online sellers keep them all year because every woman buys them, for daily wear, office, Eid and weddings.</p><p>At Sufias every design is a full 3 piece set. Most designs have embroidery on the shirt front, neckline, sleeves and border, a trouser with matching work, and an embroidered or printed dupatta. Each design comes in several colours.</p>"
+          }
+        },
+        "section6": {
+          "type": "section",
+          "settings": {
+            "heading": "Wholesale 3 piece suits for every season",
+            "body": "<ul><li><strong>Winter:</strong> embroidered winter cotton and khaddar 3 piece suits. See the <a href=\"/collections/winter-collection\">winter collection</a>.</li><li><strong>Party and wedding:</strong> silk, sheesha silk, chiffon and organza suits with heavier embroidery. See <a href=\"/collections/party-wear\">party wear</a>.</li><li><strong>Summer:</strong> lawn 3 piece suits, coming soon. See <a href=\"/collections/lawn-3-piece\">lawn 3 piece</a>.</li><li><strong>Newest designs:</strong> <a href=\"/collections/new-arrivals\">new arrivals</a>.</li></ul>"
+          }
+        },
+        "section7": {
+          "type": "section",
+          "settings": {
+            "heading": "Who buys wholesale suits from us",
+            "body": "<p>Our buyers are boutique owners, clothing shops, home-based sellers and online resellers on Facebook, Instagram, WhatsApp and Daraz. Many start small with 12 to 24 suits, sell them, and re-order the designs that move fastest. Because you can mix designs, you can give your customers more choice without stocking 12 of one design.</p><p>If you are starting out, read our guide on <a href=\"/blogs/news/start-boutique-wholesale-suits-pakistan\">how to start a boutique with wholesale suits</a> and how to <a href=\"/blogs/news/resell-ladies-suits-cod-pakistan\">resell ladies suits with COD</a>.</p>"
+          }
+        },
+        "section8": {
+          "type": "section",
+          "settings": {
+            "heading": "Wholesale price of 3 piece suits in Pakistan",
+            "body": "<p>Wholesale price depends on fabric and embroidery. Embroidered winter cotton suits cost less than heavy silk or chiffon party suits. On Sufias you can see the exact wholesale price per suit on every design before you order, and the total in your cart. There is no extra charge for mixing designs.</p><p>Compared with buying from a market shop, ordering online saves you the trip and lets you see every colour before you pay.</p>"
+          }
+        },
+        "section9": {
+          "type": "section",
+          "settings": {
+            "heading": "Delivery all over Pakistan",
+            "body": "<p>Sufias is based in Kot Lakhpat, Lahore. Orders are packed here and sent by PostEx. Delivery is <strong>free inside Lahore</strong> and <strong>Rs 350 per order</strong> to Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Gujranwala, Sialkot, Peshawar, Quetta, Hyderabad and every other city. You get a tracking number for your parcel.</p><p>Buying in a specific city? See <a href=\"/pages/wholesale-ladies-suits-lahore\">wholesale ladies suits in Lahore</a> and <a href=\"/pages/wholesale-ladies-suits-karachi\">wholesale ladies suits in Karachi</a>.</p>"
+          }
+        },
+        "section10": {
+          "type": "section",
+          "settings": {
+            "heading": "How to choose designs that sell",
+            "body": "<ol><li>Take 2 or 3 colours of a design instead of one, so customers can choose.</li><li>Mix plain-dupatta daily wear with a few heavier party suits.</li><li>Check our <a href=\"/collections/new-arrivals\">new arrivals</a> every week; new designs sell fastest.</li><li>Ask us on WhatsApp which designs other buyers re-order most.</li></ol>"
+          }
+        },
+        "faq11": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum wholesale order?",
+            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+          }
+        },
+        "faq12": {
+          "type": "faq",
+          "settings": {
+            "question": "Is every suit a full 3 piece set?",
+            "answer": "Yes. Every 3 piece design includes a shirt, a trouser and a dupatta."
+          }
+        },
+        "faq13": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I mix different designs and colours?",
+            "answer": "Yes. The 12-suit minimum is for the whole order, so you can mix any designs and colours."
+          }
+        },
+        "faq14": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery?",
+            "answer": "Yes. You can pay cash on delivery (COD) or pay in advance. You choose at checkout."
+          }
+        },
+        "faq15": {
+          "type": "faq",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "Delivery is free inside Lahore. For every other city in Pakistan delivery is Rs 350 per order, sent by PostEx with a tracking number."
+          }
+        },
+        "faq16": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the return policy?",
+            "answer": "You can return a suit within 3 days of delivery if it is unworn and undamaged."
+          }
+        },
+        "faq17": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need an account to order?",
+            "answer": "No. Anyone can see the wholesale prices and order. Just add designs to the cart and check out as a guest."
+          }
+        },
+        "faq18": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I order on WhatsApp?",
+            "answer": "Yes. Send us a message on WhatsApp +92 301 4509210 with the design codes and colours, and we will help you place the order."
+          }
+        },
+        "link19": {
+          "type": "link",
+          "settings": {
+            "label": "3 Piece Wholesale Suits in Pakistan",
+            "url": "/pages/3-piece-wholesale-suits-pakistan"
+          }
+        },
+        "link20": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits Dealer in Lahore",
+            "url": "/pages/wholesale-ladies-suits-lahore"
+          }
+        },
+        "link21": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits in Karachi",
+            "url": "/pages/wholesale-ladies-suits-karachi"
+          }
+        },
+        "link22": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Embroidered Suits Pakistan",
+            "url": "/pages/wholesale-embroidered-suits-pakistan"
+          }
+        },
+        "link23": {
+          "type": "link",
+          "settings": {
+            "label": "Winter cotton suits wholesale",
+            "url": "/collections/winter-collection"
+          }
+        },
+        "link24": {
+          "type": "link",
+          "settings": {
+            "label": "New wholesale arrivals",
+            "url": "/collections/new-arrivals"
+          }
+        },
+        "link25": {
+          "type": "link",
+          "settings": {
+            "label": "All 3-piece suits",
+            "url": "/collections/3-piece"
+          }
+        },
+        "link26": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale FAQ",
+            "url": "/pages/faq"
+          }
+        },
+        "link27": {
+          "type": "link",
+          "settings": {
+            "label": "Guide: start a boutique with wholesale suits",
+            "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
+          }
+        }
+      },
+      "block_order": [
+        "point1",
+        "point2",
+        "point3",
+        "point4",
+        "section5",
+        "section6",
+        "section7",
+        "section8",
+        "section9",
+        "section10",
+        "faq11",
+        "faq12",
+        "faq13",
+        "faq14",
+        "faq15",
+        "faq16",
+        "faq17",
+        "faq18",
+        "link19",
+        "link20",
+        "link21",
+        "link22",
+        "link23",
+        "link24",
+        "link25",
+        "link26",
+        "link27"
+      ],
+      "settings": {
+        "crumb": "3 Piece Wholesale Suits",
+        "kicker": "Wholesale from Lahore · Delivery all over Pakistan",
+        "h1": "3 Piece Wholesale Suits in Pakistan",
+        "intro": "<p>Buy <strong>3 piece ladies suits at wholesale price</strong> directly from Sufias Fashion in Lahore. Every suit comes with shirt, trouser and dupatta, with embroidery on winter cotton, silk and chiffon. Order online from <strong>12 suits</strong>, mix any designs, and pay cash on delivery.</p>",
+        "designs_heading": "Latest 3 piece suits at wholesale price",
+        "product_filter": "3-piece",
+        "max_products": 12,
+        "all_label": "See all wholesale designs",
+        "why_heading": "Why boutiques buy 3 piece suits from Sufias"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

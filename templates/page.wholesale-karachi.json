@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "sufias-keyword-landing",
+      "blocks": {
+        "point1": {
+          "type": "point",
+          "settings": {
+            "title": "Flat Rs 350 delivery",
+            "text": "One delivery charge per order to Karachi, not per suit. Tracked by PostEx."
+          }
+        },
+        "point2": {
+          "type": "point",
+          "settings": {
+            "title": "Cash on delivery",
+            "text": "Pay when the parcel reaches you in Karachi, or pay in advance."
+          }
+        },
+        "point3": {
+          "type": "point",
+          "settings": {
+            "title": "Prices online",
+            "text": "Every wholesale price is on the website. Compare before you order."
+          }
+        },
+        "point4": {
+          "type": "point",
+          "settings": {
+            "title": "Mix any designs",
+            "text": "12 suits minimum for the whole order, in any designs and colours."
+          }
+        },
+        "section5": {
+          "type": "section",
+          "settings": {
+            "heading": "Order Lahore designs from Karachi",
+            "body": "<p>Many Karachi boutiques and online sellers want Lahore embroidery designs but cannot travel to buy them. Sufias lets you order the same wholesale 3 piece suits online: shirt, trouser and dupatta, in winter cotton, khaddar, silk, chiffon and organza. Every design shows all colours and the wholesale price per suit.</p>"
+          }
+        },
+        "section6": {
+          "type": "section",
+          "settings": {
+            "heading": "Delivery to every area of Karachi",
+            "body": "<p>We send orders to all of Karachi, including Saddar, Clifton, DHA, Gulshan-e-Iqbal, North Nazimabad, Nazimabad, Gulistan-e-Jauhar, Korangi, Malir, Orangi and Federal B Area. Delivery is Rs 350 per order by PostEx, with a tracking number.</p>"
+          }
+        },
+        "section7": {
+          "type": "section",
+          "settings": {
+            "heading": "How Karachi buyers order",
+            "body": "<ol><li>Open the designs and choose colours and quantities.</li><li>Make sure the order has at least 12 suits in total.</li><li>Check out with your Karachi address and choose COD or advance payment.</li><li>Track the parcel with the PostEx number we send you.</li></ol><p>Questions? Message us on WhatsApp, or read the <a href=\"/pages/faq\">wholesale FAQ</a>.</p>"
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "How much is delivery to Karachi?",
+            "answer": "Delivery to Karachi is Rs 350 per order (not per suit), by PostEx with a tracking number."
+          }
+        },
+        "faq9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery in Karachi?",
+            "answer": "Yes. COD is available in Karachi, or you can pay in advance."
+          }
+        },
+        "faq10": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum wholesale order?",
+            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+          }
+        },
+        "faq11": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the return policy?",
+            "answer": "You can return a suit within 3 days of delivery if it is unworn and undamaged."
+          }
+        },
+        "faq12": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need an account to order?",
+            "answer": "No. Anyone can see the wholesale prices and order. Just add designs to the cart and check out as a guest."
+          }
+        },
+        "link13": {
+          "type": "link",
+          "settings": {
+            "label": "3 Piece Wholesale Suits in Pakistan",
+            "url": "/pages/3-piece-wholesale-suits-pakistan"
+          }
+        },
+        "link14": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits Dealer in Lahore",
+            "url": "/pages/wholesale-ladies-suits-lahore"
+          }
+        },
+        "link15": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Ladies Suits in Karachi",
+            "url": "/pages/wholesale-ladies-suits-karachi"
+          }
+        },
+        "link16": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale Embroidered Suits Pakistan",
+            "url": "/pages/wholesale-embroidered-suits-pakistan"
+          }
+        },
+        "link17": {
+          "type": "link",
+          "settings": {
+            "label": "Winter cotton suits wholesale",
+            "url": "/collections/winter-collection"
+          }
+        },
+        "link18": {
+          "type": "link",
+          "settings": {
+            "label": "New wholesale arrivals",
+            "url": "/collections/new-arrivals"
+          }
+        },
+        "link19": {
+          "type": "link",
+          "settings": {
+            "label": "All 3-piece suits",
+            "url": "/collections/3-piece"
+          }
+        },
+        "link20": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale FAQ",
+            "url": "/pages/faq"
+          }
+        },
+        "link21": {
+          "type": "link",
+          "settings": {
+            "label": "Guide: start a boutique with wholesale suits",
+            "url": "/blogs/news/start-boutique-wholesale-suits-pakistan"
+          }
+        }
+      },
+      "block_order": [
+        "point1",
+        "point2",
+        "point3",
+        "point4",
+        "section5",
+        "section6",
+        "section7",
+        "faq8",
+        "faq9",
+        "faq10",
+        "faq11",
+        "faq12",
+        "link13",
+        "link14",
+        "link15",
+        "link16",
+        "link17",
+        "link18",
+        "link19",
+        "link20",
+        "link21"
+      ],
+      "settings": {
+        "crumb": "Wholesale Suits Karachi",
+        "kicker": "Delivered to Karachi by PostEx · Rs 350 per order",
+        "h1": "Wholesale Ladies Suits in Karachi",
+        "intro": "<p>Buy <strong>wholesale ladies suits for your shop in Karachi</strong> online from Sufias Fashion, Lahore. Embroidered 3 piece suits at wholesale price, minimum 12 suits per order, any mix of designs. Delivery to Karachi is <strong>Rs 350 per order</strong>, with cash on delivery.</p>",
+        "designs_heading": "Wholesale suits you can order to Karachi",
+        "max_products": 12,
+        "why_heading": "Why Karachi sellers order from Sufias"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
