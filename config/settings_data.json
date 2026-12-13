@@ -53,6 +53,7 @@
     "badge_shape": "1",
     "label_sale_style": "2",
     "use_new_badge": false,
+    "use_soldout_badge": true,
     "sale_badge_color": "#9b2c2c",
     "new_badge_color": "#2A3544",
     "preorder_badge_color": "#8b6b3d",
@@ -105,6 +106,7 @@
     "social_tiktok_link": "https://www.tiktok.com/@sufias.fashion",
     "favicon": "shopify://shop_images/WhatsApp_Image_2025-12-03_at_11.27.44_AM.jpg",
     "favicon_apple": "shopify://shop_images/WhatsApp_Image_2025-12-03_at_11.27.44_AM.jpg",
+    "sufias_hide_abayas": false,
     "pr_incoming_mess": true,
     "use_vimg": true,
     "sticky_atc": true,
@@ -647,8 +649,29 @@
               "sp_bettewn_item": 20
             }
           },
+          "drop_awyTQR": {
+            "type": "drop",
+            "disabled": true,
+            "settings": {
+              "title": "COLLECTIONS",
+              "url": "/#collections",
+              "open_link": "_self",
+              "menu": "collections-menu",
+              "icon": "",
+              "cus_cl": false,
+              "cl": "#9b2c2c",
+              "lb": "",
+              "lb_cl": "",
+              "lazy_mn": true,
+              "pos_sub": "bottom",
+              "pos": "left",
+              "item_fsize": 13,
+              "sp_bettewn_item": 20
+            }
+          },
           "mega_7NKt4c": {
             "type": "mega",
+            "disabled": true,
             "settings": {
               "title": "Silk",
               "url": "shopify://collections/silk-collection",
@@ -665,8 +688,7 @@
               "enable_packery": true,
               "r_s_h_item": "20",
               "r_s_v_item": "30"
-            },
-            "disabled": true
+            }
           },
           "334013b4-82f3-4046-8371-eaf3c3340153": {
             "type": "drop",
@@ -687,26 +709,6 @@
               "item_fsize": 13,
               "sp_bettewn_item": 20
             }
-          },
-          "drop_awyTQR": {
-            "type": "drop",
-            "settings": {
-              "title": "COLLECTIONS",
-              "url": "/#collections",
-              "open_link": "_self",
-              "menu": "collections-menu",
-              "icon": "",
-              "cus_cl": false,
-              "cl": "#9b2c2c",
-              "lb": "",
-              "lb_cl": "",
-              "lazy_mn": true,
-              "pos_sub": "bottom",
-              "pos": "left",
-              "item_fsize": 13,
-              "sp_bettewn_item": 20
-            },
-            "disabled": true
           },
           "drop_JD8UT4": {
             "type": "drop",
@@ -770,6 +772,7 @@
           },
           "drop_swh_sell": {
             "type": "drop",
+            "disabled": true,
             "settings": {
               "title": "SELL WITH US",
               "url": "shopify://pages/sell",
@@ -785,8 +788,7 @@
               "pos": "left",
               "item_fsize": 13,
               "sp_bettewn_item": 20
-            },
-            "disabled": true
+            }
           }
         },
         "block_order": [
@@ -2446,7 +2448,6 @@
         "disabled": true,
         "settings": {}
       }
-    },
-    "sufias_hide_abayas": false
+    }
   }
 }
