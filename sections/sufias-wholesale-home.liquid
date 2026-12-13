@@ -121,11 +121,11 @@
     <div class="hsD__row">
       {%- assign nd_n = 0 -%}
       {%- for p in shop_coll.products limit: 60 -%}
-      {%- unless p.available and p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}{%- if settings.sufias_hide_abayas -%}{%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}
+      {%- unless p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}{%- if settings.sufias_hide_abayas -%}{%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}
       {%- if nd_n >= 4 -%}{%- break -%}{%- endif -%}{%- assign nd_n = nd_n | plus: 1 -%}
       {%- assign nd_code = p.title | split: '– ' | last | strip -%}
       {%- assign nd_name = p.title | split: ' – ' | first | remove: 'Embroidered ' | remove: ' 3-Piece Suit' | strip -%}
-      <a class="hsD__card" href="{{ p.url }}"><div data-sf-handle="{{ p.handle }}">{%- if p.featured_media -%}{{ p.featured_media.preview_image | image_url: width: 500 | image_tag: alt: p.title, loading: 'lazy', widths: '300,400,500', sizes: '(min-width: 750px) 280px, 62vw' }}{%- endif -%}<span class="hsD__tag">NEW</span></div><p><b>{% render 'sufias-wholesale-price', product: p %}</b>{% if nd_code.size <= 8 and nd_code != p.title %}<span class="hsD__code">Design {{ nd_code | escape }}</span>{{ nd_name | escape }}{% else %}{{ p.title | truncate: 42 | escape }}{% endif %}</p></a>
+      <a class="hsD__card" href="{{ p.url }}"><div data-sf-handle="{{ p.handle }}"{% unless p.available %} class="sf-is-soldout"{% endunless %}>{%- if p.featured_media -%}{{ p.featured_media.preview_image | image_url: width: 500 | image_tag: alt: p.title, loading: 'lazy', widths: '300,400,500', sizes: '(min-width: 750px) 280px, 62vw' }}{%- endif -%}<span class="hsD__tag">NEW</span>{% unless p.available %}<span class="sf-soldout">Sold out</span>{% endunless %}</div><p><b>{% render 'sufias-wholesale-price', product: p %}</b>{% if nd_code.size <= 8 and nd_code != p.title %}<span class="hsD__code">Design {{ nd_code | escape }}</span>{{ nd_name | escape }}{% else %}{{ p.title | truncate: 42 | escape }}{% endif %}</p></a>
       {%- endfor -%}
     </div>
   </div></section>
@@ -221,7 +221,7 @@
     <div class="swh-grid">
       {%- assign pg_n = 0 -%}
       {%- for p in shop_coll.products limit: 100 -%}
-        {%- unless p.available and p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}{%- if settings.sufias_hide_abayas -%}{%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}
+        {%- unless p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}{%- if settings.sufias_hide_abayas -%}{%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' -%}{%- continue -%}{%- endif -%}{%- endif -%}
         {%- assign pg_n = pg_n | plus: 1 -%}
         {%- if pg_n <= 4 -%}{%- continue -%}{%- endif -%}
         {%- assign pg_max = s.products_limit | plus: 4 -%}
@@ -261,9 +261,10 @@
           assign pimg = p.featured_media.preview_image
         -%}
         <article class="swh-card swh-pc">
-          <a class="swh-pc__img" href="{{ p.url }}" data-sf-handle="{{ p.handle }}">
+          <a class="swh-pc__img{% unless p.available %} sf-is-soldout{% endunless %}" href="{{ p.url }}" data-sf-handle="{{ p.handle }}">
             {%- if pimg != blank -%}{{ pimg | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240,360,480,600', sizes: '(min-width: 990px) 280px, 46vw', alt: p.title }}{%- endif -%}
             {%- unless is_sufias -%}<span class="swh-badge">Seller</span>{%- endunless -%}
+            {%- unless p.available -%}<span class="sf-soldout">Sold out</span>{%- endunless -%}
           </a>
           <div class="swh-pc__body">
             <div class="swh-pc__seller">Sold by {% if is_sufias %}Sufias Fashion{% else %}{{ p.vendor | escape }}{% endif %}</div>
@@ -272,8 +273,8 @@
             <h3 class="swh-pc__t"><a href="{{ p.url }}">{{ pc_name | remove: ' 3-Piece Suit' | escape }}</a></h3>
             {%- if fabric != blank -%}<div class="swh-pc__m">{{ fabric | escape }}</div>{%- endif -%}
             <div class="swh-pc__price">{% render 'sufias-wholesale-price', product: p %}</div>
-            <div class="swh-pc__m">Mix with any design · {% if p.available %}In stock{% else %}Coming soon{% endif %}</div>
-            <a class="swh-btn swh-btn--green swh-pc__btn" href="{{ p.url }}">Order now</a>
+            <div class="swh-pc__m">Mix with any design · {% if p.available %}In stock{% else %}Sold out{% endif %}</div>
+            <a class="swh-btn swh-btn--green swh-pc__btn{% unless p.available %} sf-btn-soldout{% endunless %}" href="{{ p.url }}">{% if p.available %}Order now{% else %}Sold out · View design{% endif %}</a>
           </div>
         </article>
       {%- else -%}

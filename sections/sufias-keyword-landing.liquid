@@ -47,7 +47,7 @@
           {%- assign newest = collections.all.products | sort: 'created_at' | reverse -%}
           {%- for p in newest -%}
             {%- if shown >= max_items -%}{%- break -%}{%- endif -%}
-            {%- unless p.tags contains 'booking' and p.available -%}{%- continue -%}{%- endunless -%}
+            {%- unless p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}
             {%- if p.type == 'Abaya' or p.tags contains 'abaya' or p.tags contains 'Abaya' or p.tags contains 'preview' or p.featured_image == blank -%}{%- continue -%}{%- endif -%}
             {%- if kw != blank -%}
               {%- assign hay = p.title | append: ' ' | append: p.type | downcase -%}
@@ -56,10 +56,10 @@
             {%- assign shown = shown | plus: 1 -%}
             <li class="skl-card">
               <a href="{{ p.url }}">
-                <span class="skl-card__img">{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', alt: p.title | append: ' – wholesale 3-piece suit' }}</span>
+                <span class="skl-card__img{% unless p.available %} sf-is-soldout{% endunless %}">{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', alt: p.title | append: ' – wholesale 3-piece suit' }}{% unless p.available %}<span class="sf-soldout">Sold out</span>{% endunless %}</span>
                 <span class="skl-card__title">{{ p.title | escape }}</span>
                 <span class="skl-card__price">{% render 'sufias-wholesale-price', product: p %}</span>
-                <span class="skl-card__btn">Choose colours &amp; order</span>
+                <span class="skl-card__btn{% unless p.available %} sf-btn-soldout{% endunless %}">{% if p.available %}Choose colours &amp; order{% else %}Sold out{% endif %}</span>
               </a>
             </li>
           {%- endfor -%}
@@ -229,7 +229,7 @@
 .skl-muted{color:var(--mu);margin:0 0 20px;font-size:15px}
 .skl-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .skl-card a{display:flex;flex-direction:column;gap:6px;height:100%;color:inherit;text-decoration:none}
-.skl-card__img{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ece7df}
+.skl-card__img{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ece7df}
 .skl-card__img img{width:100%;height:100%;object-fit:cover;display:block}
 .skl-card__title{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .skl-card__price{font-weight:700;font-size:15px}.skl-card__price small{font-weight:400;color:var(--mu);font-size:12px}

@@ -95,3 +95,8 @@
   #carthike-welcome-message-container .welcome-message-button{font-size:12px!important;line-height:1.35!important;padding:7px 24px 7px 10px!important;width:auto!important;min-height:0!important}
   #carthike-welcome-message-container .welcome-close-button-wrapper{transform:scale(.8)}
 }
+
+/* Sold out badge on custom product cards (owner 2026-12-13: zero-stock designs stay visible, marked Sold out). */
+.sf-soldout{position:absolute;top:10px;right:10px;z-index:3;padding:4px 9px;border-radius:6px;background:#6e685f;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.3;pointer-events:none}
+.sf-is-soldout img{filter:grayscale(.35);opacity:.85}
+.sf-btn-soldout,.sf-btn-soldout:hover{background:#d9d4ca!important;border-color:#d9d4ca!important;color:#5A6372!important}

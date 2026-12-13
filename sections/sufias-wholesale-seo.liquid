@@ -27,13 +27,14 @@
             {%- assign alt = p.title | append: ' – wholesale embroidered suit' -%}
             <li class="wseo-card" data-colour="{{ p.variants.first.title | escape }}" data-title="{{ p.title | escape }}">
               <a href="{{ p.url }}" class="wseo-card__link">
-                <span class="wseo-card__img" data-sf-handle="{{ p.handle }}">
+                <span class="wseo-card__img{% unless p.available %} sf-is-soldout{% endunless %}" data-sf-handle="{{ p.handle }}">
                   {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', alt: alt }}
+                  {%- unless p.available -%}<span class="sf-soldout">Sold out</span>{%- endunless -%}
                 </span>
                 <span class="wseo-card__title">{{ p.title | escape }}</span>
                 <span class="wseo-card__price">{% render 'sufias-wholesale-price', product: p %}</span>
                 <span class="wseo-card__meta">{{ p.variants.size }} colour{% if p.variants.size != 1 %}s{% endif %}</span>
-                <span class="wseo-card__btn">Choose colours &amp; order</span>
+                <span class="wseo-card__btn{% unless p.available %} sf-btn-soldout{% endunless %}">{% if p.available %}Choose colours &amp; order{% else %}Sold out{% endif %}</span>
               </a>
             </li>
           {%- endfor -%}

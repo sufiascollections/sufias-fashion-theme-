@@ -30,13 +30,14 @@
     assign mk_pos = mk_colour_opt.position | minus: 1
   endif
 -%}
-<div class="smk" data-smk data-smk-img="{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 }}{% endif %}" data-smk-min="{{ mk_min }}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}">
+<div class="smk" data-smk data-smk-img="{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 }}{% endif %}" data-smk-min="{{ mk_min }}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}"{% unless product.available %} data-smk-soldout{% endunless %}>
   <div class="smk__seller">
     <span class="smk__av" aria-hidden="true">{% if mk_vendor contains 'sufias' or mk_vendor == blank %}S{% else %}{{ product.vendor | slice: 0 | upcase }}{% endif %}</span>
     <span>Sold by {% if mk_vendor contains 'sufias' or mk_vendor == blank %}<strong>Sufias Fashion</strong><small>Official store · Lahore</small>{% else %}<a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor | escape }}</a><small>Verified seller</small>{% endif %}</span>
   </div>
 
   <div class="smk__head">
+    {%- unless product.available -%}<p class="smk__so">Sold out</p>{%- endunless -%}
     <p class="smk__h">Choose colours <span>{% if mk_colour_opt %}{{ mk_colour_opt.values.size }} colours{% endif %}</span></p>
     <p class="smk__sub">Min. {{ mk_min }} suits per order · mix any designs and colours</p>
   </div>
@@ -72,9 +73,10 @@
     <p class="smk__count"><em><strong data-smk-count>0</strong> / {{ mk_min }} suits in your order</em> <span data-smk-total></span></p>
   </div>
 
-  <button type="button" class="smk__btn" data-smk-btn>Add to cart</button>
+  <button type="button" class="smk__btn" data-smk-btn{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to cart{% else %}Sold out{% endif %}</button>
   <p class="smk__hint" data-smk-hint role="status" aria-live="polite">Pick how many suits you want in each colour.</p>
   <a class="smk__cart" href="{{ routes.cart_url }}" data-smk-cart hidden>View cart and checkout</a>
+  {%- unless product.available -%}<a class="smk__wa" href="https://wa.me/923014509210?text={{ 'Assalam o Alaikum, when will this design be back in stock? ' | append: product.title | url_encode }}" target="_blank" rel="noopener">Ask on WhatsApp when it is back</a>{%- endunless -%}
 
   <ul class="smk__trust">
     <li><span aria-hidden="true">🚚</span>Free delivery in Lahore · Rs 350 for other cities</li>
@@ -120,6 +122,9 @@
   .smk__btn:hover,.smk__btn:focus-visible{background:#1E2733}
   .smk__btn{border:0;cursor:pointer;font-family:inherit}
   .smk__btn[aria-busy="true"]{opacity:.7;cursor:wait}
+  .smk__btn:disabled,.smk__btn:disabled:hover{background:#d9d4ca;color:#5A6372!important;cursor:not-allowed}
+  .smk__so{display:inline-block;margin:0 0 8px!important;padding:4px 10px;border-radius:6px;background:#6e685f;color:#fff;font-size:13px;font-weight:700}
+  .smk__wa{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border:1px solid #2A3544;border-radius:10px;color:#2A3544!important;font-weight:700;text-decoration:none!important}
   .smk__cart{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid #2A3544;border-radius:10px;color:#2A3544!important;font-weight:600;font-size:15px;text-decoration:none!important}
   .smk__cart[hidden]{display:none}
   .smk__hint{margin-top:8px!important;font-size:13px;color:#5F6877;text-align:center}
@@ -163,6 +168,7 @@
     hint.textContent = !total ? (inCart ? 'You have ' + inCart + ' suits in your cart. Pick colours to add more.' : 'Pick how many suits you want in each colour.')
       : all < min ? 'Min. ' + min + ' suits per order. Add this design, then ' + (min - all) + ' more from this or any other design.'
       : 'Your order has ' + all + ' suits. Add to cart, then check out.';
+    if (box.hasAttribute('data-smk-soldout')) { btn.textContent = 'Sold out'; btn.disabled = true; hint.textContent = 'This design is sold out right now. You can still order other designs.'; }
   }
   rows.forEach(function(r){
     var i = r.querySelector('input');
