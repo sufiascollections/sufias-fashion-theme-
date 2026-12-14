@@ -151,7 +151,11 @@
     .smk-bar__btn{flex:0 0 auto;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:#2A3544;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
     .smk-bar__btn:disabled{opacity:.7}
     body.smk-bar-on{padding-bottom:76px}
-    body.smk-bar-on .t4s-back-to-top,body.smk-bar-on #t4s-backToTop{bottom:86px!important}
+    /* Floating buttons covered the colour "+" buttons and hid behind the order bar */
+    .t4s-back-to-top,#t4s-backToTop{display:none!important}
+    #carthike-chat-button-container{left:12px!important;right:auto!important;transition:bottom .25s ease}
+    #carthike-welcome-message-container{display:none!important}
+    body.smk-bar-on #carthike-chat-button-container{bottom:calc(86px + env(safe-area-inset-bottom))!important}
   }
   @media (prefers-reduced-motion:reduce){.smk-bar{transition:none}}
   @media (min-width:750px){.smk{padding:22px}.smk__trust{grid-template-columns:1fr 1fr}}
