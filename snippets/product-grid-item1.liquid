@@ -129,7 +129,16 @@ endif -%}
       {%- if image.media_type == 'video' -%}
             {% render 'product-img-with-video', video: image, imgatt: imgatt %}
          {%- else -%}
-            {% render 'product-img', image: image, imgatt: imgatt %}
+            {%- liquid
+              assign pimg_eager = false
+              if forloop.index <= 4 and request.page_type == 'collection' or forloop.index <= 4 and request.page_type == 'search'
+                assign pimg_eager = true
+                if forloop.index <= 2
+                  assign pimg_eager = 'high'
+                endif
+              endif
+            -%}
+            {% render 'product-img', image: image, imgatt: imgatt, eager: pimg_eager %}
          {%- endif -%}
       <div data-product-badge data-sort="sale,new,soldout,preOrder,custom" class="t4s-product-badge"></div>
       <div class="t4s-product-btns">

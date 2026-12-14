@@ -85,6 +85,13 @@
     <li><span aria-hidden="true">✓</span>No login needed, order as a guest</li>
   </ul>
 </div>
+{%- if mk_uid contains 'main-' and product.available -%}
+{%- comment -%} Phones: bar at the bottom of the screen while the order box is out of view. {%- endcomment -%}
+<div class="smk-bar" data-smk-barfix="{{ mk_uid }}" hidden>
+  <p class="smk-bar__txt"><strong data-smk-bar-count>0 / {{ mk_min }}</strong> suits<span>{% render 'sufias-wholesale-price', product: product, suffix: 'per suit' %}</span></p>
+  <button type="button" class="smk-bar__btn" data-smk-bar-btn>Choose colours</button>
+</div>
+{%- endif -%}
 <style>
   .smk,.smk *{box-sizing:border-box}
   .smk{margin:16px 0 20px;padding:18px;border:1px solid #EADCCB;border-radius:14px;background:#fff;color:#1F2833;box-shadow:0 4px 18px rgba(42,53,68,.06)}
@@ -132,6 +139,21 @@
   .smk__trust{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #EFE9DD;display:grid;grid-template-columns:1fr;gap:8px;font-size:14px;color:#2A3544}
   .smk__trust li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
   .smk__trust span{flex:0 0 20px;text-align:center}
+  .smk-bar{display:none}
+  @media (max-width:767px){
+    .smk-bar{position:fixed;left:0;right:0;bottom:0;z-index:460;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E2DACB;box-shadow:0 -6px 20px rgba(31,40,51,.12);transform:translateY(110%);transition:transform .25s ease}
+    .smk-bar[hidden]{display:flex;visibility:hidden}
+    .smk-bar.is-on{transform:none;visibility:visible}
+    .smk-bar__txt{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.3;color:#5F6877}
+    .smk-bar__txt strong{color:#1F2833;font-size:16px}
+    .smk-bar__txt span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .smk-bar__txt span *{font-size:12px!important;display:inline!important}
+    .smk-bar__btn{flex:0 0 auto;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:#2A3544;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+    .smk-bar__btn:disabled{opacity:.7}
+    body.smk-bar-on{padding-bottom:76px}
+    body.smk-bar-on .t4s-back-to-top,body.smk-bar-on #t4s-backToTop{bottom:86px!important}
+  }
+  @media (prefers-reduced-motion:reduce){.smk-bar{transition:none}}
   @media (min-width:750px){.smk{padding:22px}.smk__trust{grid-template-columns:1fr 1fr}}
   @media (min-width:1100px){.smk__rows{grid-template-columns:1fr 1fr}.smk__name{font-size:14px}}
 </style>
@@ -169,6 +191,22 @@
       : all < min ? 'Min. ' + min + ' suits per order. Add this design, then ' + (min - all) + ' more from this or any other design.'
       : 'Your order has ' + all + ' suits. Add to cart, then check out.';
     if (box.hasAttribute('data-smk-soldout')) { btn.textContent = 'Sold out'; btn.disabled = true; hint.textContent = 'This design is sold out right now. You can still order other designs.'; }
+    if (fix) {
+      fix.querySelector('[data-smk-bar-count]').textContent = all + ' / ' + min;
+      fix.querySelector('[data-smk-bar-btn]').textContent = total ? 'Add ' + total + ' to cart' : 'Choose colours';
+    }
+  }
+  var fix = document.querySelector('[data-smk-barfix="{{ mk_uid }}"]');
+  if (fix && 'IntersectionObserver' in window) {
+    fix.hidden = false;
+    new IntersectionObserver(function(e){
+      fix.classList.toggle('is-on', !e[0].isIntersecting);
+      document.body.classList.toggle('smk-bar-on', !e[0].isIntersecting);
+    }, { rootMargin: '0px 0px -80px 0px' }).observe(box);
+    fix.querySelector('[data-smk-bar-btn]').addEventListener('click', function(){
+      if ((box._items || []).length) { btn.click(); return; }
+      box.querySelector('.smk__rows').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    });
   }
   rows.forEach(function(r){
     var i = r.querySelector('input');
