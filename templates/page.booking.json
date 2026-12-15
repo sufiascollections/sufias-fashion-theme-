@@ -148,11 +148,16 @@
       "settings": {
         "heading": "Popular wholesale searches"
       }
+    },
+    "sufias_customize": {
+      "type": "sufias-customize",
+      "settings": {}
     }
   },
   "order": [
     "booking",
     "seo",
+    "sufias_customize",
     "sufias_seo_links"
   ]
 }

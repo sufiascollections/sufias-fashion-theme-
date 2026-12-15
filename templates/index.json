@@ -1305,10 +1305,15 @@
       "settings": {
         "heading": "Popular wholesale searches"
       }
+    },
+    "sufias_customize": {
+      "type": "sufias-customize",
+      "settings": {}
     }
   },
   "order": [
     "sufias_wholesale_home",
+    "sufias_customize",
     "sufias_seo_links",
     "sufias_home_blog",
     "slideshow_KMf3zM",
