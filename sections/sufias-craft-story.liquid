@@ -39,6 +39,12 @@
 .scs .scs__h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:26px;line-height:1.2;color:var(--ink);margin-top:8px}
 .scs .scs__p{font-size:15.5px;line-height:1.7;color:#3A4352;margin-top:12px}
 .scs__cta{margin:44px 0 0;padding:0 0 48px}
+.scs__rel{margin:44px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.scs .scs__relh{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);margin:0 0 12px}
+.scs__rel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.scs__rel a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #d9cfb9;border-radius:999px;background:#fff;color:var(--n);text-decoration:none;font-size:14px;font-weight:600}
+.scs__rel a:hover{border-color:var(--gold)}
+.scs__rel + .scs__cta{margin-top:28px}
 .scs__box{background:var(--n);color:#F5EBD6;border-radius:18px;padding:28px 20px;text-align:center}
 .scs .scs__box h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:26px;line-height:1.2;color:#fff}
 .scs .scs__box p{font-size:15px;line-height:1.6;color:#E6DDCB;margin:10px auto 0;max-width:560px}
@@ -86,6 +92,7 @@
       {%- liquid
         assign bs = b.settings
         assign pics = bs.photos | split: ','
+        assign alts = bs.alts | split: '|'
         if bs.wide
           assign w1 = '-800.webp'
           assign w2 = '-1600.webp'
@@ -106,7 +113,7 @@
             {%- assign base = p | strip -%}
             {%- if base == 'sufias-craft-emb-gold' -%}{%- assign big = '-600.webp' -%}{%- else -%}{%- assign big = w2 -%}{%- endif -%}
             <figure class="scs__slide">
-              <img src="{{ base | append: w1 | asset_url }}" srcset="{{ base | append: w1 | asset_url }} {{ ww1 }}{% if big != w1 %}, {{ base | append: big | asset_url }} {{ ww2 }}{% endif %}" sizes="{% if bs.wide %}(min-width: 1200px) 1110px, 100vw{% else %}(min-width: 750px) 55vw, 100vw{% endif %}" {% if bs.wide %}width="1600" height="900"{% else %}width="1200" height="900"{% endif %} {% if img_i == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" alt="{{ bs.title | escape }}{% if pics.size > 1 %} – photo {{ forloop.index }}{% endif %}">
+              <img src="{{ base | append: w1 | asset_url }}" srcset="{{ base | append: w1 | asset_url }} {{ ww1 }}{% if big != w1 %}, {{ base | append: big | asset_url }} {{ ww2 }}{% endif %}" sizes="{% if bs.wide %}(min-width: 1200px) 1110px, 100vw{% else %}(min-width: 750px) 55vw, 100vw{% endif %}" {% if bs.wide %}width="1600" height="900"{% else %}width="1200" height="900"{% endif %} {% if img_i == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" alt="{%- assign pa = alts[forloop.index0] | strip -%}{% if pa != blank %}{{ pa | escape }}{% else %}{{ bs.title | escape }}{% if pics.size > 1 %} – photo {{ forloop.index }}{% endif %}{% endif %}">
             </figure>
             {%- assign img_i = img_i | plus: 1 -%}
             {%- endfor -%}
@@ -130,6 +137,15 @@
     {%- endfor -%}
     </div>
 
+    {%- assign rel = s.links | newline_to_br | split: '<br />' -%}
+    {%- if s.links != blank -%}
+    <nav class="scs__rel" aria-label="{{ s.links_title | escape }}">
+      <h2 class="scs__relh">{{ s.links_title | escape }}</h2>
+      <ul role="list">
+      {%- for l in rel -%}{%- assign parts = l | strip | split: '|' -%}{%- if parts.size == 2 -%}<li><a href="{{ parts[1] | strip }}">{{ parts[0] | strip | escape }}</a></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    </nav>
+    {%- endif -%}
     {%- for b in section.blocks -%}
     {%- if b.type == 'cta' -%}
     {%- assign bs = b.settings -%}
@@ -152,6 +168,45 @@
     {%- endfor -%}
   </div>
 </div>
+{%- assign page_link = shop.url | append: request.path -%}
+{%- assign ld_name = s.title | default: page.title -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": {{ page_link | append: '#webpage' | json }},
+      "url": {{ page_link | json }},
+      "name": {{ ld_name | json }},
+      "description": {{ s.lead | json }},
+      "inLanguage": "en-PK",
+      {%- assign first_pic = section.blocks.first.settings.photos | split: ',' | first | strip -%}
+      {%- if first_pic != blank -%}"primaryImageOfPage": {"@type": "ImageObject", "url": {{ first_pic | append: '-1200.webp' | asset_url | prepend: 'https:' | json }}},{%- endif -%}
+      "isPartOf": {"@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | json }}},
+      "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}},
+      "breadcrumb": {"@id": {{ page_link | append: '#breadcrumb' | json }}}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ page_link | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }}},
+        {"@type": "ListItem", "position": 2, "name": {{ page.title | default: ld_name | json }}, "item": {{ page_link | json }}}
+      ]
+    }{%- if s.service != blank -%},
+    {
+      "@type": "Service",
+      "name": {{ s.service | json }},
+      "serviceType": "Custom embroidery for ladies suits",
+      "description": {{ s.lead | json }},
+      "url": {{ page_link | json }},
+      "areaServed": {"@type": "Country", "name": "Pakistan"},
+      "provider": {"@type": ["Organization", "ClothingStore"], "@id": {{ shop.url | append: '/#organization' | json }}, "name": "Sufias Fashion", "telephone": "+92 301 4509210", "address": {"@type": "PostalAddress", "streetAddress": "Kot Lakhpat", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"}}
+    }{%- endif %}
+  ]
+}
+</script>
 <script>
 (function(){
   var root=document.getElementById('scs-{{ section.id }}');if(!root)return;
@@ -184,7 +239,10 @@
     { "type": "text", "id": "kicker", "label": "Small heading", "default": "SUFIAS FASHION" },
     { "type": "text", "id": "title", "label": "Heading (empty = page title)" },
     { "type": "textarea", "id": "lead", "label": "Intro text" },
-    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+92 301 4509210" }
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+92 301 4509210" },
+    { "type": "text", "id": "links_title", "label": "Related links heading", "default": "You may also like" },
+    { "type": "textarea", "id": "links", "label": "Related links (one per line: Label|/url)" },
+    { "type": "text", "id": "service", "label": "Google service name (optional, for structured data)" }
   ],
   "blocks": [
     {
@@ -195,6 +253,7 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Embroidery" },
         { "type": "textarea", "id": "text", "label": "Text (new line = new paragraph)" },
         { "type": "text", "id": "photos", "label": "Photos (theme asset names, comma separated)", "info": "Two or more = swipe slider. Example: sufias-craft-cutting" },
+        { "type": "text", "id": "alts", "label": "Photo descriptions for Google (alt text), separated by |" },
         { "type": "checkbox", "id": "wide", "label": "Wide banner photo (full width, not cropped)", "default": false }
       ]
     },

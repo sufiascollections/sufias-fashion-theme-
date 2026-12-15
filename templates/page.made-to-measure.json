@@ -12,20 +12,23 @@
     "story": {
       "type": "sufias-craft-story",
       "settings": {
-        "kicker": "MADE TO MEASURE",
-        "title": "From thread to finished suit",
-        "lead": "Every Sufias suit is made in our own workshop in Lahore. Scroll down to see each step, from the first stitch of embroidery to the final press.",
-        "whatsapp": "+92 301 4509210"
+        "kicker": "HOW WE MAKE OUR SUITS",
+        "title": "Made to measure embroidered suits from our Lahore workshop",
+        "lead": "Every Sufias wholesale suit is made in our own workshop in Lahore. Scroll down to see each step, from machine embroidery to hand cutting, stitching and the final press.",
+        "whatsapp": "+92 301 4509210",
+        "links_title": "You may also like",
+        "links": "Custom embroidered suits in bulk|/pages/custom-design\nShop wholesale designs|/pages/booking\nEmbroidered suits wholesale|/pages/wholesale-embroidered-suits-pakistan\nWholesale ladies suits in Lahore|/pages/wholesale-ladies-suits-lahore"
       },
       "blocks": {
         "s1": {
           "type": "step",
           "settings": {
             "label": "Step 1",
-            "title": "Embroidery on our 24-head machine",
+            "title": "Machine embroidery on our 24-head machine",
             "text": "Every design starts on our 24-head embroidery machine. It stitches the same design on 24 pieces at the same time, so every suit in your order matches.\nOur team sets the thread colours, checks the first piece by hand and then lets the machine run. Fine gold work, floral motifs and full necklines come out neat and even.",
             "photos": "sufias-craft-24head, sufias-craft-emb-gold, sufias-craft-emb-purple",
-            "wide": false
+            "wide": false,
+            "alts": "24-head embroidery machine stitching ladies suits at the Sufias workshop in Lahore|Gold machine embroidery on white suit fabric|Gold flower embroidery stitched on purple suit fabric"
           }
         },
         "s2": {
@@ -35,7 +38,8 @@
             "title": "Careful hand cutting",
             "text": "After embroidery, our cutting master lays out the fabric and cuts each piece by hand, with the measuring tape always close.\nCareful cutting keeps the embroidery in the right place on the shirt and gives every suit a clean, even fit.",
             "photos": "sufias-craft-cutting",
-            "wide": false
+            "wide": false,
+            "alts": "Tailor hand cutting sage green embroidered suit fabric"
           }
         },
         "s3": {
@@ -45,7 +49,8 @@
             "title": "Expert stitching",
             "text": "Our tailors stitch each suit on industrial machines with strong, tidy seams.\nNecklines, sleeves and hems are finished properly, so the suit sits well and lasts wash after wash.",
             "photos": "sufias-craft-sewing",
-            "wide": false
+            "wide": false,
+            "alts": "Sewing machine stitching the seam of a ladies suit"
           }
         },
         "s4": {
@@ -55,7 +60,8 @@
             "title": "Pressing, checking and packing",
             "text": "Before a suit leaves our workshop it is pressed, checked piece by piece and neatly folded. Loose threads are trimmed and any piece that is not right is set aside.\nThen your order is packed and handed to PostEx for delivery to your city.",
             "photos": "sufias-craft-pressing",
-            "wide": true
+            "wide": true,
+            "alts": "Sufias in-house manufacturing: pressing, quality check and packing of suits"
           }
         },
         "cta": {

@@ -1335,14 +1335,74 @@
         "custom"
       ],
       "settings": {
-        "title": "Made in our own workshop",
+        "title": "Made in our own Lahore workshop",
         "text": "From embroidery to the final press, every suit is made under one roof in Lahore."
+      }
+    },
+    "sufias_home_faq": {
+      "type": "sufias-home-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum wholesale order at Sufias?",
+            "answer": "<p>Minimum 12 suits per order in total. You can mix any designs and colours, for example 4 designs with 3 suits each. <a href=\"/pages/booking\">See all wholesale designs</a>.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you have a wholesale ladies suits shop in Lahore?",
+            "answer": "<p>Yes. Sufias Fashion is a wholesale suits supplier in Kot Lakhpat, Lahore. Every suit is embroidered, cut, stitched and pressed in <a href=\"/pages/made-to-measure\">our own workshop</a>.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "<p>Delivery is free in Lahore (postal codes 54xxx). Other cities in Pakistan pay Rs 350 per order, sent by PostEx with a tracking number.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay cash on delivery?",
+            "answer": "<p>Yes. You can pay cash on delivery (COD) or pay in advance. No login or account is needed to order.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you make my own design?",
+            "answer": "<p>Yes. One design in one colour, minimum 24 suits, made on our 24-head embroidery machine. <a href=\"/pages/custom-design\">Start your custom design</a> or send it on WhatsApp +92 301 4509210.</p>"
+          }
+        },
+        "q6": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You can return a suit within 3 days of delivery if it is not worn or damaged. <a href=\"/policies/refund-policy\">Read the return policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Wholesale suits: common questions",
+        "intro": "Quick answers for boutiques, resellers and online sellers buying ladies suits wholesale from Lahore."
       }
     }
   },
   "order": [
     "sufias_wholesale_home",
     "sufias_craft_cards",
+    "sufias_home_faq",
     "sufias_seo_links",
     "sufias_home_blog",
     "slideshow_KMf3zM",

@@ -70,8 +70,9 @@
         {%- assign c = block.settings.collection -%}
         {%- assign cimg = block.settings.image | default: c.featured_image | default: c.products[0].featured_media.preview_image -%}
         {%- assign sufias_soon = false -%}{%- if block.settings.soon != blank -%}{%- assign sufias_soon = true -%}{%- assign soon_till = block.settings.soon_until | remove: '-' | strip -%}{%- if soon_till != blank and today_ymd >= soon_till -%}{%- assign sufias_soon = false -%}{%- endif -%}{%- endif -%}
+        {%- assign card_alt = block.settings.title | default: c.title | append: ' wholesale suits' -%}
         <a class="swh-cc__card{% if sufias_soon %} is-soon{% endif %}" href="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
-          {%- if cimg != blank -%}{{ cimg | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 340px, (min-width: 750px) 40vw, 74vw', alt: '' }}{%- endif -%}
+          {%- if cimg != blank -%}{{ cimg | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 340px, (min-width: 750px) 40vw, 74vw', alt: card_alt }}{%- endif -%}
           {%- if sufias_soon -%}<span class="swh-soon-tag"><b>Coming soon</b><span>{{ block.settings.soon | escape }}</span></span>{%- endif -%}
           <span class="swh-cc__name">{{ block.settings.title | default: c.title | escape }}</span>
           <span class="swh-cc__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
@@ -177,7 +178,7 @@
                 {%- assign key = 'image_' | append: img -%}
                 {%- assign pic = block.settings[key] -%}
                 {%- if pic == blank -%}{%- assign pidx = img | minus: 1 -%}{%- assign pic = c.products[pidx].featured_media.preview_image -%}{%- endif -%}
-                {%- if pic != blank -%}<span class="swh-sx__pic">{{ pic | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 270px, 50vw', alt: '' }}</span>{%- endif -%}
+                {%- assign pic_alt = pic.alt | default: c.title | append: '' -%}{%- if pic.alt == blank -%}{%- assign pic_alt = c.title | append: ' wholesale suit ' | append: img -%}{%- endif -%}{%- if pic != blank -%}<span class="swh-sx__pic">{{ pic | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 270px, 50vw', alt: pic_alt }}</span>{%- endif -%}
               {%- endfor -%}
             </span>
             <span class="swh-sx__label" aria-hidden="true">{{ block.settings.label | default: c.title | upcase | escape }}</span>
