@@ -171,3 +171,8 @@ body{color:#2A3544}
 .sfx-added.is-in{opacity:1;transform:translate(-50%,0)}
 .sfx-added b{color:#E6C98A}
 .sfx-opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+
+/* Sale (17th Anniversary, 2026-12-15): struck-through compare-at price + "25% OFF" tag, only while the sale is on (snippets/sufias-wholesale-price) */
+del.sfm-wp__was{text-decoration:line-through;text-decoration-thickness:1px}
+.sfm-wp__off{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:4px;background:#C9A45C;color:#1E2733;font-size:11px;font-weight:700;letter-spacing:.03em;line-height:1.5;vertical-align:middle;white-space:nowrap}
+.t4s-product__info-wrapper .sfm-wp__off{font-size:13px;padding:2px 8px}

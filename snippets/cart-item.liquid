@@ -92,6 +92,12 @@
                  assign original_price     = item.original_price
                  assign final_price        = item.final_price
                  assign v_compare_at_price = 0
+                 capture ci_sale
+                   render 'sufias-sale-on'
+                 endcapture
+                 if ci_sale == '1'
+                   assign v_compare_at_price = item.variant.compare_at_price | default: 0
+                 endif
                  assign item_compare_price = v_compare_at_price | default: original_price | times: item_qty
                  assign compare_tt_price   = compare_tt_price | plus: item_compare_price
                  if cur_code_enabled

@@ -88,7 +88,7 @@
 {%- if mk_uid contains 'main-' and product.available -%}
 {%- comment -%} Phones: bar at the bottom of the screen while the order box is out of view. {%- endcomment -%}
 <div class="smk-bar" data-smk-barfix="{{ mk_uid }}" hidden>
-  <p class="smk-bar__txt"><strong data-smk-bar-count>0 / {{ mk_min }}</strong> suits<span>{% render 'sufias-wholesale-price', product: product, suffix: 'per suit' %}</span></p>
+  <p class="smk-bar__txt"><strong data-smk-bar-count>0 / {{ mk_min }}</strong> suits<span>{% render 'sufias-wholesale-price', product: product, suffix: 'per suit', compare: false %}</span></p>
   <button type="button" class="smk-bar__btn" data-smk-bar-btn>Choose colours</button>
 </div>
 {%- endif -%}
