@@ -184,16 +184,7 @@
       {%- assign first_pic = section.blocks.first.settings.photos | split: ',' | first | strip -%}
       {%- if first_pic != blank -%}"primaryImageOfPage": {"@type": "ImageObject", "url": {{ first_pic | append: '-1200.webp' | asset_url | prepend: 'https:' | json }}},{%- endif -%}
       "isPartOf": {"@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | json }}},
-      "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}},
-      "breadcrumb": {"@id": {{ page_link | append: '#breadcrumb' | json }}}
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": {{ page_link | append: '#breadcrumb' | json }},
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }}},
-        {"@type": "ListItem", "position": 2, "name": {{ page.title | default: ld_name | json }}, "item": {{ page_link | json }}}
-      ]
+      "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}}
     }{%- if s.service != blank -%},
     {
       "@type": "Service",
