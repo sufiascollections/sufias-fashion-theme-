@@ -8,7 +8,6 @@
   assign p2 = c.products[1].featured_media.preview_image
   assign p3 = c.products[2].featured_media.preview_image
   assign p4 = c.products[3].featured_media.preview_image
-  assign min = settings.sufias_min_suits | default: 12
 -%}
 <style>
   {{ section.settings.hf | font_face: font_display: 'swap' }}
@@ -88,9 +87,9 @@
     <div>
       <p class="hs-eb">B2B WHOLESALE MARKETPLACE</p>
       <h2 class="hs-h">Apni boutique ke liye suits, wholesale rate par</h2>
-      <p class="hs-p">Sufias aur verified sellers ke naye designs. Ek design ke {{ min }} suits se order shuru, rang mix kar sakte hain.</p>
+      <p class="hs-p">Sufias aur verified sellers ke naye designs. Jitne marzi suits order karein, designs aur rang mix kar sakte hain.</p>
       <div class="hs-btns"><a class="hs-btn hs-green" href="/pages/booking">Shop Wholesale</a><a class="hs-btn hs-line" style="color:#2A3544" href="/pages/sell">Sell on Sufias</a></div>
-      <div class="hsB__stats"><div><b>{{ min }}</b>suits minimum</div><div><b>Free</b>PostEx delivery</div><div><b>3 din</b>return</div></div>
+      <div class="hsB__stats"><div><b>Any</b>quantity</div><div><b>Free</b>PostEx delivery</div><div><b>3 din</b>return</div></div>
     </div>
     <div class="hsB__pics"><div>{{ p2 | image_url: width: 900 | image_tag: alt: '', loading: 'lazy' }}</div><div>{{ p3 | image_url: width: 600 | image_tag: alt: '', loading: 'lazy' }}</div><div>{{ p4 | image_url: width: 600 | image_tag: alt: '', loading: 'lazy' }}</div></div>
   </div></section>

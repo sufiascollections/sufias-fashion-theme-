@@ -37,7 +37,7 @@
           "type": "point",
           "settings": {
             "title": "Mix any designs",
-            "text": "12 suits minimum for the whole order, in any designs and colours."
+            "text": "No minimum order. Mix any designs and colours."
           }
         },
         "section5": {
@@ -58,7 +58,7 @@
           "type": "section",
           "settings": {
             "heading": "How Karachi buyers order",
-            "body": "<ol><li>Open the designs and choose colours and quantities.</li><li>Make sure the order has at least 12 suits in total.</li><li>Check out with your Karachi address and choose COD or advance payment.</li><li>Track the parcel with the PostEx number we send you.</li></ol><p>Questions? Message us on WhatsApp, or read the <a href=\"/pages/faq\">wholesale FAQ</a>.</p>"
+            "body": "<ol><li>Open the designs and choose colours and quantities.</li><li>Check out with your Karachi address and choose COD or advance payment.</li><li>Track the parcel with the PostEx number we send you.</li></ol><p>Questions? Message us on WhatsApp, or read the <a href=\"/pages/faq\">wholesale FAQ</a>.</p>"
           }
         },
         "faq8": {
@@ -78,8 +78,8 @@
         "faq10": {
           "type": "faq",
           "settings": {
-            "question": "What is the minimum wholesale order?",
-            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+            "question": "Is there a minimum wholesale order?",
+            "answer": "No. Order any quantity, even 1 suit. You can mix any designs and colours in one order."
           }
         },
         "faq11": {
@@ -195,7 +195,7 @@
         "crumb": "Wholesale Suits Karachi",
         "kicker": "Delivered to Karachi by PostEx · Rs 350 per order",
         "h1": "Wholesale Ladies Suits in Karachi",
-        "intro": "<p>Buy <strong>wholesale ladies suits for your shop in Karachi</strong> online from Sufias Fashion, Lahore. Embroidered 3 piece suits at wholesale price, minimum 12 suits per order, any mix of designs. Delivery to Karachi is <strong>Rs 350 per order</strong>, with cash on delivery.</p>",
+        "intro": "<p>Buy <strong>wholesale ladies suits for your shop in Karachi</strong> online from Sufias Fashion, Lahore. Embroidered 3 piece suits at wholesale price, any quantity, any mix of designs. Delivery to Karachi is <strong>Rs 350 per order</strong>, with cash on delivery.</p>",
         "designs_heading": "Wholesale suits you can order to Karachi",
         "max_products": 12,
         "why_heading": "Why Karachi sellers order from Sufias"

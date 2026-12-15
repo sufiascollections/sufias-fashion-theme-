@@ -2711,12 +2711,6 @@
       },
       {
         "type": "number",
-        "id": "sufias_min_suits",
-        "label": "Minimum suits per order (any designs mixed)",
-        "default": 12
-      },
-      {
-        "type": "number",
         "id": "sufias_base_wholesale_price",
         "label": "Standard wholesale price per suit (Rs), used when a design has no own wholesale price",
         "default": 3500
@@ -2732,7 +2726,7 @@
       {"type":"text","id":"sufias_promo_kicker","label":"Small line above headline","default":"Sufias Wholesale Marketplace"},
       {"type":"text","id":"sufias_promo_title","label":"Headline (gold part)","default":"Wholesale"},
       {"type":"text","id":"sufias_promo_title2","label":"Headline (cream part)","default":"Now Open"},
-      {"type":"text","id":"sufias_promo_date","label":"Date / offer line","default":"Order today · Min. 12 suits per order"},
+      {"type":"text","id":"sufias_promo_date","label":"Date / offer line","default":"Order today · Any quantity"},
       {"type":"url","id":"sufias_promo_link","label":"Banner link","info":"Empty = wholesale page (/pages/booking)"},
       {"type":"image_picker","id":"sufias_promo_img1","label":"Left photo","info":"Empty = mauve suit photo"},
       {"type":"image_picker","id":"sufias_promo_img2","label":"Right photo","info":"Empty = green suit photo"},
@@ -2744,7 +2738,7 @@
       {"type":"text","id":"sufias_sale_kicker","label":"Popup small heading","default":"17th Anniversary Sale"},
       {"type":"text","id":"sufias_sale_big","label":"Popup big number","default":"25%"},
       {"type":"text","id":"sufias_sale_dates","label":"Popup date badge","default":"15–25 Dec 2026"},
-      {"type":"text","id":"sufias_sale_note","label":"Popup small line","default":"On every suit · Min. 12 suits per order"},
+      {"type":"text","id":"sufias_sale_note","label":"Popup small line","default":"On every suit · Order any quantity"},
       {"type":"text","id":"sufias_sale_button","label":"Popup button text","default":"Shop the sale"},
       {"type":"url","id":"sufias_sale_link","label":"Popup and bar link","info":"Empty = wholesale page (/pages/booking)"},
       {"type":"text","id":"sufias_sale_bar","label":"Top bar text","default":"17th Anniversary Sale: 25% off every suit, 15–25 Dec 2026"}

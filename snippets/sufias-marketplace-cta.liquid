@@ -1,8 +1,8 @@
 {%- comment -%}
   Wholesale order box on the product page, quick view and quick shop (replaces add to cart).
   Buyers pick a quantity per colour, then "Add to cart" puts those colours in the normal Shopify cart (/cart/add.js)
-  and opens /cart. Checkout is the normal Shopify checkout (guest, COD or advance). Minimum 12 suits per order in
-  total, any designs mixed: enforced on the cart page and mini cart (snippets/sufias-cart-min.liquid).
+  and opens /cart. Checkout is the normal Shopify checkout (guest, COD or advance). No minimum order (owner, 2026-12-15):
+  buyers can order any quantity, even 1 suit.
   Accepts: product, type ('main', 'main_sticky', ...). Renders nothing in the sticky bar.
 {%- endcomment -%}
 {%- assign mk_in_range = false -%}
@@ -11,14 +11,13 @@
 {%- if type != 'main_sticky' and mk_in_range == false -%}
 <div class="smk smk--off">
   <p class="smk__off-h">This design is not in the wholesale range right now.</p>
-  <p class="smk__off-p">See the designs you can order today, from {{ settings.sufias_min_suits | default: 12 }} suits per order, any designs mixed.</p>
+  <p class="smk__off-p">See the designs you can order today, order any quantity, mix any designs.</p>
   <a class="smk__btn" href="/pages/booking">See current wholesale designs</a>
 </div>
 <style>.smk--off{padding:16px;border:1px solid #e6dfd0;border-radius:12px;background:#fbf8f2}.smk__off-h{font-weight:600;color:#2A3544;margin:0 0 6px}.smk__off-p{margin:0 0 12px;color:#5A6372;font-size:14px}.smk--off .smk__btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:10px;background:#2A3544;color:#fff!important;font-weight:700;text-decoration:none!important}</style>
 {%- endif -%}
 {%- unless type == 'main_sticky' or mk_in_range == false -%}
 {%- liquid
-  assign mk_min = settings.sufias_min_suits | default: 12
   assign mk_colour_opt = product.options_with_values | where: 'name', 'Color' | first
   unless mk_colour_opt
     assign mk_colour_opt = product.options_with_values | where: 'name', 'Colour' | first
@@ -30,7 +29,7 @@
     assign mk_pos = mk_colour_opt.position | minus: 1
   endif
 -%}
-<div class="smk" data-smk data-smk-img="{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 }}{% endif %}" data-smk-min="{{ mk_min }}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}"{% unless product.available %} data-smk-soldout{% endunless %}>
+<div class="smk" data-smk data-smk-img="{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 }}{% endif %}" data-smk-design="{{ product.id }}" id="smk-{{ mk_uid }}"{% unless product.available %} data-smk-soldout{% endunless %}>
   <div class="smk__seller">
     <span class="smk__av" aria-hidden="true">{% if mk_vendor contains 'sufias' or mk_vendor == blank %}S{% else %}{{ product.vendor | slice: 0 | upcase }}{% endif %}</span>
     <span>Sold by {% if mk_vendor contains 'sufias' or mk_vendor == blank %}<strong>Sufias Fashion</strong><small>Official store · Lahore</small>{% else %}<a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor | escape }}</a><small>Verified seller</small>{% endif %}</span>
@@ -39,7 +38,7 @@
   <div class="smk__head">
     {%- unless product.available -%}<p class="smk__so">Sold out</p>{%- endunless -%}
     <p class="smk__h">Choose colours <span>{% if mk_colour_opt %}{{ mk_colour_opt.values.size }} colours{% endif %}</span></p>
-    <p class="smk__sub">Min. {{ mk_min }} suits per order · mix any designs and colours</p>
+    <p class="smk__sub">Order any quantity · mix any designs and colours</p>
   </div>
 
   <div class="smk__rows">
@@ -63,14 +62,8 @@
     {%- endfor -%}
   </div>
 
-  {%- assign mk_avail = product.variants | where: 'available' | size -%}
-  {%- if mk_avail > 1 -%}
-    <button type="button" class="smk__quick" data-smk-quick>Quick fill: {{ mk_min }} suits, mixed across all colours</button>
-  {%- endif -%}
-
   <div class="smk__sum">
-    <div class="smk__bar"><span data-smk-bar></span></div>
-    <p class="smk__count"><em><strong data-smk-count>0</strong> / {{ mk_min }} suits in your order</em> <span data-smk-total></span></p>
+    <p class="smk__count"><em><strong data-smk-count>0</strong> <span data-smk-unit>suits</span> selected</em> <span data-smk-total></span></p>
   </div>
 
   <button type="button" class="smk__btn" data-smk-btn{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to cart{% else %}Sold out{% endif %}</button>
@@ -88,7 +81,7 @@
 {%- if mk_uid contains 'main-' and product.available -%}
 {%- comment -%} Phones: bar at the bottom of the screen while the order box is out of view. {%- endcomment -%}
 <div class="smk-bar" data-smk-barfix="{{ mk_uid }}" hidden>
-  <p class="smk-bar__txt"><strong data-smk-bar-count>0 / {{ mk_min }}</strong> suits<span>{% render 'sufias-wholesale-price', product: product, suffix: 'per suit', compare: false %}</span></p>
+  <p class="smk-bar__txt"><strong data-smk-bar-count>0</strong> <span class="smk-bar__u" data-smk-bar-unit>suits</span><span>{% render 'sufias-wholesale-price', product: product, suffix: 'per suit', compare: false %}</span></p>
   <button type="button" class="smk-bar__btn" data-smk-bar-btn>Choose colours</button>
 </div>
 {%- endif -%}
@@ -117,12 +110,8 @@
   .smk__step button:disabled{color:#C9C2B4;cursor:default}
   .smk__step input{width:44px;height:44px;border:0;border-left:1px solid #EFE9DD;border-right:1px solid #EFE9DD;text-align:center;font-size:16px;font-weight:700;color:#1F2833;padding:0;-moz-appearance:textfield;background:#fff}
   .smk__step input::-webkit-outer-spin-button,.smk__step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .smk__quick{margin-top:10px;width:100%;min-height:44px;border:1px dashed #B79A5B;border-radius:8px;background:#FFFBF1;color:#4A5566;font-size:14px;font-weight:600;cursor:pointer}
   .smk__sum{margin:14px 0 10px}
-  .smk__bar{height:8px;border-radius:4px;background:#EFE9DD;overflow:hidden}
-  .smk__bar span{display:block;height:100%;width:0;background:#C9A45C;border-radius:4px;transition:width .2s}
-  .smk__bar span.is-ok{background:#2A3544}
-  .smk__count{margin-top:8px!important;font-size:14px;color:#5F6877;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .smk__count{margin-top:0!important;font-size:14px;color:#5F6877;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .smk__count em{font-style:normal}.smk__count strong{color:#1F2833;font-size:16px}
   .smk__count span{font-weight:700;color:#2A3544}
   .smk__btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:12px 16px;border-radius:10px;background:#2A3544;color:#fff!important;font-size:17px;font-weight:700;text-align:center;text-decoration:none!important}
@@ -146,7 +135,8 @@
     .smk-bar.is-on{transform:none;visibility:visible}
     .smk-bar__txt{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.3;color:#5F6877}
     .smk-bar__txt strong{color:#1F2833;font-size:16px}
-    .smk-bar__txt span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .smk-bar__txt .smk-bar__u{display:inline;font-size:14px}
+    .smk-bar__txt span:not(.smk-bar__u){display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .smk-bar__txt span *{font-size:12px!important;display:inline!important}
     .smk-bar__btn{flex:0 0 auto;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:#2A3544;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
     .smk-bar__btn:disabled{opacity:.7}
@@ -172,7 +162,6 @@
     var c = SH[k] || (window.CSS && CSS.supports('color', k) ? k : '');
     if (c) s.style.setProperty('--smk-c', c);
   });
-  var min = +box.dataset.smkMin || 12;
   var rows = [].slice.call(box.querySelectorAll('[data-smk-row]'));
   var btn = box.querySelector('[data-smk-btn]'), hint = box.querySelector('[data-smk-hint]'), inCart = 0;
   function fmt(n){ return 'Rs ' + n.toLocaleString('en-PK'); }
@@ -185,18 +174,17 @@
       if (q) { total += q; money += q * (+r.dataset.price || 0) / 100; items.push({ id: +r.dataset.variant, quantity: q }); }
     });
     box.querySelector('[data-smk-count]').textContent = total;
+    box.querySelector('[data-smk-unit]').textContent = total === 1 ? 'suit' : 'suits';
     box.querySelector('[data-smk-total]').textContent = total ? fmt(money) : '';
-    var all = total + inCart; box.querySelector('[data-smk-count]').textContent = all;
-    var bar = box.querySelector('[data-smk-bar]'); bar.style.width = Math.min(100, all / min * 100) + '%'; bar.classList.toggle('is-ok', all >= min);
     box._items = items;
     btn.textContent = total ? 'Add ' + total + ' suit' + (total > 1 ? 's' : '') + ' to cart' : 'Add to cart';
     hint.classList.remove('is-warn');
     hint.textContent = !total ? (inCart ? 'You have ' + inCart + ' suits in your cart. Pick colours to add more.' : 'Pick how many suits you want in each colour.')
-      : all < min ? 'Min. ' + min + ' suits per order. Add this design, then ' + (min - all) + ' more from this or any other design.'
-      : 'Your order has ' + all + ' suits. Add to cart, then check out.';
+      : 'Add ' + (total === 1 ? 'this suit' : 'these ' + total + ' suits') + ' to cart, then check out. Order as many or as few as you like.';
     if (box.hasAttribute('data-smk-soldout')) { btn.textContent = 'Sold out'; btn.disabled = true; hint.textContent = 'This design is sold out right now. You can still order other designs.'; }
     if (fix) {
-      fix.querySelector('[data-smk-bar-count]').textContent = all + ' / ' + min;
+      fix.querySelector('[data-smk-bar-count]').textContent = total;
+      fix.querySelector('[data-smk-bar-unit]').textContent = total === 1 ? 'suit' : 'suits';
       fix.querySelector('[data-smk-bar-btn]').textContent = total ? 'Add ' + total + ' to cart' : 'Choose colours';
     }
   }
@@ -217,13 +205,6 @@
     r.querySelector('[data-smk-plus]').addEventListener('click', function(){ i.value = (+i.value || 0) + 1; update(); });
     r.querySelector('[data-smk-minus]').addEventListener('click', function(){ i.value = (+i.value || 0) - 1; update(); });
     i.addEventListener('input', update); i.addEventListener('focus', function(){ i.select(); });
-  });
-  var quick = box.querySelector('[data-smk-quick]');
-  if (quick) quick.addEventListener('click', function(){
-    var on = rows.filter(function(r){ return !r.querySelector('input').disabled; });
-    var each = Math.floor(min / on.length), extra = min - each * on.length;
-    on.forEach(function(r, n){ r.querySelector('input').value = each + (n < extra ? 1 : 0); });
-    update();
   });
 
   // Add to cart animation: the suit photo (with the chosen colour dots and the number of suits) flies into the cart icon,

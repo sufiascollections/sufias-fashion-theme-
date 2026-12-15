@@ -136,7 +136,6 @@
       ],
       "settings": {
         "show_topbar": false,
-        "min_suits": 12,
         "shop_url": "shopify://pages/booking",
         "sell_url": "shopify://pages/sell",
         "collection": "new-arrivals",
@@ -242,7 +241,7 @@
           "settings": {
             "icon": "none",
             "title": "Do you sell wholesale to boutiques?",
-            "content": "<p>Yes. Boutiques, shops and online sellers can buy embroidered suits wholesale from 12 suits per order, mixing any designs and colours. Choose suits on our <a href=\"/pages/booking\">wholesale page</a> and check out, no account needed.</p>"
+            "content": "<p>Yes. Boutiques, shops and online sellers can buy embroidered suits at wholesale price in any quantity, mixing any designs and colours. Choose suits on our <a href=\"/pages/booking\">wholesale page</a> and check out, no account needed.</p>"
           }
         },
         "faq_7": {
@@ -1345,8 +1344,8 @@
         "q1": {
           "type": "faq",
           "settings": {
-            "question": "What is the minimum wholesale order at Sufias?",
-            "answer": "<p>Minimum 12 suits per order in total. You can mix any designs and colours, for example 4 designs with 3 suits each. <a href=\"/pages/booking\">See all wholesale designs</a>.</p>"
+            "question": "Is there a minimum order at Sufias?",
+            "answer": "<p>No. Order as many or as few suits as you like, even 1 suit, and mix any designs and colours. <a href=\"/pages/booking\">See all wholesale designs</a>.</p>"
           }
         },
         "q2": {

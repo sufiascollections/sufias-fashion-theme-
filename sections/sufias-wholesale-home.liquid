@@ -1,13 +1,12 @@
 {%- comment -%} v3
   Sufias Wholesale Marketplace homepage: hero, trust tiles, categories, new wholesale designs
   (real products, "Sold by" from the product vendor), how it works, sellers (from shop vendors),
-  sell-with-us banner. Rules: minimum 12 suits per order (any designs mixed), 10% commission, free delivery in Lahore, Rs 350 for other cities,
+  sell-with-us banner. Rules: no minimum order, any quantity (owner 2026-12-15), 10% commission, free delivery in Lahore, Rs 350 for other cities,
   advance or COD, 3-day returns. Wholesale prices open for approved buyers on /pages/booking.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign shop_coll = s.collection | default: collections['new-arrivals']
-  assign min_suits = s.min_suits | default: 12
   assign hero_img_1 = s.hero_image_1
   assign hero_img_2 = s.hero_image_2
   if hero_img_1 == blank
@@ -150,7 +149,7 @@
             {%- if sufias_soon -%}
             <p class="swh-sx__launch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>New season launch</small>{{ block.settings.soon | escape }}</span></p>
             {%- else -%}
-            <p class="swh-sx__meta"><span>{{ c.products_count }} design{% if c.products_count != 1 %}s{% endif %}</span><span>Min. {{ settings.sufias_min_suits | default: 12 }} suits per order, mix any designs</span></p>
+            <p class="swh-sx__meta"><span>{{ c.products_count }} design{% if c.products_count != 1 %}s{% endif %}</span><span>Order any quantity, mix any designs</span></p>
             {%- endif -%}
             <a class="swh-sx__btn" href="{{ c.url }}"{% if sx_i != 0 %} tabindex="-1"{% endif %}>{% if sufias_soon %}See {{ block.settings.label | default: c.title | capitalize | escape }} launch details{% else %}Shop {{ block.settings.label | default: c.title | capitalize | escape }} wholesale{% endif %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -338,7 +337,7 @@
 <script>
 (function(){
   var box=document.querySelector('#swh-{{ section.id }} [data-swh-calc]'); if(!box) return;
-  var r=box.querySelector('[data-calc-range]'), price=+box.dataset.price||0, min=+box.dataset.min||12;
+  var r=box.querySelector('[data-calc-range]'), price=+box.dataset.price||0;
   function upd(){ var q=+r.value; box.querySelector('[data-calc-qty]').textContent=q+' suits';
     box.querySelector('[data-calc-total]').textContent='Rs '+(q*price).toLocaleString('en-PK');
     r.style.setProperty('--p',((q-r.min)/(r.max-r.min)*100)+'%'); }
@@ -352,7 +351,6 @@
   "class": "sufias-wholesale-home-section",
   "settings": [
     { "type": "checkbox", "id": "show_topbar", "label": "Show green wholesale bar", "default": true },
-    { "type": "number", "id": "min_suits", "label": "Minimum suits per order", "default": 12 },
     { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "playfair_display_n6" },
     { "type": "font_picker", "id": "body_font", "label": "Text font", "default": "inter_n4" },
     { "type": "text", "id": "hero_title", "label": "Hero heading", "default": "Pakistan's Wholesale Suits Marketplace" },

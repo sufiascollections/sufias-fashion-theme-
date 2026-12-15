@@ -29,7 +29,7 @@
         "point3": {
           "type": "point",
           "settings": {
-            "title": "12 suits minimum",
+            "title": "No minimum order",
             "text": "Mix any embroidered designs in one order."
           }
         },
@@ -51,14 +51,14 @@
           "type": "section",
           "settings": {
             "heading": "Wholesale price for resellers and boutiques",
-            "body": "<p>Every design shows its wholesale price per suit. Because the minimum is 12 suits for the whole order, a small boutique can take several embroidered designs at once and see which ones sell best before re-ordering.</p><p>Read our <a href=\"/blogs/news/winter-cotton-3-piece-suits-wholesale\">guide to winter cotton 3 piece suits wholesale</a>.</p>"
+            "body": "<p>Every design shows its wholesale price per suit. Because there is no minimum order, a small boutique can take several embroidered designs at once and see which ones sell best before re-ordering.</p><p>Read our <a href=\"/blogs/news/winter-cotton-3-piece-suits-wholesale\">guide to winter cotton 3 piece suits wholesale</a>.</p>"
           }
         },
         "faq7": {
           "type": "faq",
           "settings": {
-            "question": "What is the minimum wholesale order?",
-            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+            "question": "Is there a minimum wholesale order?",
+            "answer": "No. Order any quantity, even 1 suit. You can mix any designs and colours in one order."
           }
         },
         "faq8": {
@@ -179,7 +179,7 @@
         "crumb": "Embroidered Suits Wholesale",
         "kicker": "Embroidered 3 piece suits · Wholesale price",
         "h1": "Embroidered Suits Wholesale in Pakistan",
-        "intro": "<p>Sufias Fashion sells <strong>embroidered ladies suits at wholesale price</strong>: winter cotton, khaddar, chikankari, silk and chiffon 3 piece suits with embroidered shirts and dupattas. Order online from 12 suits, mix any designs, and pay cash on delivery anywhere in Pakistan.</p>",
+        "intro": "<p>Sufias Fashion sells <strong>embroidered ladies suits at wholesale price</strong>: winter cotton, khaddar, chikankari, silk and chiffon 3 piece suits with embroidered shirts and dupattas. Order online in any quantity, mix any designs, and pay cash on delivery anywhere in Pakistan.</p>",
         "designs_heading": "Embroidered suits at wholesale price",
         "product_filter": "embroidered",
         "max_products": 12,

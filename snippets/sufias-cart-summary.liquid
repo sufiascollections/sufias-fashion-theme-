@@ -3,13 +3,12 @@
   Shows suits, designs, delivery and payment rules, and what the buyer fills in on the next page.
 {%- endcomment -%}
 {%- liquid
-  assign scs_min = settings.sufias_min_suits | default: 12
   assign scs_designs = cart.items | map: 'product_id' | uniq | size
 -%}
 <div class="scs" data-cart-summary>
   <p class="scs__h">Your wholesale order</p>
   <ul class="scs__list">
-    <li><span>Suits</span><b>{{ cart.item_count }}{% if cart.item_count < scs_min %} <em>(min. {{ scs_min }})</em>{% endif %}</b></li>
+    <li><span>Suits</span><b>{{ cart.item_count }}</b></li>
     <li><span>Designs</span><b>{{ scs_designs }}</b></li>
     <li><span>Suits total</span><b>{{ cart.total_price | money }}</b></li>
     <li><span>Delivery</span><b>Free in Lahore · Rs 350 other cities</b></li>

@@ -15,8 +15,8 @@
         "point1": {
           "type": "point",
           "settings": {
-            "title": "Small minimum order",
-            "text": "Only 12 suits per order in total. Mix any designs and colours, so you can test new styles without big risk."
+            "title": "No minimum order",
+            "text": "Order any quantity, even 1 suit. Mix any designs and colours, so you can test new styles without big risk."
           }
         },
         "point2": {
@@ -58,7 +58,7 @@
           "type": "section",
           "settings": {
             "heading": "Who buys wholesale suits from us",
-            "body": "<p>Our buyers are boutique owners, clothing shops, home-based sellers and online resellers on Facebook, Instagram, WhatsApp and Daraz. Many start small with 12 to 24 suits, sell them, and re-order the designs that move fastest. Because you can mix designs, you can give your customers more choice without stocking 12 of one design.</p><p>If you are starting out, read our guide on <a href=\"/blogs/news/start-boutique-wholesale-suits-pakistan\">how to start a boutique with wholesale suits</a> and how to <a href=\"/blogs/news/resell-ladies-suits-cod-pakistan\">resell ladies suits with COD</a>.</p>"
+            "body": "<p>Our buyers are boutique owners, clothing shops, home-based sellers and online resellers on Facebook, Instagram, WhatsApp and Daraz. Many start small with a few suits, sell them, and re-order the designs that move fastest. Because you can mix designs, you can give your customers more choice without stocking many of one design.</p><p>If you are starting out, read our guide on <a href=\"/blogs/news/start-boutique-wholesale-suits-pakistan\">how to start a boutique with wholesale suits</a> and how to <a href=\"/blogs/news/resell-ladies-suits-cod-pakistan\">resell ladies suits with COD</a>.</p>"
           }
         },
         "section8": {
@@ -85,8 +85,8 @@
         "faq11": {
           "type": "faq",
           "settings": {
-            "question": "What is the minimum wholesale order?",
-            "answer": "The minimum is 12 suits per order in total. You can mix any designs and colours, for example 3 suits each of 4 different designs."
+            "question": "Is there a minimum wholesale order?",
+            "answer": "No. Order any quantity, even 1 suit. You can mix any designs and colours in one order."
           }
         },
         "faq12": {
@@ -100,7 +100,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I mix different designs and colours?",
-            "answer": "Yes. The 12-suit minimum is for the whole order, so you can mix any designs and colours."
+            "answer": "Yes. There is no minimum, so you can mix any designs and colours in one order."
           }
         },
         "faq14": {
@@ -243,7 +243,7 @@
         "crumb": "3 Piece Wholesale Suits",
         "kicker": "Wholesale from Lahore · Delivery all over Pakistan",
         "h1": "3 Piece Wholesale Suits in Pakistan",
-        "intro": "<p>Buy <strong>3 piece ladies suits at wholesale price</strong> directly from Sufias Fashion in Lahore. Every suit comes with shirt, trouser and dupatta, with embroidery on winter cotton, silk and chiffon. Order online from <strong>12 suits</strong>, mix any designs, and pay cash on delivery.</p>",
+        "intro": "<p>Buy <strong>3 piece ladies suits at wholesale price</strong> directly from Sufias Fashion in Lahore. Every suit comes with shirt, trouser and dupatta, with embroidery on winter cotton, silk and chiffon. Order online in <strong>any quantity</strong>, mix any designs, and pay cash on delivery.</p>",
         "designs_heading": "Latest 3 piece suits at wholesale price",
         "product_filter": "3-piece",
         "max_products": 12,
