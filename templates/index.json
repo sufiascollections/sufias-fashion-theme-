@@ -1306,14 +1306,43 @@
         "heading": "Popular wholesale searches"
       }
     },
-    "sufias_customize": {
-      "type": "sufias-customize",
-      "settings": {}
+    "sufias_craft_cards": {
+      "type": "sufias-craft-cards",
+      "blocks": {
+        "mtm": {
+          "type": "card",
+          "settings": {
+            "asset": "sufias-craft-sewing",
+            "title": "Made to Measure",
+            "text": "See how every suit is made, step by step.",
+            "button": "Discover",
+            "url": "/pages/made-to-measure"
+          }
+        },
+        "custom": {
+          "type": "card",
+          "settings": {
+            "asset": "sufias-craft-24head",
+            "title": "Custom Design",
+            "text": "Your design, your colour. From 24 suits.",
+            "button": "Start your design",
+            "url": "/pages/custom-design"
+          }
+        }
+      },
+      "block_order": [
+        "mtm",
+        "custom"
+      ],
+      "settings": {
+        "title": "Made in our own workshop",
+        "text": "From embroidery to the final press, every suit is made under one roof in Lahore."
+      }
     }
   },
   "order": [
     "sufias_wholesale_home",
-    "sufias_customize",
+    "sufias_craft_cards",
     "sufias_seo_links",
     "sufias_home_blog",
     "slideshow_KMf3zM",

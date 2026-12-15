@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "sufias-craft-story",
+      "settings": {
+        "kicker": "CUSTOM DESIGN",
+        "title": "Your design, made on our 24-head machine",
+        "lead": "Have a design of your own? Send it to us and we will embroider it in bulk, in the colour you choose.",
+        "whatsapp": "+92 301 4509210"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "How it works",
+            "title": "24 suits stitched at the same time",
+            "text": "Our embroidery machine has 24 heads working side by side. Each head stitches the same design, so one run gives you 24 matching suits.\nThat is why one custom order is one design in one colour, with a minimum of 24 suits.",
+            "photos": "sufias-craft-24head",
+            "wide": false
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "What to send",
+            "title": "A photo, a sample or your own idea",
+            "text": "Send us a photo of a suit you like, a sample piece or a sketch of your own idea on WhatsApp.\nWe check the design, tell you the price and how long it will take, and start once you say yes. Every suit is then cut, stitched, pressed and packed in our own workshop.",
+            "photos": "sufias-craft-emb-purple",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ]
+    },
+    "customize": {
+      "type": "sufias-customize",
+      "settings": {}
+    }
+  },
+  "order": [
+    "story",
+    "customize"
+  ]
+}

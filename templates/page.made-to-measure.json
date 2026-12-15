@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "sufias-craft-story",
+      "settings": {
+        "kicker": "MADE TO MEASURE",
+        "title": "From thread to finished suit",
+        "lead": "Every Sufias suit is made in our own workshop in Lahore. Scroll down to see each step, from the first stitch of embroidery to the final press.",
+        "whatsapp": "+92 301 4509210"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Embroidery on our 24-head machine",
+            "text": "Every design starts on our 24-head embroidery machine. It stitches the same design on 24 pieces at the same time, so every suit in your order matches.\nOur team sets the thread colours, checks the first piece by hand and then lets the machine run. Fine gold work, floral motifs and full necklines come out neat and even.",
+            "photos": "sufias-craft-24head, sufias-craft-emb-gold, sufias-craft-emb-purple",
+            "wide": false
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Careful hand cutting",
+            "text": "After embroidery, our cutting master lays out the fabric and cuts each piece by hand, with the measuring tape always close.\nCareful cutting keeps the embroidery in the right place on the shirt and gives every suit a clean, even fit.",
+            "photos": "sufias-craft-cutting",
+            "wide": false
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Expert stitching",
+            "text": "Our tailors stitch each suit on industrial machines with strong, tidy seams.\nNecklines, sleeves and hems are finished properly, so the suit sits well and lasts wash after wash.",
+            "photos": "sufias-craft-sewing",
+            "wide": false
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Pressing, checking and packing",
+            "text": "Before a suit leaves our workshop it is pressed, checked piece by piece and neatly folded. Loose threads are trimmed and any piece that is not right is set aside.\nThen your order is packed and handed to PostEx for delivery to your city.",
+            "photos": "sufias-craft-pressing",
+            "wide": true
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "title": "Order straight from our workshop",
+            "text": "Ready designs start from 12 suits per order, mix any designs. Want your own design? Custom orders start from 24 suits.",
+            "button": "Shop wholesale designs",
+            "url": "/pages/booking",
+            "wa_button": "Ask on WhatsApp",
+            "wa_text": "Assalam o Alaikum, I want to order suits from Sufias Fashion."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "cta"
+      ]
+    }
+  },
+  "order": [
+    "story"
+  ]
+}
