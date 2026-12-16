@@ -215,7 +215,7 @@
 
 <div data-header-options='{ "isTransparent": {{ h_transparent }},"isSticky": {{ se_stts.sticky_header }},"hideScroldown": {{ se_stts.scroll_header }} }' class="t4s-header__wrapper t4s-pr t4s-header-layout_{{ se_stts.layout }} {% if h__bgimg != blank %} lazyloadt4s t4s-header__bgimg" data-bgset="{{ h__bgimg | image_url: width: 1 }}" data-ratio="{{ h__bgimg.aspect_ratio }}" data-sizes="auto"{% else %}"{% endif %}>
   <div class="t4s-container">
-    <div data-header-height class="t4s-row t4s-gx-15 t4s-gx-md-30 t4s-align-items-center">
+    <div data-header-height class="t4s-row t4s-gx-15 t4s-gx-md-30 t4s-align-items-center{% if se_stts.layout == 'logo_center' %} sfh-split{% endif %}">
     {%- case se_stts.layout -%}
 
       {%- when 'logo_left' -%}
@@ -225,9 +225,10 @@
         <div class="t4s-col-lg-auto t4s-col-md-4 t4s-col-3 t4s-text-end t4s-col-group_btns t4s-col-item t4s-lh-1">{%- render 't4s_group_btns', se_stts: se_stts -%}</div>
     
       {%- when 'logo_center' -%}
+        {%- comment -%} Sufias (owner asked 2026-12-16): logo centred, collection links split left/right of it on desktop; phones get a swipe strip under the logo row. {%- endcomment -%}
         <div class="t4s-col-md-4 t4s-col-3 t4s-d-lg-none t4s-col-item">{%- render 'push_menu' -%}</div>
-        <div class="t4s-col-5 t4s-d-none t4s-d-lg-block t4s-col-item">{%- render 'menu_blocks', placement: 'bottom', admin_sp: admin_sp, se_blocks: se_blocks, se_stts: se_stts -%}</div>
-        <div class="t4s-col-lg-2 t4s-col-md-4 t4s-col-6 t4s-text-center t4s-col-item">{%- render 't4s_logo', tag: 'div', isTransparent: h_transparent -%}</div>
+        {%- capture logo_html -%}{%- render 't4s_logo', tag: 'div', isTransparent: h_transparent -%}{%- endcapture -%}
+        {%- render 'sufias-collection-nav', split: true, logo_html: logo_html -%}
         <div class="t4s-col-lg-5 t4s-col-md-4 t4s-col-3 t4s-text-end t4s-col-group_btns t4s-col-item t4s-lh-1">{%- render 't4s_group_btns', se_stts: se_stts -%}</div>
       
       {%- when 'menu_split' -%}
@@ -248,7 +249,7 @@
     </div>
   </div>
 </div>
-{%- render 'sufias-collection-nav' -%}
+{%- unless se_stts.layout == 'logo_center' -%}{%- render 'sufias-collection-nav' -%}{%- endunless -%}
 
 {%- if h_transparent -%}
 <script>

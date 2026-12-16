@@ -11,6 +11,8 @@
 {%- assign skip_handles = 'all,frontpage,home-page,homepage' | split: ',' -%}
 {%- assign first_html = '' -%}
 {%- assign rest_html = '' -%}
+{%- assign mfirst = '' -%}
+{%- assign mrest = '' -%}
 {%- for c in collections -%}
   {%- if skip_handles contains c.handle -%}{%- continue -%}{%- endif -%}
   {%- assign n_shown = 0 -%}
@@ -51,19 +53,35 @@
       </div>
     </div>
   {%- endcapture -%}
+  {%- capture mitem -%}<div class="sfc-item"><a class="sfc-link{% if collection and collection.handle == c.handle %} is-active" aria-current="page{% endif %}" href="{{ c.url }}">{{ c_label }}</a></div>{%- endcapture -%}
   {%- if c.handle == 'new-arrivals' -%}
-    {%- assign first_html = item -%}
+    {%- assign first_html = item | append: '@@SFC@@' -%}
+    {%- assign mfirst = mitem -%}
   {%- else -%}
-    {%- assign rest_html = rest_html | append: item -%}
+    {%- assign rest_html = rest_html | append: item | append: '@@SFC@@' -%}
+    {%- assign mrest = mrest | append: mitem -%}
   {%- endif -%}
 {%- endfor -%}
-{%- if first_html != blank or rest_html != blank -%}
+{%- capture all_item -%}<div class="sfc-item"><a href="/pages/booking" class="sfc-link sfc-nav__all{% if request.path == '/pages/booking' %} is-active{% endif %}">All designs</a></div>{%- endcapture -%}
+{%- assign d_items = first_html | append: rest_html | append: all_item | split: '@@SFC@@' -%}
+{%- if split -%}
+  {%- comment -%}
+    split mode (owner asked 2026-12-16): called from the header row with logo_html. Outputs header columns:
+    desktop = half the links left of the centred logo, half right; phones = logo row as before + full-width swipe strip under it.
+  {%- endcomment -%}
+  {%- assign n_left = d_items.size | plus: 1 | divided_by: 2 -%}
+  <div class="t4s-col-item sfc-half sfc-half--l"><nav class="sfc-nav" aria-label="Collections"><div class="sfc-nav__in">{%- for it in d_items limit: n_left -%}{{ it }}{%- endfor -%}</div></nav></div>
+  <div class="t4s-col-md-4 t4s-col-6 t4s-text-center t4s-col-item sfh-logo">{{ logo_html }}</div>
+  <div class="t4s-col-item sfc-half sfc-half--r"><nav class="sfc-nav" aria-label="More collections"><div class="sfc-nav__in">{%- for it in d_items offset: n_left -%}{{ it }}{%- endfor -%}</div></nav></div>
+  <div class="t4s-col-12 t4s-col-item sfc-mcol"><nav class="sfc-nav sfc-nav--m" aria-label="Collections"><div class="sfc-nav__in">{{- mfirst -}}{{- mrest -}}{{- all_item -}}</div></nav></div>
+{%- elsif d_items.size > 1 -%}
 <nav class="sfc-nav" aria-label="Collections">
   <div class="sfc-nav__in">
-    {{- first_html -}}{{- rest_html -}}
-    <div class="sfc-item"><a href="/pages/booking" class="sfc-link sfc-nav__all{% if request.path == '/pages/booking' %} is-active{% endif %}">All designs</a></div>
+    {%- for it in d_items -%}{{ it }}{%- endfor -%}
   </div>
 </nav>
+{%- endif -%}
+{%- if d_items.size > 1 -%}
 <style>
   .sfc-nav{position:relative;background:#2A3544;border-top:1px solid rgba(201,164,92,.35)}
   .sfc-nav__in{display:flex;gap:0 34px;max-width:1400px;margin:0 auto;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -91,6 +109,42 @@
     .sfc-card__t{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .sfc-card__p{font-size:13px;font-weight:600;color:#A8843E}
   }
+  /* split mode: links left + right of the centred logo (desktop) */
+  .sfc-half{display:none}
+  @media (min-width:1025px){
+    .sfh-split{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+    .sfh-split>.sfc-mcol{display:none}
+    .sfh-split>.sfh-logo{width:auto;max-width:none;flex:none;display:flex;align-items:center;justify-content:center;padding:0 28px}
+    .sfh-split>.sfc-half{display:flex;width:auto;max-width:none;min-width:0;padding:0}
+    .sfh-split>.sfc-half--l{padding-left:190px;justify-content:flex-end}
+    .sfh-split>.sfc-half--r{padding-right:190px;justify-content:flex-start}
+    .sfh-split>.t4s-col-group_btns{position:absolute;right:0;top:0;bottom:0;width:auto;max-width:none;display:flex;align-items:center;justify-content:flex-end}
+    .sfc-half .sfc-nav{position:static;display:flex;min-width:0;background:transparent;border:0}
+    .sfc-half .sfc-nav__in{gap:0 26px;padding:0;align-items:stretch}
+    .sfc-half .sfc-nav__in>:first-child,.sfc-half .sfc-nav__in>:last-child{margin:0}
+    .sfc-half .sfc-link{color:var(--h-text-color)!important;font-size:13px;letter-spacing:.08em}
+    .sfc-half .sfc-link:hover,.sfc-half .sfc-item:hover>.sfc-link,.sfc-half .sfc-link.sfc-nav__all{color:var(--h-text-color-hover)!important}
+  }
+  @media (min-width:1025px) and (max-width:1439px){
+    .sfh-split>.sfh-logo{padding:0 20px}
+    .sfh-split .header__normal-logo,.sfh-split .header__sticky-logo{width:220px!important}
+    .sfc-half .sfc-nav__in{gap:0 18px}
+    .sfc-half .sfc-link{font-size:12px;letter-spacing:.05em}
+  }
+  @media (min-width:1025px) and (max-width:1199px){
+    .sfh-split .header__normal-logo,.sfh-split .header__sticky-logo{width:170px!important}
+    .sfh-split>.sfc-half--l{padding-left:170px}
+    .sfh-split>.sfc-half--r{padding-right:170px}
+    .sfc-half .sfc-nav__in{gap:0 14px}
+    .sfc-half .sfc-link{font-size:11px;letter-spacing:.04em}
+  }
+  @media (max-width:1024px){
+    .sfh-split{min-height:0!important}
+    .sfh-split>.t4s-col-item:not(.sfc-mcol){display:grid;align-content:center;min-height:84px}
+    .sfh-split>.sfc-half{display:none!important}
+    .sfh-split>.sfc-mcol{order:9;padding-left:0;padding-right:0}
+    .sfc-mcol .sfc-nav{width:100vw;margin-left:calc(50% - 50vw)}
+  }
   @media (max-width:1024px){
     .sfc-nav__in{gap:0 22px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}
     .sfc-item{scroll-snap-align:start}
@@ -100,7 +154,7 @@
 </style>
 <script>
   (function(){
-    var n=document.querySelector('.sfc-nav__in');if(!n)return;
+    var n=document.querySelector('.sfc-nav--m .sfc-nav__in')||document.querySelector('.sfc-nav__in');if(!n)return;
     function fit(){n.classList.toggle('is-scroll',n.scrollWidth>n.clientWidth+2&&n.scrollLeft+n.clientWidth<n.scrollWidth-8);}
     var a=n.querySelector('.sfc-link.is-active');if(a)n.scrollLeft=(a.offsetLeft-n.offsetLeft)-(n.clientWidth-a.offsetWidth)/2;
     fit();n.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);
