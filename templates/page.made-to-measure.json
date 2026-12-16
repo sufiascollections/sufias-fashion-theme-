@@ -58,10 +58,11 @@
           "settings": {
             "label": "Step 4",
             "title": "Pressing, checking and packing",
-            "text": "Before a suit leaves our workshop it is pressed, checked piece by piece and neatly folded. Loose threads are trimmed and any piece that is not right is set aside.\nThen your order is packed and handed to PostEx for delivery to your city.",
-            "photos": "sufias-craft-pressing",
-            "wide": true,
-            "alts": "Sufias in-house manufacturing: pressing, quality check and packing of suits"
+            "text": "Once stitched, every suit comes to our finishing line. Our team steam-presses each piece by hand, so the fabric lies flat and the embroidery stands out clean and bright.\nEvery suit is then checked piece by piece, loose threads are trimmed and anything that is not right is set aside. Finished suits are folded neatly, packed and handed to PostEx for delivery to your city.",
+            "photos": "sufias-craft-finishing",
+            "wide": false,
+            "alts": "Sufias workers steam pressing green embroidered suit fabric on the finishing line in Lahore",
+            "focus": "22% center"
           }
         },
         "cta": {

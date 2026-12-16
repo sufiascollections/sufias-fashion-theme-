@@ -113,7 +113,7 @@
             {%- assign base = p | strip -%}
             {%- if base == 'sufias-craft-emb-gold' -%}{%- assign big = '-600.webp' -%}{%- else -%}{%- assign big = w2 -%}{%- endif -%}
             <figure class="scs__slide">
-              <img src="{{ base | append: w1 | asset_url }}" srcset="{{ base | append: w1 | asset_url }} {{ ww1 }}{% if big != w1 %}, {{ base | append: big | asset_url }} {{ ww2 }}{% endif %}" sizes="{% if bs.wide %}(min-width: 1200px) 1110px, 100vw{% else %}(min-width: 750px) 55vw, 100vw{% endif %}" {% if bs.wide %}width="1600" height="900"{% else %}width="1200" height="900"{% endif %} {% if img_i == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" alt="{%- assign pa = alts[forloop.index0] | strip -%}{% if pa != blank %}{{ pa | escape }}{% else %}{{ bs.title | escape }}{% if pics.size > 1 %} – photo {{ forloop.index }}{% endif %}{% endif %}">
+              <img src="{{ base | append: w1 | asset_url }}" srcset="{{ base | append: w1 | asset_url }} {{ ww1 }}{% if big != w1 %}, {{ base | append: big | asset_url }} {{ ww2 }}{% endif %}" sizes="{% if bs.wide %}(min-width: 1200px) 1110px, 100vw{% else %}(min-width: 750px) 55vw, 100vw{% endif %}" {% if bs.wide %}width="1600" height="900"{% else %}width="1200" height="900"{% endif %} {% if img_i == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if bs.focus != blank %} style="object-position:{{ bs.focus | escape }}"{% endif %} alt="{%- assign pa = alts[forloop.index0] | strip -%}{% if pa != blank %}{{ pa | escape }}{% else %}{{ bs.title | escape }}{% if pics.size > 1 %} – photo {{ forloop.index }}{% endif %}{% endif %}">
             </figure>
             {%- assign img_i = img_i | plus: 1 -%}
             {%- endfor -%}
@@ -245,6 +245,7 @@
         { "type": "textarea", "id": "text", "label": "Text (new line = new paragraph)" },
         { "type": "text", "id": "photos", "label": "Photos (theme asset names, comma separated)", "info": "Two or more = swipe slider. Example: sufias-craft-cutting" },
         { "type": "text", "id": "alts", "label": "Photo descriptions for Google (alt text), separated by |" },
+        { "type": "text", "id": "focus", "label": "Photo focus point (CSS object-position, e.g. 25% center)" },
         { "type": "checkbox", "id": "wide", "label": "Wide banner photo (full width, not cropped)", "default": false }
       ]
     },
