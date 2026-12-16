@@ -1353,14 +1353,14 @@
           "type": "faq",
           "settings": {
             "question": "Do you have a wholesale ladies suits shop in Lahore?",
-            "answer": "<p>Yes. Sufias Fashion is a wholesale suits supplier in Kot Lakhpat, Lahore. Every suit is embroidered, cut, stitched and pressed in <a href=\"/pages/made-to-measure\">our own workshop</a>.</p>"
+            "answer": "<p>Yes. Sufias Fashion is a wholesale suits supplier in Kot Lakhpat, Lahore. Every suit is embroidered, cut, stitched and pressed in <a href=\"/pages/made-to-measure\">our own workshop</a>. See <a href=\"/pages/wholesale-ladies-suits-lahore\">wholesale ladies suits in Lahore</a>.</p>"
           }
         },
         "q3": {
           "type": "faq",
           "settings": {
             "question": "How much is delivery?",
-            "answer": "<p>Delivery is free in Lahore (postal codes 54xxx). Other cities in Pakistan pay Rs 350 per order, sent by PostEx with a tracking number.</p>"
+            "answer": "<p>Delivery is free in Lahore (postal codes 54xxx). Other cities in Pakistan, like <a href=\"/pages/wholesale-ladies-suits-karachi\">Karachi</a>, pay Rs 350 per order, sent by PostEx with a tracking number.</p>"
           }
         },
         "q4": {
@@ -1383,10 +1383,18 @@
             "question": "What is your return policy?",
             "answer": "<p>You can return a suit within 3 days of delivery if it is not worn or damaged. <a href=\"/policies/refund-policy\">Read the return policy</a>.</p>"
           }
+        },
+        "q7": {
+          "type": "faq",
+          "settings": {
+            "question": "Which suits can I buy wholesale?",
+            "answer": "<p>Embroidered <a href=\"/pages/3-piece-wholesale-suits-pakistan\">3 piece suits</a> in <a href=\"/collections/winter-collection\">winter cotton</a> and <a href=\"/collections/silk-collection\">silk and sheesha silk</a>, plus <a href=\"/collections/abaya-collections\">abayas</a>. See the <a href=\"/collections/hot-collections\">best sellers</a> or the <a href=\"/collections/new-arrivals\">newest designs</a>.</p>"
+          }
         }
       },
       "block_order": [
         "q1",
+        "q7",
         "q2",
         "q3",
         "q4",

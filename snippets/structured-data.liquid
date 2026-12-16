@@ -110,8 +110,10 @@ Renders breadcrumb and page-specific structured data.
 {%- assign potential_action_target = shop.url | append: routes.search_url | append: "?q={search_term_string}" -%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": {{ shop.url | append: '/#website' | json }},
+    "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}},
     "name": {{ shop.name | json }},
     "potentialAction": {
       "@type": "SearchAction",
@@ -133,7 +135,7 @@ Renders breadcrumb and page-specific structured data.
     "telephone": "+92 301 4509210",
     "email": "sufiasfashionofficial@gmail.com",
     "priceRange": "Rs",
-    "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
+    "address": {"@type": "PostalAddress", "streetAddress": "Kot Lakhpat", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
     "areaServed": {"@type": "Country", "name": "Pakistan"},
     "contactPoint": {"@type": "ContactPoint", "telephone": "+92 301 4509210", "contactType": "sales", "areaServed": "PK", "availableLanguage": ["English", "Urdu"]},
     "sameAs": [
@@ -143,6 +145,35 @@ Renders breadcrumb and page-specific structured data.
       {%- if settings.social_youtube_link != blank -%}{{ sep }}{{ settings.social_youtube_link | json }}{%- assign sep = ',' -%}{%- endif -%}
       {%- if settings.social_tiktok_link != blank -%}{{ sep }}{{ settings.social_tiktok_link | json }}{%- endif -%}
     ]
+  }
+</script>
+{%- elsif request.page_type == 'collection' and collection.handle != blank -%}
+{%- comment -%} Collection pages (SEO 2026-12-16): CollectionPage + ItemList of the designs the grid really shows (tag 'booking' on the wholesale site). {%- endcomment -%}
+{%- assign cp_name = collection.metafields.sufias.h1.value | default: collection.title -%}
+{%- assign cp_pos = 0 -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": {{ cp_name | json }},
+    "url": {{ shop.url | append: collection.url | json }},
+    "description": {{ page_description | default: collection.description | strip_html | strip | json }},
+    "isPartOf": {"@type": "WebSite", "@id": {{ shop.url | append: '/#website' | json }}, "name": {{ shop.name | json }}, "url": {{ shop.url | json }}},
+    "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}},
+    "inLanguage": "en-PK",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {%- for p in collection.products limit: 60 -%}
+          {%- if settings.sufias_wholesale_only -%}{%- unless p.tags contains 'booking' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+          {%- if cp_pos >= 30 -%}{%- break -%}{%- endif -%}
+          {%- assign cp_pos = cp_pos | plus: 1 -%}
+          {%- if cp_pos > 1 -%},{%- endif -%}
+          {"@type": "ListItem", "position": {{ cp_pos }}, "url": {{ shop.url | append: p.url | json }}, "name": {{ p.title | json }}}
+        {%- endfor -%}
+      ],
+      "numberOfItems": {{ cp_pos }}
+    }
   }
 </script>
 {%- elsif request.page_type == 'product' -%}

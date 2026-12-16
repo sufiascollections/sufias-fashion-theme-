@@ -234,8 +234,8 @@
         "30594d23-d644-4653-9545-9ff769d2e6ab"
       ],
       "settings": {
-        "show_desc": false,
-        "position_desc": "2",
+        "show_desc": true,
+        "position_desc": "1",
         "product_des": "1",
         "show_vendor": false,
         "use_cdt": false,
