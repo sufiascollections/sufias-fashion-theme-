@@ -14,7 +14,7 @@
 -%}
 {%- if part == 'bar' -%}
 <div class="ssb" id="sufias-sale-bar">
-  <a class="ssb__link" href="{{ ss_link }}">{{ settings.sufias_sale_bar | escape }} <span aria-hidden="true">&rarr;</span></a>
+  <a class="ssb__link" href="{{ ss_link }}">{{ settings.sufias_sale_bar | escape }}</a>
   <button type="button" class="ssb__x" aria-label="Close sale bar" onclick="try{sessionStorage.setItem('sufias-sale-bar-x','1')}catch(e){}this.parentNode.remove()">&times;</button>
 </div>
 <script>try{if(sessionStorage.getItem('sufias-sale-bar-x')){var b=document.getElementById('sufias-sale-bar');b&&b.remove();}}catch(e){}</script>

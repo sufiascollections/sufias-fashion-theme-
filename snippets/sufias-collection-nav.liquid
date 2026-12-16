@@ -1,5 +1,5 @@
 {%- comment -%}
-  Collections bar under the header (rendered inside sections/header-inline.liquid, so it sticks with the header).
+  Collections bar (rendered inside sections/header-inline.liquid): desktop = in the logo row, phones = strip under the logo row.
   Lists every Shopify collection that has at least one design the site actually shows:
   in stock + tagged 'booking' (same rule as the product grids), abayas skipped while sufias_hide_abayas is on.
   So a new collection appears here by itself once it has a live design, and an empty one disappears.
@@ -31,13 +31,21 @@
   {%- endcapture -%}
   {%- if n_shown == 0 -%}{%- continue -%}{%- endif -%}
   {%- assign c_label = c.title -%}
-  {%- if c.handle == 'abaya-collections' -%}{%- assign c_label = 'Abayas' -%}{%- endif -%}
+  {%- comment -%} Short names so the bar fits next to the logo on laptops (owner asked 2026-12-16). {%- endcomment -%}
+  {%- case c.handle -%}
+    {%- when 'abaya-collections' -%}{%- assign c_label = 'Abayas' -%}
+    {%- when 'new-arrivals' -%}{%- assign c_label = 'New Designs' -%}
+    {%- when 'hot-collections' -%}{%- assign c_label = 'Best Selling' -%}
+    {%- when 'silk-collection' -%}{%- assign c_label = 'Silk' -%}
+    {%- when 'winter-collection' -%}{%- assign c_label = 'Winter Cotton' -%}
+    {%- when 'lawn-3-piece' -%}{%- assign c_label = 'Summer' -%}
+  {%- endcase -%}
   {%- capture item -%}
     <div class="sfc-item">
       <a class="sfc-link{% if collection and collection.handle == c.handle %} is-active" aria-current="page{% endif %}" href="{{ c.url }}">{{ c_label }}</a>
       <div class="sfc-drop">
         <div class="sfc-drop__in">
-          <div class="sfc-drop__head"><span>{{ c_label }}</span><a href="{{ c.url }}">View all designs &rarr;</a></div>
+          <div class="sfc-drop__head"><span>{{ c.title }}</span><a href="{{ c.url }}">View all designs &rarr;</a></div>
           <div class="sfc-drop__grid">{{ cards }}</div>
         </div>
       </div>
@@ -82,6 +90,29 @@
     .sfc-card:hover .sfc-card__img img{transform:scale(1.04)}
     .sfc-card__t{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .sfc-card__p{font-size:13px;font-weight:600;color:#A8843E}
+  }
+  /* Inside the header row (sections/header-inline.liquid, layout logo_center): desktop = bar sits right of the logo, header colours */
+  @media (min-width:1025px){
+    .sfh-row>.sfc-col{align-self:stretch;display:flex;min-width:0}
+    .sfc-col .sfc-nav{position:static;flex:1;min-width:0;display:flex;background:transparent;border:0}
+    .sfc-col .sfc-nav__in{flex:1;gap:0 28px;padding:0 10px;align-items:stretch}
+    .sfc-col .sfc-nav__in>:first-child{margin-left:0}
+    .sfc-col .sfc-link{color:var(--h-text-color)!important;font-size:13px;letter-spacing:.08em}
+    .sfc-col .sfc-link:hover,.sfc-col .sfc-item:hover>.sfc-link,.sfc-col .sfc-link.sfc-nav__all{color:var(--h-text-color-hover)!important}
+    .sfc-col .sfc-drop{top:100%}
+    .sfh-row .header__normal-logo,.sfh-row .header__sticky-logo{width:210px!important;max-width:210px}
+  }
+  @media (min-width:1025px) and (max-width:1299px){
+    .sfc-col .sfc-nav__in{gap:0 18px;padding:0 4px}
+    .sfc-col .sfc-link{font-size:12px;letter-spacing:.05em}
+    .sfh-row .header__normal-logo,.sfh-row .header__sticky-logo{width:170px!important;max-width:170px}
+  }
+  /* Phones/tablets: logo row stays the same height, collections strip goes full width under it */
+  @media (max-width:1024px){
+    .sfh-row{min-height:0!important}
+    .sfh-row>.t4s-col-item:not(.sfc-col){display:grid;align-content:center;min-height:84px}
+    .sfh-row>.sfc-col{order:9;padding-left:0;padding-right:0}
+    .sfc-col .sfc-nav{width:100vw;margin-left:calc(50% - 50vw)}
   }
   @media (max-width:1024px){
     .sfc-nav__in{gap:0 24px;padding:0 16px}

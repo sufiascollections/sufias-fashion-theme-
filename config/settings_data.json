@@ -641,6 +641,7 @@
         "blocks": {
           "drop_X6hEGj": {
             "type": "drop",
+            "disabled": true,
             "settings": {
               "title": "WHOLESALE",
               "url": "shopify://pages/booking",
