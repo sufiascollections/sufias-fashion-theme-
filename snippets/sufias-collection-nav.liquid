@@ -1,5 +1,5 @@
 {%- comment -%}
-  Collections bar (rendered inside sections/header-inline.liquid): desktop = in the logo row, phones = strip under the logo row.
+  Collections bar under the header (rendered inside sections/header-inline.liquid, so it sticks with the header).
   Lists every Shopify collection that has at least one design the site actually shows:
   in stock + tagged 'booking' (same rule as the product grids), abayas skipped while sufias_hide_abayas is on.
   So a new collection appears here by itself once it has a live design, and an empty one disappears.
@@ -91,31 +91,9 @@
     .sfc-card__t{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .sfc-card__p{font-size:13px;font-weight:600;color:#A8843E}
   }
-  /* Inside the header row (sections/header-inline.liquid, layout logo_center): desktop = bar sits right of the logo, header colours */
-  @media (min-width:1025px){
-    .sfh-row>.sfc-col{align-self:stretch;display:flex;min-width:0}
-    .sfc-col .sfc-nav{position:static;flex:1;min-width:0;display:flex;background:transparent;border:0}
-    .sfc-col .sfc-nav__in{flex:1;gap:0 28px;padding:0 10px;align-items:stretch}
-    .sfc-col .sfc-nav__in>:first-child{margin-left:0}
-    .sfc-col .sfc-link{color:var(--h-text-color)!important;font-size:13px;letter-spacing:.08em}
-    .sfc-col .sfc-link:hover,.sfc-col .sfc-item:hover>.sfc-link,.sfc-col .sfc-link.sfc-nav__all{color:var(--h-text-color-hover)!important}
-    .sfc-col .sfc-drop{top:100%}
-    .sfh-row .header__normal-logo,.sfh-row .header__sticky-logo{width:210px!important;max-width:210px}
-  }
-  @media (min-width:1025px) and (max-width:1299px){
-    .sfc-col .sfc-nav__in{gap:0 18px;padding:0 4px}
-    .sfc-col .sfc-link{font-size:12px;letter-spacing:.05em}
-    .sfh-row .header__normal-logo,.sfh-row .header__sticky-logo{width:170px!important;max-width:170px}
-  }
-  /* Phones/tablets: logo row stays the same height, collections strip goes full width under it */
   @media (max-width:1024px){
-    .sfh-row{min-height:0!important}
-    .sfh-row>.t4s-col-item:not(.sfc-col){display:grid;align-content:center;min-height:84px}
-    .sfh-row>.sfc-col{order:9;padding-left:0;padding-right:0}
-    .sfc-col .sfc-nav{width:100vw;margin-left:calc(50% - 50vw)}
-  }
-  @media (max-width:1024px){
-    .sfc-nav__in{gap:0 24px;padding:0 16px}
+    .sfc-nav__in{gap:0 22px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:0 16px}
+    .sfc-item{scroll-snap-align:start}
     .sfc-link{font-size:12px;letter-spacing:.08em}
     .sfc-nav__in.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   }
