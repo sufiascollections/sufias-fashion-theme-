@@ -9,7 +9,7 @@
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
       <h2>{{ section.settings.heading }}</h2>
       <div class="rte">{{ section.settings.text }}</div>
-      {%- if section.settings.btn_label != blank -%}<a class="btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a>{%- endif -%}
+      {%- if section.settings.btn_label != blank -%}<a class="btn" href="{{ section.settings.btn_link | default: '/pages/custom-design' }}">{{ section.settings.btn_label }}</a>{%- endif -%}
     </div>
   </div>
 </section>
@@ -24,7 +24,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your brand, our embroidery unit" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Bring your design or pick from ours. We embroider, stitch the label and pack under your brand from 24 pieces per design.</p>" },
     { "type": "text", "id": "btn_label", "label": "Button label", "default": "Request a quote" },
-    { "type": "url", "id": "btn_link", "label": "Button link", "default": "/pages/custom-design" }
+    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Empty = /pages/custom-design" }
   ],
   "presets": [{ "name": "Image with text" }]
 }

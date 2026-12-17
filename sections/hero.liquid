@@ -14,7 +14,7 @@
     {%- if section.settings.text != blank -%}<div class="hero__text">{{ section.settings.text }}</div>{%- endif -%}
     <div class="hero__actions">
       {%- if section.settings.btn1_label != blank -%}<a class="btn" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
-      {%- if section.settings.btn2_label != blank -%}<a class="btn btn--outline" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
+      {%- if section.settings.btn2_label != blank -%}<a class="btn btn--outline" href="{{ section.settings.btn2_link | default: '/pages/wholesale' }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
     </div>
     {%- if section.blocks.size > 0 -%}
       <ul class="hero__stats">
@@ -39,7 +39,7 @@
     { "type": "text", "id": "btn1_label", "label": "Button 1 label", "default": "Shop wholesale" },
     { "type": "url", "id": "btn1_link", "label": "Button 1 link", "default": "/collections/all" },
     { "type": "text", "id": "btn2_label", "label": "Button 2 label", "default": "See price tiers" },
-    { "type": "url", "id": "btn2_link", "label": "Button 2 link", "default": "/pages/wholesale" }
+    { "type": "url", "id": "btn2_link", "label": "Button 2 link", "info": "Empty = /pages/wholesale" }
   ],
   "blocks": [
     { "type": "stat", "name": "Stat", "settings": [

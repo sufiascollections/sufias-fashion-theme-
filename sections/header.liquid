@@ -36,7 +36,7 @@
         {%- endfor -%}
       </ul>
       {%- if section.settings.cta_label != blank -%}
-        <a class="btn btn--small nav__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        <a class="btn btn--small nav__cta" href="{{ section.settings.cta_link | default: '/pages/reseller' }}">{{ section.settings.cta_label }}</a>
       {%- endif -%}
     </nav>
 
@@ -56,7 +56,7 @@
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Become a reseller" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "default": "/pages/reseller" }
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Empty = /pages/reseller" }
   ]
 }
 {% endschema %}
