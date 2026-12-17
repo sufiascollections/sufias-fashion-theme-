@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "head": { "type": "page-hero", "settings": { "eyebrow": "Reseller program", "btn_label": "Apply now", "btn_link": "#apply" } },
+    "how": {
+      "type": "how-it-works",
+      "blocks": {
+        "h1": { "type": "step", "settings": { "title": "Apply", "text": "<p>Fill the form below. We approve on WhatsApp within one working day.</p>" } },
+        "h2": { "type": "step", "settings": { "title": "Share our designs", "text": "<p>Get our photo catalogue without watermark for your page or WhatsApp status.</p>" } },
+        "h3": { "type": "step", "settings": { "title": "Send us orders", "text": "<p>You set your price and pay us in advance. We ship to your customer under your name.</p>" } },
+        "h4": { "type": "step", "settings": { "title": "Get paid weekly", "text": "<p>Your margin is transferred every week after delivery.</p>" } }
+      },
+      "block_order": ["h1", "h2", "h3", "h4"],
+      "settings": { "heading": "How reselling works" }
+    },
+    "form": {
+      "type": "wholesale-form",
+      "blocks": {
+        "f1": { "type": "field", "settings": { "label": "City", "type": "text", "required": true } },
+        "f2": { "type": "field", "settings": { "label": "Where do you sell", "type": "select", "options": "Facebook / Instagram page, WhatsApp, Physical shop, Daraz or marketplace, Other", "required": true } },
+        "f3": { "type": "field", "settings": { "label": "Suits you expect to sell per month", "type": "number" } },
+        "f4": { "type": "field", "settings": { "label": "Page or shop link", "type": "text" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": { "form_name": "Reseller application", "anchor": "apply", "heading": "Apply to become a reseller" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "Do I need to buy stock?", "answer": "<p>No. We ship each order to your customer directly.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "Is there a joining fee?", "answer": "<p>No joining fee.</p>" } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": { "heading": "Reseller questions" }
+    }
+  },
+  "order": ["head", "how", "form", "faq"]
+}

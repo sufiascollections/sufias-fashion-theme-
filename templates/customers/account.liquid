@@ -1,0 +1,29 @@
+<section class="section container">
+  <h1>{{ 'customer.account' | t }}</h1>
+  <p>{{ customer.name }} · <a href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a></p>
+  {%- if customer.tags contains 'reseller' -%}<p class="badge badge--gold">{{ 'customer.reseller_badge' | t }}</p>{%- endif -%}
+  <div class="account__grid">
+    <div>
+      <h2 class="h4">{{ 'customer.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+      {%- if customer.orders.size > 0 -%}
+        <table class="cart__table">
+          <thead><tr><th scope="col">{{ 'customer.order' | t }}</th><th scope="col">{{ 'customer.date' | t }}</th><th scope="col">{{ 'customer.status' | t }}</th><th scope="col">{{ 'cart.total' | t }}</th><th scope="col"></th></tr></thead>
+          <tbody>
+            {%- for order in customer.orders -%}
+            <tr><th scope="row"><a href="{{ order.customer_url }}">{{ order.name }}</a></th><td>{{ order.created_at | date: format: 'date' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td>
+              <td>{%- capture reorder -%}{{ 'whatsapp.reorder' | t: order: order.name }}{%- endcapture -%}<a class="link-btn" href="https://wa.me/{{ settings.whatsapp }}?text={{ reorder | url_encode }}" target="_blank" rel="noopener">{{ 'customer.reorder' | t }}</a></td></tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        {% render 'pagination-nav', paginate: paginate %}
+      {%- else -%}<p>{{ 'customer.no_orders' | t }}</p>{%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div>
+      <h2 class="h4">{{ 'customer.address' | t }}</h2>
+      {{ customer.default_address | format_address }}
+      <p><a href="{{ routes.account_addresses_url }}">{{ 'customer.manage_addresses' | t }} ({{ customer.addresses_count }})</a></p>
+    </div>
+  </div>
+</section>

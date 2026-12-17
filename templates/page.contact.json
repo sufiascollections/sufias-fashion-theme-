@@ -1,14 +1,7 @@
 {
   "sections": {
-    "main": {
-      "type": "sufias-contact-page",
-      "settings": {
-        "maps_link": "https://www.google.com/maps/search/?api=1&query=Sufias+Fashion+Kot+Lakhpat+Lahore",
-        "map": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.3196354496704!2d74.3283787!3d31.460392399999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391907278532f983%3A0x8dbebddf31515af7!2sSufias%20Fashion!5e0!3m2!1sen!2s!4v1769726203196!5m2!1sen!2s\" width=\"600\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>"
-      }
-    }
+    "head": { "type": "page-hero", "settings": {} },
+    "form": { "type": "wholesale-form", "blocks": { "f1": { "type": "field", "settings": { "label": "Message", "type": "textarea", "required": true } } }, "block_order": ["f1"], "settings": { "form_name": "Contact", "anchor": "contact", "heading": "Send us a message", "button": "Send", "success": "Thank you. We will reply on WhatsApp or email shortly." } }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["head", "form"]
 }
