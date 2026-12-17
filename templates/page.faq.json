@@ -4,8 +4,8 @@
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>There is no minimum. Order as many suits as you like, even 1, and mix designs and colours freely. Custom embroidery orders need 24 suits per design.</p>" } },
-        "q2": { "type": "qa", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Pay in advance by bank transfer, or cash on delivery.</p>" } },
+        "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>12 pieces per order, any mix of designs and colours.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Full advance payment only, by bank transfer or card. No cash on delivery.</p>" } },
         "q3": { "type": "qa", "settings": { "question": "How much is delivery?", "answer": "<p>Free in Lahore, Rs 350 elsewhere in Pakistan.</p>" } },
         "q4": { "type": "qa", "settings": { "question": "How long does dispatch take?", "answer": "<p>Ready stock in 24 to 48 hours. Booking designs in 7 to 10 days.</p>" } },
         "q5": { "type": "qa", "settings": { "question": "What does booking mean?", "answer": "<p>Booking designs are made to order after you confirm. They ship in 7 to 10 days.</p>" } },

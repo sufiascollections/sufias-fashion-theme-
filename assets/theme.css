@@ -374,7 +374,3 @@ details[open]>summary svg{transform:rotate(180deg)}
 .scroll-x{overflow-x:auto}
 .size-table{font-size:.88rem;min-width:480px}
 .size-table th,.size-table td{border:1px solid var(--border);padding:.4rem .5rem;text-align:center}
-
-/* Mobile: no iPhone zoom on qty boxes, bigger +/- taps */
-.qty__input{font-size:16px}
-.qty__btn{min-width:44px;min-height:44px}
