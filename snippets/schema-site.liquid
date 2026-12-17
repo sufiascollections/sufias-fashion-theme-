@@ -22,7 +22,7 @@
       "email": {{ settings.email | json }},
       "priceRange": "Rs 2,500 - Rs 6,000",
       "currenciesAccepted": "PKR",
-      "paymentAccepted": "Bank transfer, Credit card",
+      "paymentAccepted": "Bank transfer, Cash on delivery",
       "areaServed": [{ "@type": "Country", "name": "Pakistan" }],
       "address": {
         "@type": "PostalAddress",
@@ -58,7 +58,7 @@
       "inLanguage": "en-PK",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": { "@type": "EntryPoint", "urlTemplate": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }} },
+        "target": { "@type": "EntryPoint", "urlTemplate": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}" },
         "query-input": "required name=search_term_string"
       }
     }
