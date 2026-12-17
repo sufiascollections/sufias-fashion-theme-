@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "booking": {
+      "type": "sufias-booking",
+      "settings": {
+        "ledger_enabled": true
+      }
+    },
+    "seo": {
+      "type": "sufias-wholesale-seo",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Order any quantity",
+            "text": "No minimum order, even 1 suit. Mix any designs and colours freely."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "New designs every season",
+            "text": "Winter cotton, khaddar, lawn, chiffon and organza embroidered suits."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Delivery across Pakistan",
+            "text": "Free delivery in Lahore. Other cities Rs 350 by PostEx, with a tracking number for each parcel."
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "title": "Pay in advance or COD",
+            "text": "Pay in advance by bank transfer, or cash on delivery (COD) when the parcel arrives."
+          }
+        },
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Browse designs",
+            "text": "Every design and its price is open to everyone. No login needed."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Choose colours",
+            "text": "Open a design, pick a quantity for each colour and tap Add to cart. Order as many or as few suits as you like."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Check out",
+            "text": "Open your cart and tap Check out. Enter your name, phone and address. No account or login needed."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Pay and receive",
+            "text": "Pay in advance or choose cash on delivery at checkout. We ship with PostEx and send your tracking number."
+          }
+        },
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there a minimum order?",
+            "answer": "No. Order any quantity, even 1 suit. You can mix any designs and colours and order as many designs as you like."
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "Who can buy wholesale from Sufias Fashion?",
+            "answer": "Boutiques, shop owners, online sellers and resellers in Pakistan. Anyone can order, no login or approval needed."
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "question": "Which fabrics and embroidery do you offer?",
+            "answer": "Embroidered 3-piece suits in winter cotton, khaddar, lawn, chiffon, organza and sheesha silk, with chikankari, thread, cutwork and sequin embroidery. New designs are added every season."
+          }
+        },
+        "f4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver wholesale orders across Pakistan?",
+            "answer": "Yes. Wholesale orders are packed in Lahore and shipped with PostEx to all cities in Pakistan. Delivery is free in Lahore; other cities pay Rs 350 delivery. We deliver to Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Peshawar. Once your parcel is booked we send you the PostEx tracking number, and you can track it at postex.pk/tracking."
+          }
+        },
+        "f5": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I pay for a wholesale order?",
+            "answer": "You can pay in advance by bank transfer, or choose cash on delivery (COD) and pay the PostEx rider when the parcel arrives. For advance payment, send the payment screenshot on WhatsApp."
+          }
+        },
+        "f6": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "You can return a suit within 3 days of delivery. The suit must not be worn, used or damaged, and must come back in its original packing. Return costs are paid by the owner of the goods, which is the seller of that design. Message us on WhatsApp within 3 days to start a return."
+          }
+        },
+        "f7": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I track my parcel?",
+            "answer": "Every wholesale parcel is sent with PostEx. We share your tracking number on WhatsApp and in your order email. Enter it at postex.pk/tracking to see where your parcel is."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "settings": {}
+    },
+    "sufias_customize": {
+      "type": "sufias-customize",
+      "settings": {}
+    }
+  },
+  "order": [
+    "booking",
+    "seo",
+    "sufias_customize"
+  ]
+}

@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "sufias-craft-story",
+      "settings": {
+        "kicker": "HOW WE MAKE OUR SUITS",
+        "title": "Made to measure embroidered suits from our Lahore workshop",
+        "lead": "Every Sufias wholesale suit is made in our own workshop in Lahore. Scroll down to see each step, from machine embroidery to hand cutting, stitching and the final press.",
+        "whatsapp": "+92 301 4509210",
+        "links_title": "You may also like",
+        "links": "Custom embroidered suits in bulk|/pages/custom-design\nShop wholesale designs|/pages/booking\nEmbroidered suits wholesale|/pages/wholesale-embroidered-suits-pakistan\nWholesale ladies suits in Lahore|/pages/wholesale-ladies-suits-lahore"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Machine embroidery on our 24-head machine",
+            "text": "Every design starts on our 24-head embroidery machine. It stitches the same design on 24 pieces at the same time, so every suit in your order matches.\nOur team sets the thread colours, checks the first piece by hand and then lets the machine run. Fine gold work, floral motifs and full necklines come out neat and even.",
+            "photos": "sufias-craft-24head, sufias-craft-emb-gold, sufias-craft-emb-purple",
+            "wide": false,
+            "alts": "24-head embroidery machine stitching ladies suits at the Sufias workshop in Lahore|Gold machine embroidery on white suit fabric|Gold flower embroidery stitched on purple suit fabric"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Careful hand cutting",
+            "text": "After embroidery, our cutting master lays out the fabric and cuts each piece by hand, with the measuring tape always close.\nCareful cutting keeps the embroidery in the right place on the shirt and gives every suit a clean, even fit.",
+            "photos": "sufias-craft-cutting",
+            "wide": false,
+            "alts": "Tailor hand cutting sage green embroidered suit fabric"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Expert stitching",
+            "text": "Our tailors stitch each suit on industrial machines with strong, tidy seams.\nNecklines, sleeves and hems are finished properly, so the suit sits well and lasts wash after wash.",
+            "photos": "sufias-craft-sewing",
+            "wide": false,
+            "alts": "Sewing machine stitching the seam of a ladies suit"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Pressing, checking and packing",
+            "text": "Once stitched, every suit comes to our finishing line. Our team steam-presses each piece by hand, so the fabric lies flat and the embroidery stands out clean and bright.\nEvery suit is then checked piece by piece, loose threads are trimmed and anything that is not right is set aside. Finished suits are folded neatly, packed and handed to PostEx for delivery to your city.",
+            "photos": "sufias-craft-finishing",
+            "wide": false,
+            "alts": "Sufias workers steam pressing green embroidered suit fabric on the finishing line in Lahore",
+            "focus": "22% center"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "title": "Order straight from our workshop",
+            "text": "Ready designs: order any quantity, mix any designs. Want your own design? Custom orders start from 24 suits.",
+            "button": "Shop wholesale designs",
+            "url": "/pages/booking",
+            "wa_button": "Ask on WhatsApp",
+            "wa_text": "Assalam o Alaikum, I want to order suits from Sufias Fashion."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "cta"
+      ]
+    }
+  },
+  "order": [
+    "story"
+  ]
+}

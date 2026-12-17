@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prints "1" while the sale (Theme settings > Sufias wholesale > Sale popup) is switched on and today is
+  between its start and end dates (YYYY-MM-DD, both days included). Prints nothing otherwise.
+  Used by the sale popup/top bar and by the price snippets: struck-through compare-at prices show only during a sale.
+{%- endcomment -%}
+{%- liquid
+  assign sso_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign sso_start = settings.sufias_sale_start | default: '2000-01-01' | remove: '-' | plus: 0
+  assign sso_end = settings.sufias_sale_end | default: '2000-01-01' | remove: '-' | plus: 0
+  if settings.sufias_sale_enable and sso_today >= sso_start and sso_today <= sso_end
+    echo '1'
+  endif
+-%}

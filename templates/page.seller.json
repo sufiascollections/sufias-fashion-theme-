@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "seller_landing": {
+      "type": "sufias-seller-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "seller_landing"
+  ]
+}

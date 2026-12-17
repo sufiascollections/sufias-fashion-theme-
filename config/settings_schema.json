@@ -405,5 +405,38 @@
         "default": "12 to 15 days after we confirm on WhatsApp"
       }
     ]
+  },
+  {
+    "name": "Sufias extras",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used by the pages carried over from the old theme (booking, seller, ledger, about, made to measure, city pages)."
+      },
+      {
+        "type": "checkbox",
+        "id": "sufias_sale_enable",
+        "label": "Anniversary sale on",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sufias_sale_start",
+        "label": "Sale start (YYYY-MM-DD)",
+        "default": "2026-12-15"
+      },
+      {
+        "type": "text",
+        "id": "sufias_sale_end",
+        "label": "Sale end (YYYY-MM-DD)",
+        "default": "2026-12-25"
+      },
+      {
+        "type": "checkbox",
+        "id": "sufias_hide_abayas",
+        "label": "Hide abayas on booking page",
+        "default": false
+      }
+    ]
   }
 ]
