@@ -5,10 +5,9 @@
       "blocks": {
         "s1": { "type": "stat", "settings": { "value": "Since 2009", "label": "ladies wear in Lahore" } },
         "s2": { "type": "stat", "settings": { "value": "45+", "label": "own designs in stock" } },
-        "s3": { "type": "stat", "settings": { "value": "6 pcs", "label": "minimum order" } },
         "s4": { "type": "stat", "settings": { "value": "12 pcs", "label": "minimum order" } }
       },
-      "block_order": ["s1", "s2", "s3", "s4"],
+      "block_order": ["s1", "s2", "s4"],
       "settings": { "heading_tag": "h1", "heading": "Wholesale embroidered 3-piece suits, direct from our Lahore factory" }
     },
     "trust": {
