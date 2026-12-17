@@ -226,7 +226,7 @@
         "type": "number",
         "id": "moq_order",
         "label": "Minimum pieces per order",
-        "default": 12
+        "default": 1
       },
       {
         "type": "number",
@@ -239,7 +239,7 @@
         "type": "checkbox",
         "id": "block_checkout_below_moq",
         "label": "Block checkout below the minimum",
-        "default": true
+        "default": false
       },
       {
         "type": "header",
@@ -255,7 +255,7 @@
         "type": "number",
         "id": "tier1_qty",
         "label": "Tier 1 from (pieces)",
-        "default": 12
+        "default": 1
       },
       {
         "type": "number",
@@ -325,7 +325,7 @@
         "type": "text",
         "id": "shipping_note",
         "label": "Shipping note",
-        "default": "Full advance payment by bank transfer or card. Free delivery in Lahore, Rs 350 elsewhere."
+        "default": "Pay in advance or cash on delivery. Free delivery in Lahore, Rs 350 elsewhere."
       },
       {
         "type": "text",
@@ -390,7 +390,7 @@
         "type": "number",
         "id": "custom_moq_fabric",
         "label": "Minimum pieces when fabric or embroidery colour changes",
-        "default": 12
+        "default": 24
       },
       {
         "type": "number",

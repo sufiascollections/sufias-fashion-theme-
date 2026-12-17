@@ -4,7 +4,7 @@
   <header class="collection__head">
     <h1>{{ collection.title }}</h1>
     {%- if collection.description != blank and current_page == 1 -%}<div class="collection__intro rte">{{ collection.description }}</div>{%- endif -%}
-    <p class="collection__count">{{ collection.products_count }} {{ 'collection.designs' | t }} · {{ 'wholesale.moq_short' | t: n: settings.moq_order }}</p>
+    <p class="collection__count">{{ collection.products_count }} {{ 'collection.designs' | t }}{% if settings.moq_order > 1 %} · {{ 'wholesale.moq_short' | t: n: settings.moq_order }}{% endif %}</p>
   </header>
 
   <form class="facets" data-facets action="{{ collection.url }}" method="get">

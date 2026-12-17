@@ -5,8 +5,8 @@
       "blocks": {
         "s1": { "type": "stat", "settings": { "value": "Since 2009", "label": "ladies wear in Lahore" } },
         "s2": { "type": "stat", "settings": { "value": "45+", "label": "own designs in stock" } },
-        "s3": { "type": "stat", "settings": { "value": "6 pcs", "label": "minimum order" } },
-        "s4": { "type": "stat", "settings": { "value": "12 pcs", "label": "minimum order" } }
+        "s3": { "type": "stat", "settings": { "value": "No", "label": "minimum order" } },
+        "s4": { "type": "stat", "settings": { "value": "Lahore", "label": "free delivery" } }
       },
       "block_order": ["s1", "s2", "s3", "s4"],
       "settings": { "heading_tag": "h1", "heading": "Wholesale embroidered 3-piece suits, direct from our Lahore factory" }
@@ -38,7 +38,7 @@
       "type": "how-it-works",
       "blocks": {
         "h1": { "type": "step", "settings": { "title": "Pick designs and colours", "text": "<p>Enter quantities in the colour grid on any design, or use Quick Order to fill a whole list at once.</p>" } },
-        "h2": { "type": "step", "settings": { "title": "Reach 12 pieces or more", "text": "<p>Mix any designs. Your tier discount applies automatically at checkout.</p>" } },
+        "h2": { "type": "step", "settings": { "title": "Order any quantity", "text": "<p>No minimum, even 1 suit. Buy more and your tier discount applies automatically at checkout.</p>" } },
         "h3": { "type": "step", "settings": { "title": "Checkout or WhatsApp", "text": "<p>Pay in full by bank transfer or card, or send your list on WhatsApp and we confirm stock first.</p>" } },
         "h4": { "type": "step", "settings": { "title": "Dispatch in 24 to 48 hours", "text": "<p>Ready stock leaves Lahore within two days. Booking designs in 7 to 10 days.</p>" } }
       },
@@ -50,8 +50,8 @@
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>12 pieces per order. Mix any designs and colours.</p>" } },
-        "q2": { "type": "qa", "settings": { "question": "How do I pay?", "answer": "<p>Full advance payment by bank transfer or card before dispatch. We do not offer cash on delivery on wholesale orders.</p>" } },
+        "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>There is no minimum. Order as many suits as you like, even 1, and mix designs and colours freely. Custom embroidery orders need 24 suits per design.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "How do I pay?", "answer": "<p>Pay in advance by bank transfer, or cash on delivery.</p>" } },
         "q3": { "type": "qa", "settings": { "question": "How do wholesale discounts work?", "answer": "<p>Your discount depends on total pieces in one order. See the price tiers above. It is applied automatically at checkout.</p>" } },
         "q4": { "type": "qa", "settings": { "question": "Can I get suits under my own brand label?", "answer": "<p>Yes. Private label and custom embroidery start from 24 pieces per design on our own machine.</p>" } },
         "q5": { "type": "qa", "settings": { "question": "Can I resell without buying stock?", "answer": "<p>Yes. Join the reseller program, pay for each order in advance, and we ship directly to your customer under your name.</p>" } }
@@ -59,7 +59,7 @@
       "block_order": ["q1", "q2", "q3", "q4", "q5"],
       "settings": { "heading": "Wholesale questions" }
     },
-    "about": { "type": "rich-text", "settings": { "heading": "Wholesale ladies suits manufacturer in Lahore", "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 12 pieces per order, paid in advance and shipped across Pakistan.</p>" } }
+    "about": { "type": "rich-text", "settings": { "heading": "Wholesale ladies suits manufacturer in Lahore", "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, with no minimum order, advance or cash on delivery, shipped across Pakistan.</p>" } }
   },
   "order": ["hero", "trust", "cats", "tiers", "new", "how", "best", "private", "reseller", "faq", "about"]
 }

@@ -79,7 +79,7 @@
 
       {%- comment -%} 1. As shown: colour × quantity grid {%- endcomment -%}
       <div class="order-modes__panel" role="tabpanel" id="panel-shown" aria-labelledby="tab-shown">
-        <p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>
+        {%- if settings.moq_order > 1 -%}<p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>{%- endif -%}
         <form id="order-grid" class="order-grid" data-order-grid action="{{ routes.cart_add_url }}" method="post" novalidate>
           <div class="order-grid__head">
             <h2 class="h4">{{ 'wholesale.grid_title' | t }}</h2>
@@ -133,7 +133,7 @@
       {%- comment -%} 2. Customise this design {%- endcomment -%}
       <div class="order-modes__panel" role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" hidden>
         <form class="custom-form" data-custom-form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate
-          data-moq-fabric="{{ settings.custom_moq_fabric | default: 12 }}" data-moq-stitch="{{ settings.custom_moq_stitch | default: 12 }}">
+          data-moq-fabric="{{ settings.custom_moq_fabric | default: 24 }}" data-moq-stitch="{{ settings.custom_moq_stitch | default: 12 }}">
           <input type="hidden" name="properties[Order type]" value="Custom">
           <input type="hidden" name="properties[Base design]" value="{{ code | default: product.title }}">
 
