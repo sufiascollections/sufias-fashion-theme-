@@ -1,0 +1,73 @@
+{%- liquid
+  assign code = ''
+  for tag in product.tags
+    assign first_char = tag | slice: 0
+    if first_char == 'D' and tag.size == 5
+      assign code = tag
+    endif
+  endfor
+  assign price_valid = 'now' | date: '%s' | plus: 31536000 | date: '%Y-12-31'
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "@id": {{ canonical_url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "url": {{ canonical_url | json }},
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 5000 | json }},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+  {%- if code != '' %}"productGroupID": {{ code | json }},{% else %}"productGroupID": {{ product.id | json }},{% endif %}
+  {%- if product.type != blank %}"category": {{ product.type | json }},{% endif %}
+  "audience": { "@type": "PeopleAudience", "suggestedGender": "female" },
+  {%- if product.featured_media %}
+  "image": [{% for m in product.media limit: 6 %}{{ m.preview_image | image_url: width: 1600 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  {%- endif %}
+  "variesBy": [{% for o in product.options_with_values %}{% assign on = o.name | downcase %}{% if on == 'color' or on == 'colour' %}"https://schema.org/color"{% elsif on == 'size' %}"https://schema.org/size"{% else %}{{ o.name | json }}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "hasVariant": [
+    {%- for v in product.variants -%}
+    {
+      "@type": "Product",
+      "@id": {{ shop.url | append: v.url | append: '#variant' | json }},
+      "name": {{ product.title | append: ' – ' | append: v.title | json }},
+      {%- if v.sku != blank %}"sku": {{ v.sku | json }},{% endif %}
+      {%- if v.barcode != blank %}"gtin": {{ v.barcode | json }},{% endif %}
+      {%- for o in product.options_with_values -%}{%- assign on = o.name | downcase -%}
+        {%- if on == 'color' or on == 'colour' %}"color": {{ v.options[forloop.index0] | json }},{% endif -%}
+        {%- if on == 'size' %}"size": {{ v.options[forloop.index0] | json }},{% endif -%}
+      {%- endfor %}
+      "image": {{ v.featured_media.preview_image | default: product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }},
+      "offers": {
+        "@type": "Offer",
+        "url": {{ shop.url | append: v.url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ v.price | divided_by: 100.0 | json }},
+        "priceValidUntil": {{ price_valid | json }},
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/{% if v.available %}{% if product.tags contains 'booking' %}PreOrder{% else %}InStock{% endif %}{% else %}OutOfStock{% endif %}",
+        "seller": { "@id": {{ shop.url | append: '/#organization' | json }} },
+        "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_design | default: 1 }}, "unitCode": "C62" },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
+          "shippingRate": { "@type": "MonetaryAmount", "value": 350, "currency": "PKR" },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "PK",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 3,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnShippingFees"
+        }
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

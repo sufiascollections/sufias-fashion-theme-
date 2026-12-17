@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "head": { "type": "page-hero", "settings": {} },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>There is no minimum. Order as many suits as you like, even 1, and mix designs and colours freely. Custom embroidery orders need 24 suits per design.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Pay in advance by bank transfer, or cash on delivery.</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "How much is delivery?", "answer": "<p>Free in Lahore, Rs 350 elsewhere in Pakistan.</p>" } },
+        "q4": { "type": "qa", "settings": { "question": "How long does dispatch take?", "answer": "<p>Ready stock in 24 to 48 hours. Booking designs in 7 to 10 days.</p>" } },
+        "q5": { "type": "qa", "settings": { "question": "What does booking mean?", "answer": "<p>Booking designs are made to order after you confirm. They ship in 7 to 10 days.</p>" } },
+        "q6": { "type": "qa", "settings": { "question": "Can I return suits?", "answer": "<p>Ready-stock suits within 3 days, unused and with tags. Booking and custom orders are final.</p>" } },
+        "q7": { "type": "qa", "settings": { "question": "Do you export outside Pakistan?", "answer": "<p>Yes, for bulk orders. Send your requirement on WhatsApp for a freight quote.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+      "settings": { "heading": "All questions" }
+    }
+  },
+  "order": ["head", "faq"]
+}

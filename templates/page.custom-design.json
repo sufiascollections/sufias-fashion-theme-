@@ -1,61 +1,20 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "story": {
-      "type": "sufias-craft-story",
-      "settings": {
-        "kicker": "CUSTOM DESIGN",
-        "title": "Custom embroidered suits in bulk, made to your design",
-        "lead": "Have a design of your own? Send it to us and we will embroider it on ladies suits in bulk, in the colour you choose, at our workshop in Lahore.",
-        "whatsapp": "+92 301 4509210",
-        "service": "Custom embroidered ladies suits in bulk",
-        "links_title": "You may also like",
-        "links": "How our suits are made|/pages/made-to-measure\nShop ready wholesale designs|/pages/booking\n3 piece wholesale suits in Pakistan|/pages/3-piece-wholesale-suits-pakistan"
-      },
+    "head": { "type": "page-hero", "settings": { "eyebrow": "Private label and custom embroidery", "btn_label": "Request a quote", "btn_link": "#quote" } },
+    "iwt": { "type": "image-with-text", "settings": { "eyebrow": "Our unit", "heading": "24-head embroidery, in-house stitching", "text": "<p>Send a design, a photo or an idea. We sample, embroider and stitch with your brand label. Minimum 24 pieces per design.</p>", "btn_label": "" } },
+    "form": {
+      "type": "wholesale-form",
       "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "label": "How it works",
-            "title": "24 suits stitched at the same time",
-            "text": "Our embroidery machine has 24 heads working side by side. Each head stitches the same design, so one run gives you 24 matching suits.\nThat is why one custom order is one design in one colour, with a minimum of 24 suits.",
-            "photos": "sufias-craft-24head",
-            "wide": false,
-            "alts": "24-head embroidery machine for custom bulk suit orders in Lahore"
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "label": "What to send",
-            "title": "A photo, a sample or your own idea",
-            "text": "Send us a photo of a suit you like, a sample piece or a sketch of your own idea on WhatsApp.\nWe check the design, tell you the price and how long it will take, and start once you say yes. Every suit is then cut, stitched, pressed and packed in our own workshop.",
-            "photos": "sufias-craft-emb-purple",
-            "wide": false,
-            "alts": "Custom gold flower embroidery on purple suit fabric"
-          }
-        }
+        "f1": { "type": "field", "settings": { "label": "Brand or business name", "type": "text", "required": true } },
+        "f2": { "type": "field", "settings": { "label": "Fabric", "type": "select", "options": "Organza, Chiffon, Crinkle chiffon, Sheesha silk, Cotton doriya, Velvet, Not sure", "required": true } },
+        "f3": { "type": "field", "settings": { "label": "Pieces per design", "type": "number", "required": true } },
+        "f4": { "type": "field", "settings": { "label": "Number of designs", "type": "number" } },
+        "f5": { "type": "field", "settings": { "label": "Delivery needed by", "type": "text" } },
+        "f6": { "type": "field", "settings": { "label": "Describe your design", "type": "textarea" } }
       },
-      "block_order": [
-        "s1",
-        "s2"
-      ]
-    },
-    "customize": {
-      "type": "sufias-customize",
-      "settings": {}
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "settings": { "form_name": "Custom design quote", "anchor": "quote", "heading": "Request a custom design quote", "button": "Send quote request", "success": "Thank you. We will send pricing and a sample timeline on WhatsApp within one working day." }
     }
   },
-  "order": [
-    "story",
-    "customize"
-  ]
+  "order": ["head", "iwt", "form"]
 }

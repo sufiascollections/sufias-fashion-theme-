@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "head": { "type": "page-hero", "settings": { "eyebrow": "Wholesale", "btn_label": "Start an order", "btn_link": "/collections/all" } },
+    "tiers": { "type": "tier-pricing", "settings": { "heading": "Wholesale price tiers", "btn_label": "" } },
+    "how": {
+      "type": "how-it-works",
+      "blocks": {
+        "h1": { "type": "step", "settings": { "title": "Choose designs", "text": "<p>Browse by fabric or use Quick Order to see every design and colour on one page.</p>" } },
+        "h2": { "type": "step", "settings": { "title": "Enter quantities", "text": "<p>No minimum order. Mix designs and colours freely.</p>" } },
+        "h3": { "type": "step", "settings": { "title": "Checkout or WhatsApp", "text": "<p>Pay in advance or cash on delivery. Prefer WhatsApp? Send your list from the cart.</p>" } },
+        "h4": { "type": "step", "settings": { "title": "Receive and sell", "text": "<p>Ready stock dispatches in 24 to 48 hours with tracking.</p>" } }
+      },
+      "block_order": ["h1", "h2", "h3", "h4"]
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "Is there a minimum per design?", "answer": "<p>No. There is no minimum per design or per order. Even 1 suit is fine.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "How are prices calculated?", "answer": "<p>Each suit has a base wholesale price. Tier discounts apply on the total pieces in your order.</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Ready-stock suits can be returned within 3 days if unused with tags. Booking and custom orders are final.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    },
+    "cta": { "type": "cta-banner", "settings": {} }
+  },
+  "order": ["head", "tiers", "how", "faq", "cta"]
+}

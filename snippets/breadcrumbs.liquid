@@ -1,0 +1,53 @@
+{%- comment -%} Visible breadcrumbs + BreadcrumbList JSON-LD. {%- endcomment -%}
+{%- liquid
+  assign crumbs_names = 'Home'
+  assign crumbs_urls = shop.url
+  case request.page_type
+    when 'product'
+      if collection
+        assign crumbs_names = crumbs_names | append: '|||' | append: collection.title
+        assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: collection.url
+      elsif product.collections.size > 0
+        assign c = product.collections.first
+        assign crumbs_names = crumbs_names | append: '|||' | append: c.title
+        assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: c.url
+      endif
+      assign crumbs_names = crumbs_names | append: '|||' | append: product.title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
+    when 'collection'
+      assign crumbs_names = crumbs_names | append: '|||Collections|||' | append: collection.title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: routes.collections_url | append: '|||' | append: canonical_url
+    when 'article'
+      assign crumbs_names = crumbs_names | append: '|||' | append: blog.title | append: '|||' | append: article.title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: blog.url | append: '|||' | append: canonical_url
+    when 'blog'
+      assign crumbs_names = crumbs_names | append: '|||' | append: blog.title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
+    when 'page'
+      assign crumbs_names = crumbs_names | append: '|||' | append: page.title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
+    else
+      assign crumbs_names = crumbs_names | append: '|||' | append: page_title
+      assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
+  endcase
+  assign names = crumbs_names | split: '|||'
+  assign urls = crumbs_urls | split: '|||'
+-%}
+<nav class="breadcrumbs container" aria-label="{{ 'general.breadcrumbs' | t }}">
+  <ol>
+    {%- for n in names -%}
+      <li>{% if forloop.last %}<span aria-current="page">{{ n | escape }}</span>{% else %}<a href="{{ urls[forloop.index0] }}">{{ n | escape }}</a>{% endif %}</li>
+    {%- endfor -%}
+  </ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {%- for n in names -%}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ n | json }}, "item": {{ urls[forloop.index0] | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

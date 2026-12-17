@@ -1,0 +1,306 @@
+/* Sufias Wholesale theme – vanilla JS, no dependencies. */
+(() => {
+  const S = window.Sufias || {};
+  const W = S.wholesale || { tiers: [] };
+
+  const money = (cents) => {
+    const fmt = S.moneyFormat || 'Rs {{amount}}';
+    const n = (cents / 100);
+    const withDelim = (num, dec) => num.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return fmt.replace(/\{\{\s*(\w+)\s*\}\}/, (_, k) => {
+      if (k === 'amount_no_decimals') return withDelim(Math.round(n), 0);
+      if (k === 'amount_with_comma_separator') return n.toFixed(2).replace('.', ',');
+      return withDelim(n, 2);
+    }).replace(/<[^>]*>/g, '');
+  };
+  const t = (s, map) => (s || "").replace(/\[(\w+)\]/g, (_, k) => (map[k] ?? ""));
+
+  const tiers = (W.tiers || []).filter((x) => x.label && x.qty > 0).sort((a, b) => a.qty - b.qty);
+  const tierFor = (n) => { let cur = null; tiers.forEach((x) => { if (n >= x.qty) cur = x; }); return cur; };
+  const nextTier = (n) => tiers.find((x) => x.qty > n) || null;
+
+  /* Mobile nav */
+  document.querySelectorAll('[data-nav-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+    const open = document.body.classList.toggle('nav-open');
+    document.querySelectorAll('.header__toggle').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+  }));
+  /* Close other dropdowns when one opens */
+  document.querySelectorAll('.nav__dropdown').forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) document.querySelectorAll('.nav__dropdown').forEach((o) => { if (o !== d) o.open = false; });
+  }));
+
+  /* Gallery thumbs */
+  const mainImg = document.querySelector('[data-gallery-main]');
+  document.querySelectorAll('[data-thumb]').forEach((b) => b.addEventListener('click', () => {
+    if (!mainImg) return;
+    mainImg.removeAttribute('srcset');
+    mainImg.src = b.dataset.thumb;
+    document.querySelectorAll('[data-thumb]').forEach((x) => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'true');
+  }));
+
+  const updateCartCount = (count) => document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count; });
+
+  /* Order grid + quick order (shared logic) */
+  const initGrid = (form) => {
+    const inputs = [...form.querySelectorAll('input[data-variant-id]')];
+    const piecesEl = form.querySelector('[data-grid-pieces]');
+    const totalEl = form.querySelector('[data-grid-total]');
+    const msgEl = form.querySelector('[data-grid-msg]');
+    const submit = form.querySelector('[data-grid-submit]');
+    const wa = form.querySelector('[data-grid-wa]');
+
+    const read = () => inputs.map((i) => ({ id: Number(i.dataset.variantId), qty: Math.max(0, parseInt(i.value, 10) || 0), price: Number(i.dataset.price), title: i.dataset.title })).filter((x) => x.qty > 0);
+
+    const refresh = () => {
+      const items = read();
+      const pieces = items.reduce((a, x) => a + x.qty, 0);
+      const total = items.reduce((a, x) => a + x.qty * x.price, 0);
+      if (piecesEl) piecesEl.textContent = pieces;
+      if (totalEl) totalEl.textContent = money(total);
+      if (submit) submit.disabled = pieces === 0;
+      if (wa) wa.disabled = pieces === 0;
+      if (msgEl && W.enabled) {
+        const nt = nextTier(pieces);
+        msgEl.textContent = pieces === 0 ? '' : (nt ? t(S.strings.nextTier, { n: nt.qty - pieces, tier: nt.label, pct: nt.pct }) : t(S.strings.topTier, {}));
+      }
+    };
+
+    form.addEventListener('click', (e) => {
+      const step = e.target.closest('[data-step]');
+      if (step) {
+        const input = step.parentElement.querySelector('input');
+        const max = input.max ? Number(input.max) : Infinity;
+        input.value = Math.min(max, Math.max(0, (parseInt(input.value, 10) || 0) + Number(step.dataset.step)));
+        refresh();
+      }
+      if (e.target.closest('[data-fill-set]')) {
+        inputs.forEach((i) => { if (!i.disabled) i.value = (parseInt(i.value, 10) || 0) + 1; });
+        refresh();
+      }
+    });
+    form.addEventListener('input', refresh);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const items = read();
+      if (!items.length) return;
+      const tooFew = W.moqDesign > 1 && items.reduce((a, x) => a + x.qty, 0) < W.moqDesign && form.hasAttribute('data-order-grid');
+      if (tooFew) { msgEl.textContent = t(S.strings.moqLeft, { n: W.moqDesign }); return; }
+      submit.disabled = true;
+      try {
+        const res = await fetch(S.routes.cartAdd + '.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: items.map((x) => ({ id: x.id, quantity: x.qty })) })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.description || data.message || S.strings.error);
+        const cart = await (await fetch(S.routes.cart + '.js')).json();
+        updateCartCount(cart.item_count);
+        inputs.forEach((i) => { i.value = 0; });
+        refresh();
+        if (msgEl) {
+          msgEl.innerHTML = '';
+          const a = document.createElement('a');
+          a.href = S.routes.cart; a.textContent = t(S.strings.added, { n: cart.item_count });
+          msgEl.appendChild(a);
+        }
+      } catch (err) {
+        if (msgEl) msgEl.textContent = err.message || S.strings.error;
+      } finally { submit.disabled = read().length === 0; }
+    });
+
+    if (wa) wa.addEventListener('click', () => {
+      const items = read();
+      const root = form.closest('[data-product]');
+      const head = root ? root.dataset.productTitle + '\n' + root.dataset.productUrl + '\n' : '';
+      const lines = items.map((x) => `- ${x.title} x ${x.qty}`).join('\n');
+      const pieces = items.reduce((a, x) => a + x.qty, 0);
+      const text = `Assalam o Alaikum, I want to order:\n${head}${lines}\nTotal: ${pieces} ${S.strings.pieces}`;
+      window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+    refresh();
+  };
+  document.querySelectorAll('[data-order-grid], [data-quick-order]').forEach(initGrid);
+
+
+  /* Product: order-mode tabs */
+  document.querySelectorAll('[data-tabs]').forEach((wrap) => {
+    const tabs = [...wrap.querySelectorAll('[data-tab]')];
+    const select = (tab) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); n.focus();
+      });
+    });
+    if (location.hash === '#customise') { const c = wrap.querySelector('#tab-custom'); if (c) select(c); }
+  });
+
+  /* Product: show colour photo */
+  const showMedia = (src) => { if (src && mainImg) { mainImg.removeAttribute('srcset'); mainImg.src = src; } };
+  document.querySelectorAll('[data-show-media]').forEach((el) => el.addEventListener('click', () => showMedia(el.dataset.showMedia)));
+
+  /* Product: customise form */
+  document.querySelectorAll('[data-custom-form]').forEach((form) => {
+    const q = (sel) => form.querySelector(sel);
+    const qty = q('[data-custom-qty]');
+    const moqFabric = Number(form.dataset.moqFabric) || 1;
+    const moqStitch = Number(form.dataset.moqStitch) || 1;
+    const msg = q('[data-custom-msg]');
+    const state = () => {
+      const base = form.querySelector('input[name="id"]:checked');
+      const fabric = form.querySelector('input[name="properties[Fabric]"]:checked');
+      const thread = form.querySelector('input[name="properties[Embroidery colour]"]:checked');
+      const stitch = form.querySelector('input[name="properties[Stitching]"]:checked');
+      const changes = [...form.querySelectorAll('[data-change]:checked')].map((c) => c.value);
+      const machine = !!(fabric && fabric.dataset.machine) || !!(thread && thread.dataset.machine);
+      return { base, fabric, thread, stitch, changes, machine, n: Math.max(1, parseInt(qty.value, 10) || 1) };
+    };
+    const refresh = () => {
+      const s = state();
+      const min = s.machine ? moqFabric : moqStitch;
+      if (s.n < min) qty.value = s.n = min;
+      qty.min = min;
+      q('[data-custom-rule]').textContent = t(s.machine ? S.strings.ruleMachine : S.strings.ruleStitch, { n: min });
+      const basePrice = Number(s.base.dataset.price);
+      const fabFee = Number(s.fabric.dataset.fee) || 0;
+      const stFee = Number(s.stitch.dataset.fee) || 0;
+      q('[data-c-base]').textContent = money(basePrice);
+      q('[data-c-fabric-row]').hidden = !fabFee; q('[data-c-fabric]').textContent = '+' + money(fabFee);
+      q('[data-c-stitch-row]').hidden = !stFee; q('[data-c-stitch]').textContent = '+' + money(stFee);
+      q('[data-c-qty]').textContent = s.n;
+      q('[data-c-total]').textContent = money((basePrice + fabFee + stFee) * s.n);
+      q('[data-changes-field]').value = s.changes.length ? s.changes.join(', ') : 'None';
+      const mode = s.stitch.dataset.stitch || '';
+      [['size', '[data-stitch-size]'], ['measure', '[data-stitch-measure]']].forEach(([m, sel]) => {
+        const box = q(sel); const on = mode === m; box.hidden = !on;
+        box.querySelectorAll('input,select').forEach((i) => { i.disabled = !on; });
+      });
+      if (s.base.dataset.media) showMedia(s.base.dataset.media);
+    };
+    form.addEventListener('change', refresh);
+    form.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cstep]');
+      if (b) { qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + Number(b.dataset.cstep)); refresh(); }
+    });
+    qty.addEventListener('input', () => {});
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      refresh();
+      const s = state();
+      const btn = q('[data-custom-submit]'); btn.disabled = true;
+      try {
+        const fd = new FormData(form);
+        let res = await fetch(S.routes.cartAdd + '.js', { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+        let data = await res.json();
+        if (!res.ok) throw new Error(data.description || data.message || S.strings.error);
+        const fees = [];
+        [s.fabric, s.stitch].forEach((r) => { if (r && r.dataset.feeId) fees.push({ id: Number(r.dataset.feeId), quantity: s.n, properties: { For: `${s.base.dataset.title} (${r.value})` } }); });
+        if (fees.length) {
+          res = await fetch(S.routes.cartAdd + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: fees }) });
+          if (!res.ok) { data = await res.json(); throw new Error(data.description || S.strings.error); }
+        }
+        const cart = await (await fetch(S.routes.cart + '.js')).json();
+        updateCartCount(cart.item_count);
+        msg.innerHTML = ''; const a = document.createElement('a'); a.href = S.routes.cart; a.textContent = S.strings.customAdded; msg.appendChild(a);
+      } catch (err) { msg.textContent = err.message || S.strings.error; } finally { btn.disabled = false; }
+    });
+    const wa = q('[data-custom-wa]');
+    if (wa) wa.addEventListener('click', () => {
+      refresh();
+      const s = state();
+      const root = form.closest('[data-product]');
+      const lines = [
+        `Assalam o Alaikum, I want this design customised:`,
+        `${root.dataset.productTitle}`, root.dataset.productUrl,
+        `Colour: ${s.base.dataset.title}`, `Fabric: ${s.fabric.value}`, `Embroidery: ${s.thread.value}`,
+        `Changes: ${s.changes.join(', ') || 'None'}`
+      ];
+      const det = form.querySelector('[name="properties[Change details]"]').value.trim(); if (det) lines.push(`Details: ${det}`);
+      lines.push(`Stitching: ${s.stitch.value}`);
+      form.querySelectorAll('.stitch-extra:not([hidden]) input, .stitch-extra:not([hidden]) select').forEach((i) => { if (i.value) lines.push(`${i.name.slice(11, -1)}: ${i.value}`); });
+      lines.push(`Quantity: ${s.n}`);
+      window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+    refresh();
+  });
+
+  /* Product: sticky buy bar on mobile once the order box scrolls away */
+  const sticky = document.querySelector('[data-sticky-buy]');
+  const modes = document.querySelector('[data-tabs]');
+  if (sticky && modes && 'IntersectionObserver' in window) {
+    const so = new IntersectionObserver(([en]) => { sticky.hidden = en.isIntersecting || en.boundingClientRect.top > 0; });
+    so.observe(modes);
+  }
+
+  /* Collection: grid / quick-order view toggle, filters autosubmit */
+  const facets = document.querySelector('[data-facets]');
+  if (facets) {
+    facets.addEventListener('change', (e) => { if (e.target.matches('input[type=checkbox], select[data-autosubmit]')) facets.submit(); });
+    const gridView = document.querySelector('[data-view-grid]');
+    const listView = document.querySelector('[data-view-list]');
+    const setView = (v) => {
+      if (!gridView || !listView) return;
+      gridView.hidden = v === 'list'; listView.hidden = v !== 'list';
+      facets.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+      try { localStorage.setItem('sufias-view', v); } catch (_) {}
+    };
+    facets.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+    try { if (localStorage.getItem('sufias-view') === 'list') setView('list'); } catch (_) {}
+  }
+
+  /* Cart: tier progress, MOQ lock, auto-update quantities */
+  const tp = document.querySelector('[data-tier-progress]');
+  if (tp && W.enabled) {
+    const n = Number(tp.dataset.count);
+    const cur = tierFor(n); const nt = nextTier(n);
+    const label = tp.querySelector('[data-tier-label]'); const fill = tp.querySelector('[data-tier-fill]');
+    const top = tiers.length ? tiers[tiers.length - 1].qty : 1;
+    fill.style.width = Math.min(100, (n / top) * 100) + '%';
+    label.textContent = (cur ? cur.label + ' tier. ' : '') + (nt ? t(S.strings.nextTier, { n: nt.qty - n, tier: nt.label, pct: nt.pct }) : t(S.strings.topTier, {}));
+    const moqEl = document.querySelector('[data-cart-moq]');
+    if (moqEl && n > 0 && n < W.moqOrder) moqEl.textContent = t(S.strings.moqLeft, { n: W.moqOrder - n });
+  }
+  const cartForm = document.getElementById('CartForm');
+  if (cartForm) {
+    let timer;
+    cartForm.addEventListener('change', (e) => {
+      if (!e.target.matches('[data-line-qty]')) {
+        if (e.target.name && (e.target.name.startsWith('attributes') || e.target.name === 'note')) {
+          const body = e.target.name === 'note' ? { note: e.target.value } : { attributes: { [e.target.name.slice(11, -1)]: e.target.value } };
+          fetch(S.routes.cartUpdate + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        }
+        return;
+      }
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        await fetch(S.routes.cartChange + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line: Number(e.target.dataset.lineQty), quantity: Math.max(0, parseInt(e.target.value, 10) || 0) }) });
+        window.location.reload();
+      }, 500);
+    });
+  }
+
+  /* Lazy product recommendations */
+  const rec = document.querySelector('[data-recommendations]');
+  if (rec && !rec.children.length) {
+    const load = () => fetch(rec.dataset.url).then((r) => r.text()).then((html) => {
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const inner = tmp.querySelector('[data-recommendations]');
+      if (inner && inner.innerHTML.trim()) rec.innerHTML = inner.innerHTML;
+    }).catch(() => {});
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
+      io.observe(rec);
+    } else load();
+  }
+})();

@@ -1,0 +1,42 @@
+<section class="section faq">
+  <div class="container container--narrow">
+    <div class="section__head"><h2>{{ section.settings.heading }}</h2></div>
+    {%- for block in section.blocks -%}
+      <details class="faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+        <summary>{{ block.settings.question }} {% render 'icon', name: 'chevron' %}</summary>
+        <div class="rte">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+{%- if section.settings.schema and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "section-faq",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wholesale questions" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first answer", "default": true },
+    { "type": "checkbox", "id": "schema", "label": "Add FAQ structured data", "default": true, "info": "Use on one FAQ section per page only." }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "What is the minimum order?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>There is no minimum. Order as many suits as you like, even 1. Custom embroidery orders need 24 suits per design.</p>" }
+    ] }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "qa" }, { "type": "qa" }, { "type": "qa" }] }]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{%- liquid
+  assign heading_bold = settings.font_heading | font_modify: 'weight', 'bold'
+  assign body_bold = settings.font_body | font_modify: 'weight', 'bold'
+-%}
+<style>
+  {{ settings.font_heading | font_face: font_display: 'swap' }}
+  {{ settings.font_body | font_face: font_display: 'swap' }}
+  {% if body_bold %}{{ body_bold | font_face: font_display: 'swap' }}{% endif %}
+  {% if heading_bold %}{{ heading_bold | font_face: font_display: 'swap' }}{% endif %}
+  :root {
+    --bg: {{ settings.color_bg }};
+    --surface: {{ settings.color_surface }};
+    --text: {{ settings.color_text }};
+    --muted: {{ settings.color_muted }};
+    --accent: {{ settings.color_accent }};
+    --accent-text: {{ settings.color_accent_text }};
+    --gold: {{ settings.color_gold }};
+    --border: {{ settings.color_border }};
+    --success: {{ settings.color_success }};
+    --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+    --font-heading-weight: {{ settings.font_heading.weight }};
+    --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    --font-body-weight: {{ settings.font_body.weight }};
+    --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    {%- case settings.card_ratio -%}
+      {%- when 'tall' -%}--card-ratio: 2 / 3;
+      {%- when 'square' -%}--card-ratio: 1 / 1;
+      {%- else -%}--card-ratio: 4 / 5;
+    {%- endcase %}
+  }
+</style>
