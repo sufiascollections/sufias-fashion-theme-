@@ -1,4 +1,4 @@
-{%- assign c = section.settings.collection | default: collections.all -%}
+{%- if section.settings.collection != blank -%}{%- assign c = section.settings.collection -%}{%- else -%}{%- assign c = collections['all'] -%}{%- endif -%}
 <section class="container section">
   <header class="page-head">
     <h1>{{ page.title }}</h1>
