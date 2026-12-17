@@ -1,78 +1,62 @@
-{%- comment -%} Title, description, canonical, robots and social tags. {%- endcomment -%}
 {%- liquid
-  assign seo_title = page_title
-  if current_tags
-    assign tags_str = current_tags | join: ', '
-    assign seo_title = seo_title | append: ' – ' | append: tags_str
-  endif
-  if current_page != 1
-    assign seo_title = seo_title | append: ' – Page ' | append: current_page
-  endif
-  unless page_title contains shop.name
-    assign seo_title = seo_title | append: ' | ' | append: shop.name
-  endunless
-  if request.page_type == 'index' and page_title == shop.name
-    assign seo_title = shop.name
-  endif
-
-  assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 160
-  assign noindex = false
-  if request.page_type == 'search' or request.page_type == 'cart' or request.page_type contains 'customers/' or request.page_type == 'password'
-    assign noindex = true
-  endif
-  if request.page_type == 'collection' and current_tags
-    assign noindex = true
-  endif
-  if request.path contains '/collections/vendors' or request.path contains '/collections/types'
-    assign noindex = true
-  endif
-
+  assign shop_name = shop.name
+  assign shop_name_escape = shop_name | escape
+  assign shop_domain = shop.domain
+  assign og_title = seo_title | default: page_title | default: shop_name
+  assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_image = settings.share_image
-  case request.page_type
-    when 'product'
-      assign og_type = 'product'
-      assign og_image = product.featured_media.preview_image | default: settings.share_image
-    when 'article'
-      assign og_type = 'article'
-      assign og_image = article.image | default: settings.share_image
-    when 'collection'
-      assign og_image = collection.image | default: collection.products.first.featured_media.preview_image | default: settings.share_image
-    when 'page'
-      if page.metafields.seo.image != blank
-        assign og_image = page.metafields.seo.image
-      endif
-  endcase
--%}
-<title>{{ seo_title | escape }}</title>
-{%- if seo_description != blank %}
-<meta name="description" content="{{ seo_description | escape }}">
-{%- endif %}
-<link rel="canonical" href="{{ canonical_url }}">
-{%- if noindex %}
-<meta name="robots" content="noindex, follow">
-{%- else %}
-<meta name="robots" content="index, follow, max-image-preview:large">
-{%- endif %}
-{%- if paginate.previous %}<link rel="prev" href="{{ shop.url }}{{ paginate.previous.url }}">{% endif %}
-{%- if paginate.next %}<link rel="next" href="{{ shop.url }}{{ paginate.next.url }}">{% endif %}
-<meta property="og:site_name" content="{{ shop.name | escape }}">
-<meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ page_title | escape }}">
+  assign og_description = seo_description | default: page_description | default: shop.description | default: shop_name
+  assign page_image = page_image | default: settings.share_image | default: settings.logo
+  
+ if t_name == 'product'
+    assign og_type = 'product'
+  elsif t_name == 'article'
+    assign og_type = 'article'
+  elsif t_name == 'password'
+    assign og_url = request.origin
+  endif
+ -%}
+
+{%- case t_name -%}
+  {%- when 'index' -%}
+      {%- if settings.home_keywords != blank -%}<meta name="keywords" content="{{ settings.home_keywords }}"/>{%- else -%}<meta name="keywords" content="{{ shop_name_escape }}, {{ shop_domain }}"/>{%- endif -%}
+    {%- when 'product' -%}
+      <meta name="keywords" content="{{ product.title | escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>
+    {%- when 'collection' -%}
+      <meta name="keywords" content="{{ collection.title | escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>
+    {%- when 'blog' -%}
+      <meta name="keywords" content="{{ blog.title | escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>
+    {%- when 'article' -%}
+      <meta name="keywords" content="{{ article.title | escape }}, {{ blog.title | escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>
+    {%- when 'search' -%}{%- assign search_name = 'search ' | append:shop_name -%}
+      {%- if template == 'search.wish' %}{% assign og_title = 'wishlist_page.meta' | t %}{%- elsif template == 'search.compe' %}{% assign og_title = 'compare_page.meta' | t %}{%- endif -%}
+      <meta name="keywords" content="{{ title_term | default: search.terms | default: search_name| escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>  
+    {%- else -%}
+      <meta name="keywords" content="{{ page_title | escape }}, {{ shop_name_escape }}, {{ shop_domain }}"/>
+{%- endcase -%}
+<meta name="author" content="{{ settings.shop_author | default: 'The4' | escape }}">
+
+<meta property="og:site_name" content="{{ shop_name_escape }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:title" content="{{ og_title | strip | escape_once }}">
 <meta property="og:type" content="{{ og_type }}">
-<meta property="og:description" content="{{ seo_description | escape }}">
-<meta property="og:locale" content="en_PK">
-{%- if og_image != blank %}
-<meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
-<meta property="og:image:secure_url" content="https:{{ og_image | image_url: width: 1200 }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="{{ 1200 | divided_by: og_image.aspect_ratio | round }}">
-<meta property="og:image:alt" content="{{ og_image.alt | default: page_title | escape }}">
-{%- endif %}
-{%- if request.page_type == 'product' %}
-<meta property="product:price:amount" content="{{ product.price | money_without_currency | strip_html | remove: ',' }}">
-<meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
-{%- endif %}
+<meta property="og:description" content="{{ og_description | escape_once }}">
+
+{%- if page_image -%}
+  <meta property="og:image" content="https:{{ page_image | image_url }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
+  <meta property="og:image:width" content="{{ page_image.width }}">
+  <meta property="og:image:height" content="{{ page_image.height }}">
+{%- endif -%}
+
+{%- if t_name == 'product' -%}
+  <meta property="og:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+{%- endif -%}
+
+{%- if settings.social_twitter_link != blank -%}
+  <meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
+{%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape }}">
-<meta name="twitter:description" content="{{ seo_description | escape }}">
+<meta name="twitter:title" content="{{ og_title | strip | escape_once }}">
+<meta name="twitter:description" content="{{ og_description | escape_once }}">

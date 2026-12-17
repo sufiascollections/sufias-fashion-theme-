@@ -1,0 +1,89 @@
+{%- comment -%}
+  Custom orders (owner, 2026-12-15): one design + one colour = minimum 24 suits,
+  because the 24-head embroidery machine stitches 24 pieces of the same design at once.
+  Contact is on WhatsApp only. No images or scripts, so it costs nothing on mobile speed.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign wa = s.whatsapp | remove: ' ' | remove: '+' | remove: '-'
+  assign min = s.min_pieces | default: 24
+-%}
+<style>
+.scz{--n:#2A3544;--n2:#1E2733;--gold:#C9A45C;--iv:#FBF6EE;background:{% if s.bg == 'ivory' %}#FBF6EE{% else %}#fff{% endif %};padding:40px 16px;font-family:var(--swh-body,Inter,system-ui,sans-serif)}
+.scz *,.scz *::before,.scz *::after{box-sizing:border-box}
+.scz h2,.scz h3,.scz p,.scz ol{margin:0;padding:0;letter-spacing:normal;text-transform:none}
+.scz__card{max-width:1200px;margin:0 auto;background:var(--n);color:#F5EBD6;border-radius:18px;padding:28px 20px;display:grid;gap:26px;position:relative;overflow:hidden}
+.scz__card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(201,164,92,.25);pointer-events:none}
+.scz__kick{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+.scz .scz__h{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;color:#fff;margin-top:8px}
+.scz .scz__p{font-size:15px;line-height:1.6;color:#E6DDCB;margin-top:14px;max-width:560px}
+.scz .scz__rule{display:flex;align-items:center;gap:14px;margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(201,164,92,.45);border-radius:14px;padding:14px 16px}
+.scz .scz__num{font-family:'Playfair Display',Georgia,serif;font-size:46px;font-weight:700;line-height:1;color:var(--gold);flex:none}
+.scz__rule div b{display:block;color:#fff;font-size:16px;font-weight:600;line-height:1.35}
+.scz__rule div span{display:block;font-size:13.5px;color:#E6DDCB;line-height:1.45;margin-top:3px}
+.scz__steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+.scz__steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:12px;padding:14px}
+.scz__steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--n2);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.scz__steps h3{font-size:15.5px;font-weight:600;color:#fff;line-height:1.35}
+.scz .scz__steps p{font-size:14px;color:#E6DDCB;line-height:1.5;margin-top:3px}
+.scz .scz__no{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#E6DDCB;margin-top:14px}
+.scz__no svg{flex:none;margin-top:2px;color:var(--gold)}
+.scz__btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:#25D366;color:#0B2E17!important;font-weight:700;font-size:15.5px;text-decoration:none!important;margin-top:18px;width:100%}
+.scz__btn:hover{background:#1FBE5B}
+.scz__btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scz .scz__small{font-size:13px;color:#C9BFAE;margin-top:10px}
+@media (min-width:750px){
+  .scz{padding:56px 24px}
+  .scz__card{grid-template-columns:1.1fr 1fr;padding:44px;gap:40px;align-items:center}
+  .scz .scz__h{font-size:36px}
+  .scz__btn{width:auto}
+}
+</style>
+<section class="scz" id="customize" aria-labelledby="scz-h-{{ section.id }}">
+  <div class="scz__card">
+    <div>
+      <p class="scz__kick">{{ s.kicker | escape }}</p>
+      <h2 class="scz__h" id="scz-h-{{ section.id }}">{{ s.title | escape }}</h2>
+      <p class="scz__p">{{ s.text | escape }}</p>
+      <div class="scz__rule">
+        <strong class="scz__num" aria-hidden="true">{{ min }}</strong>
+        <div><b>1 design + 1 colour = {{ min }} suits</b><span>Minimum {{ min }} suits for each custom order.</span></div>
+      </div>
+      <p class="scz__no"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span>{{ s.note | escape }}</span></p>
+    </div>
+    <div>
+      <ol class="scz__steps">
+        <li><div><h3>Send your design on WhatsApp</h3><p>A photo, a sample or your own idea.</p></div></li>
+        <li><div><h3>Choose one colour</h3><p>All {{ min }} suits are made in that colour.</p></div></li>
+        <li><div><h3>We embroider {{ min }} suits together</h3><p>Your design, your colour, ready in bulk.</p></div></li>
+      </ol>
+      {%- if wa != blank -%}
+      <a class="scz__btn" href="https://wa.me/{{ wa }}?text={{ s.wa_text | url_encode }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.5"/></svg>
+        {{ s.button | escape }}
+      </a>
+      <p class="scz__small">WhatsApp {{ s.whatsapp_label | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sufias custom orders",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small heading", "default": "CUSTOM ORDERS" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your design, your colour, made in bulk" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Want your own design? We make custom embroidered suits on our 24-head embroidery machine. It stitches 24 suits of the same design at the same time." },
+    { "type": "number", "id": "min_pieces", "label": "Minimum pieces", "default": 24 },
+    { "type": "textarea", "id": "note", "label": "Rule note", "default": "One custom order is one design in one colour. A different design or colour for each piece is not possible." },
+    { "type": "text", "id": "button", "label": "Button text", "default": "Custom order on WhatsApp" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number (with country code)", "default": "923014509210" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp number shown", "default": "+92 301 4509210" },
+    { "type": "textarea", "id": "wa_text", "label": "WhatsApp message", "default": "Assalam o Alaikum Sufias, I want a custom order (1 design + 1 colour, 24 suits). Here is my design:" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [ { "value": "ivory", "label": "Ivory" }, { "value": "white", "label": "White" } ], "default": "ivory" }
+  ],
+  "presets": [ { "name": "Sufias custom orders" } ]
+}
+{% endschema %}

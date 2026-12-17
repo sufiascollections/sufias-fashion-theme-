@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "sufias-hero-samples", "settings": {} }
+  },
+  "order": ["main"]
+}

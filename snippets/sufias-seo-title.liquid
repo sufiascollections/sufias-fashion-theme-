@@ -1,0 +1,55 @@
+{% doc %}
+Returns a distinct SEO title for products identified in the duplicate-title report.
+{% enddoc %}
+{%- liquid
+  assign resolved_title = page_title
+  if request.page_type == 'index'
+    assign resolved_title = 'Wholesale Ladies Suits Pakistan | 3-Piece Suits – Sufias'
+  endif
+  if request.page_type == 'page'
+    case page.handle
+      when '3-piece-wholesale-suits-pakistan'
+        assign resolved_title = '3 Piece Wholesale Suits in Pakistan | Ladies Suits – Sufias'
+      when 'wholesale-ladies-suits-lahore'
+        assign resolved_title = 'Wholesale Ladies Suits Dealer in Lahore | Sufias'
+      when 'wholesale-ladies-suits-karachi'
+        assign resolved_title = 'Wholesale Ladies Suits in Karachi | COD – Sufias'
+      when 'made-to-measure'
+        assign resolved_title = 'Made to Measure Suits | Embroidered in Lahore – Sufias'
+      when 'custom-design'
+        assign resolved_title = 'Custom Embroidered Suits in Bulk | Your Design – Sufias'
+      when 'wholesale-embroidered-suits-pakistan'
+        assign resolved_title = 'Embroidered Suits Wholesale Pakistan | 3 Piece – Sufias'
+    endcase
+  endif
+  if request.page_type == 'product'
+    case product.handle
+      when 'cotton-embroidered-3-piece-suit'
+        assign resolved_title = 'sufias_seo_titles.cotton' | t
+      when 'cotton-embroidered-3-piece-suit-6178'
+        assign resolved_title = 'sufias_seo_titles.cotton_6178' | t
+      when 'purple-iris'
+        assign resolved_title = 'sufias_seo_titles.iris' | t
+      when 'pocket-luxe-embroided-2pc'
+        assign resolved_title = 'sufias_seo_titles.zinc' | t
+      when 'chiffon-fabric-stitched-3-piece-suits'
+        assign resolved_title = 'sufias_seo_titles.red' | t
+      when 'zincorus-2-pieces-embroidered'
+        assign resolved_title = 'sufias_seo_titles.plum' | t
+      when 'chiffon-fabric-stitched-3-piece'
+        assign resolved_title = 'sufias_seo_titles.orange' | t
+      when 'rosebud-embroidered-2pcs'
+        assign resolved_title = 'sufias_seo_titles.purple' | t
+      when 'emerald-green-embroidered-winter-cotton-3-piece-suit-1'
+        assign resolved_title = 'sufias_seo_titles.emerald_embroidered' | t
+      when 'emerald-green-embroidered-winter-cotton-3-piece-suit'
+        assign resolved_title = 'sufias_seo_titles.emerald_printed' | t
+    endcase
+  endif
+  if request.page_type == 'product'
+    unless resolved_title contains 'Wholesale'
+      assign resolved_title = resolved_title | append: ' | Wholesale'
+    endunless
+  endif
+  echo resolved_title | strip
+-%}

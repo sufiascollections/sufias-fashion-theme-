@@ -1,213 +1,864 @@
 {
+  "sufias_seo_titles": {
+    "cotton": "Summer Cotton Embroidered 3-Piece Suit",
+    "cotton_6178": "Embroidered Cotton 3-Piece Suit - Rose Gold & Pista Options",
+    "iris": "Purple Iris Embroidered Chiffon 3-Piece Suit",
+    "zinc": "Zinc Embroidered Chiffon Stitched 3-Piece Suit",
+    "red": "Red Embroidered Chiffon Stitched 3-Piece Suit",
+    "plum": "Plum Embroidered Chiffon Stitched 3-Piece Suit",
+    "orange": "Orange Embroidered Chiffon Stitched 3-Piece Suit",
+    "purple": "Purple Embroidered Chiffon Stitched 3-Piece Suit",
+    "emerald_embroidered": "Emerald Green Winter Cotton Suit - Embroidered Dupatta",
+    "emerald_printed": "Emerald Green Winter Cotton Suit - Printed Dupatta"
+  },
+  "sufias_seo": {
+    "cart": "Review the items in your {{ shop }} shopping cart, update quantities, and continue to checkout.",
+    "search": "Search {{ shop }} for Pakistani women's clothing, embroidered suits, chiffon outfits, and seasonal collections.",
+    "vendor": "Browse clothing by {{ vendor }} at {{ shop }}. Explore this vendor's collection and view product details online.",
+    "refund": "Read the {{ shop }} refund policy for information about returns, exchanges, refunds, and how to contact us about an order.",
+    "privacy": "Read the {{ shop }} privacy policy to learn how personal information is collected, used, and shared when you visit or shop.",
+    "shipping": "Read the {{ shop }} shipping policy for information about order delivery, shipping arrangements, and related terms.",
+    "terms": "Read the {{ shop }} terms of service for the conditions that apply when using our website and purchasing products online.",
+    "policy": "Read {{ title }} at {{ shop }} for the information and conditions that apply to your shopping experience.",
+    "fallback": "Explore {{ title }} at {{ shop }}. Find page details and information online.",
+    "orange": "Explore the orange stitched chiffon 3-piece suit at Sufias Fashion, with an embroidered shirt, matching chiffon dupatta, and dyed trouser.",
+    "red": "Discover the red embroidered chiffon 3-piece suit at Sufias Fashion. A stitched shirt, bordered chiffon dupatta, and trouser for festive occasions.",
+    "cotton": "Explore Sufias Fashion's summer cotton 3-piece suit with front embroidery, lace finishing, straight trousers, and a lightweight printed dupatta.",
+    "cotton_6178": "Discover the embroidered cotton 3-piece summer suit at Sufias Fashion in rose gold, gold-yellow, navy, white, pista, and pink color options.",
+    "zinc": "Browse the zinc-colored stitched chiffon 3-piece suit at Sufias Fashion, featuring delicate embroidery, a matching dupatta, and solid trousers.",
+    "iris": "Explore this stitched chiffon 3-piece outfit at Sufias Fashion, with an embellished embroidered shirt, bordered dupatta, and comfortable dyed trouser.",
+    "plum": "Discover the plum chiffon 3-piece suit at Sufias Fashion. Embroidered chiffon shirt, matching bordered dupatta, and dyed trouser for occasion wear."
+  },
   "general": {
-    "skip": "Skip to content",
-    "announcement": "Announcement",
-    "breadcrumbs": "Breadcrumbs",
-    "menu": "Menu",
-    "main_menu": "Main menu",
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "aria": {
+      "close": "Close",
+      "back_to_top": "Back to the top"
+    },
+    "popup": {
+      "close": "Close",
+      "close_esc": "Close (Esc)",
+      "loading": "Loading...",
+      "pswp_share": "Share",
+      "pswp_fs": "Toggle fullscreen",
+      "pswp_zoom": "Zoom in/out",
+      "pswp_facebook": "Share on Facebook",
+      "pswp_twitter": "Tweet",
+      "pswp_pinterest": "Pin it",
+      "pswp_prev": "Previous (arrow left)",
+      "pswp_next": "Next (arrow right)",
+      "copy_text": "Copy to clipboard",
+      "copied": "Copied"
+    },
+    "newsletter_popup": {
+      "email_placeholder": "Your email address",
+      "submit": "Subscribe",
+      "subscribing": "Subscribing...",
+      "confirmation": "Thanks for subscribing",
+      "success": "{{coupon}} is copied!!!"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}",
+      "next": "Next",
+      "previous": "Prev"
+    },
+    "carousel": {
+      "next": "Next",
+      "previous": "Prev"
+    },
+    "breadcrumb": {
+      "home": "Home"
+    },
+    "mobile_menu": {
+      "menu": "Menu",
+      "close": "Close menu, categories",
+      "categories": "Categories",
+      "wishlist": "Wishlist",
+      "compare": "compare",
+      "search": "Search",
+      "login_register": "Login / Register",
+      "my_account": "My account"
+    },
+    "sidebar": {
+      "open": "Open sidebar",
+      "close": "Close sidebar",
+      "title": "Sidebar",
+      "language": "Select your language",
+      "currency": "Select your currency"
+    }
+  },
+  "socials": {
+    "share_fb": "Share on Facebook",
+    "share_tw": "Share on Twitter",
+    "share_em": "Share on Email",
+    "share_pr": "Share on Pinterest",
+    "share_tu": "Share on Tumblr",
+    "share_tl": "Share on Telegram",
+    "share_wa": "Share on WhatsApp",
+    "follow_fb": "Follow on Facebook",
+    "follow_tw": "Follow on Twitter",
+    "follow_it": "Follow on Instagram",
+    "follow_dr": "Follow on Dribbble",
+    "follow_ld": "Follow on Linkedin",
+    "follow_pr": "Follow on Pinterest",
+    "follow_tu": "Follow on Tumblr",
+    "follow_yt": "Follow on YouTube",
+    "follow_vm": "Follow on Vimeo",
+    "follow_bh": "Follow on Behance",
+    "follow_sc": "Follow on Soundcloud",
+    "follow_tt": "Follow on Tiktok",
+    "follow_sp": "Follow on Snapchat",
+    "follow_sptify": "Follow on Spotify",
+    "follow_threads": "Follow on Threads"
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "skip_to_product_info": "Skip to product information",
     "close": "Close",
-    "search": "Search",
-    "view_all": "View all",
-    "pagination": "Pagination",
-    "prev": "Previous",
-    "next": "Next",
-    "password": "Password",
-    "enter": "Enter",
-    "404_title": "Page not found",
-    "404_text": "This page has moved or no longer exists. Search our wholesale designs below."
+    "unit_price_separator": "per",
+    "vendor": "Vendor:",
+    "error": "Error",
+    "refresh_page": "Choosing a selection results in a full page refresh.",
+    "link_messages": {
+      "new_window": "Opens in a new window.",
+      "external": "Opens external website."
+    },
+    "of": "of",
+    "next_slide": "Slide right",
+    "previous_slide": "Slide left",
+    "loading": "Loading...",
+    "total_reviews": "total reviews",
+    "star_reviews_info": "{{ rating_value }} out of {{ rating_max }} stars"
   },
-  "whatsapp": {
-    "chat": "Chat on WhatsApp",
-    "float_message": "Assalam o Alaikum, I want to ask about wholesale suits.",
-    "order_this": "Order this design on WhatsApp",
-    "send_list": "Send list on WhatsApp",
-    "send_cart": "Send order on WhatsApp",
-    "cart_intro": "Assalam o Alaikum, I want to place this wholesale order:",
-    "reorder": "Assalam o Alaikum, I want to reorder {{ order }}."
+  "blogs": {
+    "filter_all": "All",
+    "pagination": {
+      "view_all": "View All",
+      "load_more": "Load More Posts",
+      "load_prev": "Load Previous",
+      "bar_with_count_html": "You've viewed <span data-current-bar>{{ current_count }}</span> of {{ total_count }} posts"
+    },
+    "article": {
+      "by": "By",
+      "on": "on",
+      "in": "In",
+      "read_more": "Continue Reading",
+      "back_to": "Back to {{ title }}",
+      "view_all": "View more",
+      "by_author": "By {{ author }}"
+    },
+    "portfolio": {
+      "filter_all": "All",
+      "category": "Category:",
+      "author": "Author:",
+      "tags": "Tags:"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "comments_note_html": "Your email address will not be published. Required fields are marked <span class=\"required\">*</span>",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post Comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "unapproved": "The email address provided is not approved for posting comments.",
+      "error_heading": "Please adjust the following:",
+      "with_count": {
+        "zero": "0 comment",
+        "one": "1 comment",
+        "other": "{{ count }} comments"
+      },
+      "with_count_2": {
+        "zero": "Leave a comment",
+        "one": "1 comment",
+        "other": "{{ count }} comments"
+      },
+      "with_count_html": {
+        "zero": "0 <span>comment</span>",
+        "one": "1 <span>comment</span>",
+        "other": "{{ count }} <span>comments</span>"
+      },
+      "comments_title_html": {
+        "zero": "0 thought on “<span>{{ title }}</span>”",
+        "one": "1 thought on “<span>{{ title }}</span>”",
+        "other": "{{ count }} thoughts on “<span>{{ title }}</span>”"
+      }
+    }
   },
-  "wholesale": {
-    "wholesale_price": "Wholesale price",
-    "rrp": "Retail",
-    "design": "Design",
-    "booking": "Booking",
-    "booking_note": "Booking design: made after you confirm, ships in 7 to 10 days.",
-    "colours": "colours",
-    "free_size": "free size",
-    "order_now": "Order in bulk",
-    "tier": "Tier",
-    "pieces_per_order": "Pieces per order",
-    "discount": "Discount",
-    "per_piece": "Per piece",
-    "base_price": "Base price",
-    "base": "Base",
-    "tier_note": "Discount is calculated on total pieces in one order, any designs, and applied at checkout.",
-    "pieces": "pieces",
-    "moq_line": "Minimum {{ order }} pieces per order. Mix designs and colours freely.",
-    "moq_short": "Minimum {{ n }} pieces per order",
-    "grid_title": "Enter quantity per colour",
-    "add_set": "+1 of every colour",
-    "variant": "Colour",
-    "price": "Price",
-    "qty": "Quantity",
-    "decrease": "Decrease",
-    "increase": "Increase",
-    "add_to_order": "Add to wholesale order",
-    "add_all": "Add all to order",
-    "moq_left": "Add [n] more pieces to reach the minimum order.",
-    "next_tier": "Add [n] more pieces to unlock [tier] ([pct]% off).",
-    "top_tier": "You are at the best wholesale tier.",
-    "see_tiers": "See bulk price tiers"
+  "list_collections": {
+    "meta_title": "Collection List Page",
+    "meta_description": "The collection list page, which lists all the store's collections.",
+    "pagination": {
+      "load_more": "Load More",
+      "load_prev": "Load Previous",
+      "bar_with_count_html": "You've viewed <span data-current-bar>{{ current_count }}</span> of {{ total_count }} collections"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products were found matching your selection.",
+      "sort_by_label": "Sort by:",
+      "sort_button": "Sort",
+      "filter_button": "Filter"
+    },
+    "filter": {},
+    "pagination": {
+      "view_all": "View All",
+      "load_more": "Load More",
+      "load_prev": "Load Previous",
+      "bar_with_count_html": "You've viewed <span data-current-bar>{{ current_count }}</span> of {{ total_count }} products"
+    }
   },
   "products": {
-    "from": "From",
-    "new": "New",
-    "sold_out": "Sold out",
-    "details": "Fabric and details",
-    "returns": "Delivery and returns",
-    "returns_text": "Ready-stock suits can be returned within 3 days, unused and with tags. Booking and custom orders are final.",
-    "view_image": "View image {{ n }}",
-    "ready_stock": "Ready stock",
-    "per_suit": "per 3-piece suit",
-    "whats_included": "What you get",
-    "shirt": "Shirt",
-    "dupatta": "Dupatta",
-    "trouser": "Trouser",
-    "size": "Size",
-    "size_guide": "Size guide (stitched)",
-    "size_intro": "Body measurements in inches. Unstitched suits have enough fabric for sizes up to XXL.",
-    "size_note": "Between sizes? Choose \"My measurements\" in Customise and we stitch to fit."
-  },
-  "collection": {
-    "designs": "designs",
-    "sort": "Sort",
-    "view": "View",
-    "grid": "Grid",
-    "quick_order": "Quick order",
-    "apply": "Apply",
-    "clear": "Clear all",
-    "min": "Min",
-    "max": "Max",
-    "empty": "No designs match these filters.",
-    "all_title": "All wholesale collections"
-  },
-  "cart": {
-    "title": "Your wholesale order",
-    "item": "Design",
-    "each": "each",
-    "remove": "Remove",
-    "update": "Update",
-    "total": "Total",
-    "subtotal": "Subtotal",
-    "savings": "Wholesale savings",
-    "pieces": "Pieces",
-    "business_details": "Business details (optional)",
-    "business_name": "Business or shop name",
-    "city": "City",
-    "buyer_type": "You are a",
-    "note": "Order note",
-    "checkout": "Checkout",
-    "discount_note": "Tier discounts are applied automatically at checkout.",
-    "empty": "Your order is empty.",
-    "continue": "Browse wholesale designs",
-    "added": "Added. [n] pieces in your order. View order",
-    "error": "Could not add to order. Please try again."
+    "aria_label": {
+      "select_option": "Select options for “{{ product_title }}”",
+      "add_to_cart": "Add “{{ product_title }}” to your cart",
+      "read_more": "Read more about “{{ product_title }}”"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "back_to": "Back to {{ title }}"
+    },
+    "badge": {
+      "new": "New",
+      "sold_out": "Sold out",
+      "on_sale": "Sale",
+      "pre_order": "Pre order",
+      "save_amoun_html": "-{{ saved_amount }}%",
+      "save_amount_fixed_html": "-{{ saved_amount }}",
+      "save_amount_2_html": "SAVE {{ saved_amount }}%",
+      "save_amount_fixed_2_html": "SAVE {{ saved_amount }}"
+    },
+    "product": {
+      "include_taxes": "Tax included.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "from_price_html": "<span class=\"{{ class }}\">From</span> {{ price_min }}",
+      "please_choose_pr_options": "Please select some product options before adding this product to your cart.",
+      "choose_an_option": "Choose an option",
+      "add_to_cart": "Add to cart",
+      "pre_order": "Pre-order",
+      "unavailable": "Unavailable",
+      "sold_out": "Out of stock",
+      "notice_only_stock": "Not enough items available. Only {{ max }} left.",
+      "login_to_wishlist": "Login to use Wishlist",
+      "add_to_wishlist": "Add to Wishlist",
+      "remove_wishlist": "Remove Wishlist",
+      "browse_wishlist": "Browse Wishlist",
+      "compare": "Compare",
+      "added_text_compare": "Compare products",
+      "product_vendor": "Vendor:",
+      "product_type": "Type:",
+      "product_sku": "SKU:",
+      "product_barcode": "Barcode:",
+      "na": "N/A",
+      "available": "Availability:",
+      "in_stock_status": "In Stock",
+      "pre_oder_status": "Pre order",
+      "sold_out_status": "Out of stock",
+      "product_category": "Categories:",
+      "product_tag": "Tags:",
+      "product_size_guide": "Size Guide",
+      "delivery_return": "Delivery & Return",
+      "ask_question": "Ask a Question"
+    },
+    "product_card": {
+      "read_more": "Read more",
+      "view": "View products",
+      "quick_view": "Quick view",
+      "quick_shop": "Quick Shop",
+      "quick_shop_text": {
+        "replace_item_atc": "Replace item",
+        "replace_item_pre": "Replace item"
+      },
+      "select_option": "Select options",
+      "swatch_limit": "Show More Colors",
+      "swatch_limit_less": "Show Less Colors",
+      "offer_end_in": "Offer Ends In:",
+      "countdown_text": {
+        "day": "Day",
+        "day_plural": "Days",
+        "hr": "hour",
+        "hr_plural": "hours",
+        "min": "min",
+        "min_plural": "mins",
+        "sec": "sec",
+        "sec_plural": "secs"
+      }
+    },
+    "product_single": {
+      "countdown_text": {
+        "day": "Day",
+        "day_plural": "Days",
+        "hr": "hour",
+        "hr_plural": "hours",
+        "min": "min",
+        "min_plural": "mins",
+        "sec": "sec",
+        "sec_plural": "secs"
+      },
+      "order_dayNames": "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday",
+      "order_monthNames": "January,February,March,April,May,June,July,August,September,October,November,December",
+      "view_in_space": "View in your space",
+      "view_in_space_label": "View in your space, loads item in augmented reality window",
+      "view_360": "360 product view",
+      "click_zoom": "Click to enlarge",
+      "will_not_ship_until_html": "Will not ship until <span data-incoming-date>{{ date }}</span>",
+      "will_be_in_stock_after_html": "Will be in stock after <span data-incoming-date>{{ date }}</span>"
+    },
+    "fbt": {
+      "title": "Frequently Bought Together",
+      "tt_price": "Total price:",
+      "add_tc": "Add selected to cart",
+      "this_item": "This item:"
+    },
+    "grouped": {
+      "tt_price": "Subtotal:"
+    },
+    "notify_stock": {
+      "trigger": "Notify Me When Available",
+      "title": "Register to receive a notification when this item comes back in stock.",
+      "email": "Email address",
+      "please": "Please notify me when this product becomes available",
+      "success": "Thanks! We will notify you when this product becomes available!",
+      "button": "Email me when available"
+    },
+    "facets": {
+      "apply": "Apply",
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "from": "From",
+      "filter_and_sort": "Filter and sort",
+      "filter_title": "Filter",
+      "title_price": "Price",
+      "button_price": "Filter",
+      "results_with_count_html": {
+        "zero": "<span class=\"cp\">0</span> Products Found",
+        "one": "<span class=\"cp\">1</span> Products Found",
+        "other": "<span class=\"cp\">{{ count }}</span> Products Found"
+      },
+      "clear_filter": "Clear filter"
+    }
   },
   "search": {
-    "title": "Search designs",
-    "placeholder": "Design code, colour or fabric",
-    "count": "{{ count }} results for “{{ terms }}”"
+    "general": {
+      "title": "Search Our Site",
+      "heading": {
+        "one": "Search result",
+        "other": "Search results"
+      },
+      "pages_type": "Page",
+      "results_others": "Results from article, page",
+      "quick_search": "Quick search:",
+      "suggestions": "Suggestions:",
+      "close_search": "Close Search",
+      "suggest": "Need some inspiration?",
+      "placeholder": "Search",
+      "placeholder_products": "Search for products",
+      "submit": "search",
+      "all_categories": "All Categories",
+      "no_results": "No results matched",
+      "no_product_results": "No products were found matching your selection.",
+      "sort_by_label": "Sort by:",
+      "sort_button": "Sort",
+      "filter_button": "Filter"
+    },
+    "search_for": "Search for “{{ terms }}”",
+    "pagination": {
+      "view_all": "View All",
+      "load_more": "Load More",
+      "load_prev": "Load Previous",
+      "bar_with_count_html": "You've viewed <span data-current-bar>{{ current_count }}</span> of {{ total_count }} products"
+    },
+    "results_with_term": {
+      "zero": "Search Result for: “{{ terms }}”",
+      "one": "Search Result for: “{{ terms }}”",
+      "other": "Search Results for: “{{ terms }}”"
+    },
+    "results_with_count_and_term": {
+      "zero": "Search Result for: “{{ terms }}”",
+      "one": "{{ count }} Search Result for: “{{ terms }}”",
+      "other": "{{ count }} Search Results for: “{{ terms }}”"
+    }
   },
-  "blog": {
-    "by": "By {{ author }}",
-    "updated": "Updated"
+  "cart": {
+    "general": {
+      "item_cart": {
+        "zero": "items",
+        "one": "item",
+        "other": "items"
+      },
+      "cookies_required": "Enable cookies to use the shopping cart",
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\" target=\"_blank\">shipping</a> calculated at checkout",
+      "taxes_included_but_shipping_at_checkout": "Tax included and shipping calculated at checkout",
+      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\" target=\"_blank\">Shipping</a> calculated at checkout.",
+      "taxes_discounts_and_shipping_at_checkout": "Taxes, shipping and discounts codes calculated at checkout",
+      "taxes_discounts_and_shipping_policy_at_checkout_html": "Taxes, <a href=\"{{ link }}\" target=\"_blank\">shipping</a> and discounts codes calculated at checkout",
+      "taxes_included_discounts_but_shipping_at_checkout": "Tax included. Shipping and discounts codes calculated at checkout",
+      "taxes_included_discounts_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\" target=\"_blank\">Shipping</a> and discounts codes calculated at checkout.",
+      "terms_and_conditions_html": "I agree with the <a href=\"{{ link }}\" target=\"_blank\">terms and conditions</a>.",
+      "terms_and_conditions": "I agree with the terms and conditions.",
+      "edit_item": "Edit this item",
+      "remove_item": "Remove this item",
+      "recurring_mess": "Recurring Delivery every {{ frequency }} {{ frequency_unit }}. Change or cancel anytime",
+      "agree_checkout": "You must agree with the terms and conditions of sales to check out."
+    },
+    "tool": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "note": "Add Order Note",
+      "edit_note": "Edit Order Note",
+      "placeholder_note": "How can we help you?",
+      "gift_wrap_html": "<span class=\"cd\">Do you want a gift wrap?</span> Only {{ money }}",
+      "add_gift_wrap": "Add A Gift Wrap",
+      "coupon": "Coupon:",
+      "add_coupon": "Add A Coupon",
+      "info_coupon": "Coupon code will work on checkout page",
+      "placeholder_coupon": "Coupon code"
+    },
+    "shipping_estimator": {
+      "title": "Estimate shipping",
+      "country": "Country",
+      "province": "Province",
+      "zip_code": "Zip code",
+      "estimate": "Estimate",
+      "multiple_rates": "We found [number_of_rates] shipping rates available for [address], starting at [rate].",
+      "one_rate": "We found one shipping rate available for [address].",
+      "no_rates": "Sorry, we do not ship to this destination.",
+      "rate_value": "[rate_title] at [rate]",
+      "errors": "There are some errors:"
+    },
+    "shipping_threshold": {
+      "text_1_html": "Free Shipping for all orders over <span class=\"t4s-cr\">{{ money }}</span>",
+      "text_2_html": "Almost there, add <span class=\"t4s-cr\">{{ money }}</span> more to get <span class=\"t4s-ch\">FREE SHIPPING!</span>",
+      "text_3": "[Congratulations!] You've got free shipping!"
+    },
+    "mini_cart": {
+      "title": "Shopping cart",
+      "close_cart": "Close Cart",
+      "empty": "Your cart is empty.",
+      "subtotal": "Subtotal:",
+      "checkout": "Check Out",
+      "view": "View cart",
+      "title_recommendations": "You may also like"
+    },
+    "cart_page": {
+      "title": "Shopping cart",
+      "label": {
+        "product": "Product",
+        "price": "Price",
+        "quantity": "Quantity",
+        "total": "Total"
+      },
+      "empty": "Your cart is empty.",
+      "empty_html": "Order any quantity, mix any designs.<br /> Pick your designs and colours on the wholesale page.",
+      "subtotal": "Subtotal:",
+      "checkout": "Check Out",
+      "update": "Update Cart"
+    }
   },
-  "forms": {
-    "name": "Your name",
-    "phone": "WhatsApp number",
-    "email": "Email",
-    "privacy": "We only use these details to reply to you."
+  "templates": {
+    "404": {
+      "title": "404",
+      "subtext": "Sorry! Page you are looking can’t be found.",
+      "link_html": "Go back to the <a href=\"{{ link }}\" rel=\"home\">homepage</a>"
+    },
+    "contact": {
+      "form": {
+        "name": "Your Name (required)",
+        "email": "Your Email (required)",
+        "phone": "Your Phone Number",
+        "message": "Your Message (required)",
+        "submit": "Send",
+        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "error_heading": "Please adjust the following:"
+      }
+    }
+  },
+  "sections": {
+    "announcement": {
+      "label": "Announcement",
+      "close": "close"
+    },
+    "lookbook": {
+      "title": {
+        "product": "Product",
+        "text": "Text"
+      }
+    },
+    "countdown_text": {
+      "day": "Day",
+      "day_plural": "Days",
+      "hr": "hour",
+      "hr_plural": "hours",
+      "min": "min",
+      "min_plural": "mins",
+      "sec": "sec",
+      "sec_plural": "secs"
+    },
+    "newsletter_form": {
+      "email_placeholder": "Your email address",
+      "submit": "Subscribe",
+      "subscribing": "Subscribing...",
+      "confirmation": "Thanks for subscribing",
+      "error_exist": "Email already used for another account"
+    },
+    "agree_mail": {
+      "conditions": "You must agree with the terms and conditions to sign up.",
+      "link_conditions_html": "I agree with the <a href=\"{{ link }}\" class=\"t4s-text__link\">terms and conditions</a>.",
+      "link_conditions_emty": "I agree with the terms and conditions."
+    },
+    "footer": {}
   },
   "customer": {
-    "account": "My account",
-    "login": "Log in",
-    "logout": "Log out",
-    "register": "Create a wholesale account",
-    "register_intro": "Save addresses and reorder in one tap.",
-    "create": "Create account",
-    "first_name": "First name",
-    "last_name": "Last name",
-    "forgot": "Forgot password?",
-    "reset": "Reset password",
-    "reset_sent": "We have emailed you a reset link.",
-    "send_reset": "Send reset link",
-    "guest": "Continue as guest",
-    "activate": "Activate account",
-    "confirm_password": "Confirm password",
-    "orders": "Order history",
-    "order": "Order",
-    "date": "Date",
-    "status": "Status",
-    "reorder": "Reorder",
-    "no_orders": "No orders yet.",
-    "address": "Default address",
-    "manage_addresses": "Addresses",
-    "add_address": "Add address",
-    "address1": "Address",
-    "country": "Country",
-    "zip": "Postal code",
-    "set_default": "Set as default",
-    "shipping": "Shipping address",
-    "billing": "Billing address",
-    "reseller_badge": "Approved reseller"
+    "form": {
+      "error_heading": "Please adjust the following:"
+    },
+    "account": {
+      "title": "MY ACCOUNT",
+      "make_order": "Make your first order",
+      "none": "You haven't placed any orders yet.",
+      "hello_html": "Hello <strong>{{ name }}</strong> (not <strong>{{ name }}</strong>? <a href=\"{{ link }}\">Log out</a>)",
+      "manage_subs": "Manage Subscriptions",
+      "dashboard": "Dashboard",
+      "wishlist": "Wishlist",
+      "details": "Account details :",
+      "log_out": "Logout",
+      "name": "Name:",
+      "email": "E-mail:",
+      "address": "Address:",
+      "address_2": "Address 2:",
+      "country": "Country:",
+      "zip": "Zip:",
+      "phone": "Phone:",
+      "company": "Company:"
+    },
+    "menu": {
+      "dashboard": "Dashboard",
+      "addresses": "Addresses",
+      "logout": "Logout"
+    },
+    "activate_account": {
+      "title": "Activate Account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm Password",
+      "submit": "Activate Account",
+      "cancel": "Decline Invitation"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a New Address",
+      "edit_address": "Edit address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/Zip Code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add Address",
+      "update": "Update Address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "login": {
+      "title": "LOGIN",
+      "create_account": "New customer? Create your account",
+      "email": "Email",
+      "password": "Password",
+      "forgot_password": "Forgot your password?",
+      "submit": "Sign In",
+      "sign_in": "Sign in",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
+    },
+    "orders": {
+      "title": "Order History:",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment Status",
+      "fulfillment_status": "Fulfillment Status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "subtotal": "Subtotal",
+      "track_shipment": "Track shipment",
+      "gift_note": "Gift message",
+      "note": "Special instructions for seller"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "email": "Email address",
+      "submit": "Reset Password",
+      "save": "Save",
+      "cancel": "Cancel",
+      "subtext": "Lost your password? Please enter your email address. You will receive a link to create a new password via email.",
+      "success": "We've sent you an email with a link to update your password.",
+      "content_success": "A password reset email has been sent to the email address on file for your account, but may take several minutes to show up in your inbox. Please wait at least 10 minutes before attempting another reset."
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password for {{ email }}",
+      "password": "Password",
+      "password_confirm": "Confirm Password",
+      "submit": "Reset Password"
+    },
+    "register": {
+      "login_here": "Already have an account? Login here",
+      "title": "Register",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Register",
+      "privacy_policy": "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our privacy policy.",
+      "privacy_policy_html": "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our <a href=\"{{ link }}\" class=\"privacy-policy-link fwm\" target=\"_blank\">privacy policy</a>."
+    }
   },
-  "custom": {
-    "how_to_order": "How do you want to order?",
-    "tab_shown": "As shown",
-    "tab_shown_sub": "Pick colours and quantity",
-    "tab_custom": "Customise",
-    "tab_custom_sub": "Fabric, colours, stitching",
-    "tab_own": "Your own design",
-    "tab_own_sub": "Send us a photo",
-    "step_colour": "Base colour",
-    "step_fabric": "Fabric",
-    "step_embroidery": "Embroidery thread colour",
-    "step_changes": "Design changes",
-    "step_stitching": "Stitching",
-    "step_qty": "Quantity and reference",
-    "optional": "(optional)",
-    "as_shown": "As shown",
-    "same_price": "same price",
-    "describe": "Describe the change",
-    "describe_ph": "e.g. V-neck instead of round, 3/4 sleeves, shirt 44 inches long",
-    "unstitched": "Unstitched",
-    "unstitched_sub": "Fabric only, as usual",
-    "std_size": "Stitched, standard size",
-    "my_measure": "Stitched to my measurements",
-    "ask_price": "price on WhatsApp",
-    "size": "Size",
-    "size_help": "See the size guide below the order box.",
-    "measure_help": "Measure over light clothing, or send a well-fitting shirt's measurements. We confirm on WhatsApp before cutting.",
-    "photo": "Reference photo",
-    "needed_by": "Needed by",
-    "suit_price": "Suit price",
-    "fabric_fee": "Fabric change",
-    "stitch_fee": "Stitching",
-    "estimate": "Estimate",
-    "confirm_note": "We confirm the final price and design on WhatsApp before starting. Ready in {{ lead }}.",
-    "add": "Add custom order",
-    "wa": "Send this request on WhatsApp",
-    "rule_machine": "Fabric or embroidery changes are made on our machine: minimum [n] pieces of this design. Mix colours freely.",
-    "rule_stitch": "Custom orders: minimum [n] pieces of this design. Mix colours freely.",
-    "added": "Custom order added. View order",
-    "own_title": "Get your own design made",
-    "own_1": "Send a photo, sketch or Instagram post of the suit you want.",
-    "own_2": "We suggest fabric and embroidery and send a price within one working day.",
-    "own_3": "We make a sample, then produce from {{ moq }} pieces per design on our own machine.",
-    "own_4": "Single stitched pieces? Ask us: many designs can be adapted from our existing patterns.",
-    "own_wa": "Assalam o Alaikum, I want a custom design. Reference:",
-    "own_wa_btn": "Send your design on WhatsApp",
-    "own_form": "Fill the quote form",
-    "terms": "Custom and stitched orders are made for you and cannot be returned. If we make a mistake against your confirmed details, we remake it free.",
-    "line_label": "Custom order"
+  "password_page": {
+    "opening_soon": "Opening Soon",
+    "drawer_heading": "Enter password",
+    "login_form_password_label": "Password",
+    "login_form_password_placeholder": "Your password",
+    "login_form_submit": "Enter",
+    "signup_form_success": "We will send you an email right before we open!",
+    "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"text-link\">Log in here</a>",
+    "password_link": "Enter using password"
+  },
+  "wishlist_page": {
+    "meta": "My Wishlist Page",
+    "title": "Wishlist",
+    "empty": "Wishlist is empty.",
+    "empty_html": "You don't have any products in the wishlist yet.<br /> You will find a lot of interesting products on our \"Shop\" page."
+  },
+  "compare_page": {
+    "meta": "My Compare Page",
+    "title": "Compare",
+    "empty": "COMPARE LIST IS EMPTY.",
+    "empty_html": "No products added in the compare list. You must add some products to compare them.<br /> You will find a lot of interesting products on our \"Shop\" page.",
+    "remove": "Remove",
+    "in_stock": "In Stock",
+    "outofstock": "Out of stock"
+  },
+  "compare_popup": {
+    "title": "Compare Products",
+    "close": "Close",
+    "remove": "Remove this item",
+    "clear": "Clear All",
+    "button": "Compare",
+    "count": {
+      "zero": "products",
+      "one": "product",
+      "other": "products"
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "View store information",
+      "check_other_stores": "Check availability at other stores",
+      "pick_up_available": "Pickup available",
+      "pick_up_currently_unavailable": "Pickup currently unavailable",
+      "pick_up_available_at_html": "Pickup available at <strong>{{ location_name }}</strong>",
+      "pick_up_unavailable_at_html": "Pickup currently unavailable at <strong>{{ location_name }}</strong>",
+      "check_map": "Check this on google map"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "subtext": "Your gift card",
+      "gift_card_code": "Gift card code",
+      "disabled": "Disabled",
+      "expired": "Expired on {{ expiry }}",
+      "active": "Expires on {{ expiry }}",
+      "redeem_html": "Use this code at checkout to redeem your {{ value }} gift card",
+      "shop_link": "Start shopping",
+      "print": "Print this gift card",
+      "remaining_html": "{{ balance }} left",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "qr_image_alt": "QR code — scan to redeem gift card",
+      "copy_code": "Copy code",
+      "copy_code_success": "Code copied successfully"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "I want to send this as a gift",
+      "expanded": "Gift card recipient form expanded",
+      "collapsed": "Gift card recipient form collapsed",
+      "email_label": "Recipient email",
+      "email_label_optional_for_no_js_behavior": "Recipient email (optional)",
+      "email": "Email",
+      "name_label": "Recipient name (optional)",
+      "name": "Name",
+      "message_label": "Message (optional)",
+      "message": "Message",
+      "max_characters": "{{ max_chars }} characters max",
+      "send_on": "YYYY-MM-DD",
+      "send_on_label": "Send on (optional)"
+    }
+  },
+  "onboarding": {
+    "product_title": "Your product's name",
+    "product_description": "This area is used to describe your product’s details. Tell customers about the look, feel, and style of your product. Add details on color, materials used, sizing, and where it was made.",
+    "collection_title": "Your collection's name",
+    "blog_title": "Your post's title",
+    "blog_excerpt": "Your store hasn’t published any blog posts yet. A blog can be used to talk about new product launches, tips, or other news you want to share with your customers. You can check out Shopify’s ecommerce blog for inspiration and advice for your own store and blog.",
+    "blog_author": "Author name",
+    "no_content": "This section doesn’t currently include any content. Add content to this section using the sidebar."
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  },
+  "booking": {
+    "nav": {
+      "label": "Booking navigation",
+      "details": "What to expect",
+      "request": "Appointment form",
+      "book_now": "Book an appointment"
+    },
+    "content": {
+      "label": "Appointment details and request form"
+    },
+    "details": {
+      "duration": "Duration",
+      "location": "Location",
+      "contact": "Contact"
+    },
+    "form": {
+      "eyebrow": "Your details",
+      "success_title": "Request received",
+      "success_message": "Thank you. Our team will contact you to confirm a time.",
+      "subject": "Appointment request",
+      "appointment_type": "Appointment type",
+      "choose_type": "Choose an appointment",
+      "type_styling": "Personal styling",
+      "type_wholesale": "Wholesale consultation",
+      "type_order": "Order support",
+      "preferred_date": "Preferred date",
+      "preferred_time": "Preferred time",
+      "choose_time": "Choose a time",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "message": "Anything we should know?",
+      "message_hint": "Share a little about what you would like help with",
+      "summary_label": "Your request",
+      "summary_empty": "Select an appointment type, date and time to see your request summary.",
+      "disclaimer": "Your preferred time is a request and is confirmed only after our team replies."
+    },
+    "footer": {
+      "back_to_store": "Back to the store"
+    },
+    "account": {
+      "signed_in": "Hi, {{ name }}",
+      "login": "Log in to book",
+      "book_now": "Book now",
+      "email": "Email address",
+      "send": "Send booking request",
+      "login_book": "Log in and continue booking"
+    }
+  },
+  "ledger": {
+    "portal": {
+      "brand": "SUFIAS FASHION / WHOLESALE",
+      "title": "ledgers",
+      "booking": "Book more styles",
+      "charges": "Confirmed orders & bookings",
+      "paid": "Verified payments",
+      "balance": "Remaining balance",
+      "pending_note": "Checkout orders appear after order sync. Unpaid checkout orders show an amount due. Booking requests and receipts awaiting review do not count as verified payments.",
+      "refresh": "Refresh ledger",
+      "history": "Booking & payment history",
+      "date": "Date",
+      "type": "Type",
+      "details": "Details",
+      "amount": "Amount",
+      "status": "Status",
+      "payment": "Submit payment proof",
+      "reference": "Transaction ID / receipt reference",
+      "method": "Payment method",
+      "submit": "Send for approval",
+      "login_title": "Wholesale booking login",
+      "login_note": "Sign in with your Sufias customer account to view your own bookings, payments and balance.",
+      "login": "Login to ledgers",
+      "proof_note": "A reference alone does not verify payment. Attach your receipt for accounts review. Checkout payments update from Shopify's payment status.",
+      "target": "Order or booking",
+      "receipt": "Payment receipt (JPG, PNG or PDF, up to 1 MB)"
+    }
   }
 }

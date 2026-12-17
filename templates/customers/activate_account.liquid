@@ -1,9 +1,0 @@
-<section class="section container container--narrow">
-  <h1>{{ 'customer.activate' | t }}</h1>
-  {%- form 'activate_customer_password', class: 'form' -%}
-    {{ form.errors | default_errors }}
-    <label>{{ 'general.password' | t }}<input type="password" name="customer[password]" autocomplete="new-password" required></label>
-    <label>{{ 'customer.confirm_password' | t }}<input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
-    <button class="btn" type="submit">{{ 'customer.activate' | t }}</button>
-  {%- endform -%}
-</section>

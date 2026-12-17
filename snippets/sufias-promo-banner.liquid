@@ -1,0 +1,73 @@
+{%- comment -%}
+  Sufias announcement banner, shown on the homepage right below the hero. Text, link and photos: Theme settings > Sufias wholesale.
+{%- endcomment -%}
+{%- assign show = settings.sufias_promo_enable -%}{%- if place != 'home' -%}{%- assign show = false -%}{%- endif -%}
+{%- if show -%}
+{%- liquid
+  assign link = settings.sufias_promo_link | default: '/pages/booking'
+  assign img1 = settings.sufias_promo_img1
+  assign img2 = settings.sufias_promo_img2
+  assign kicker = settings.sufias_promo_kicker
+  assign t1 = settings.sufias_promo_title | default: 'Wholesale'
+  assign t2 = settings.sufias_promo_title2 | default: 'Now Open'
+  assign dline = settings.sufias_promo_date | default: 'Order today · Any quantity'
+-%}
+<div class="spb-wrap">
+  <a class="spb" href="{{ link }}" aria-label="{{ t1 }} {{ t2 }}. {{ dline }}">
+    <span class="spb-pic spb-pic--l" aria-hidden="true">
+      {%- if img1 != blank -%}
+        {{ img1 | image_url: width: 300 | image_tag: alt: '', width: 180, height: 240, loading: 'lazy', sizes: '140px', widths: '150,300' }}
+      {%- else -%}
+        {%- assign promo_src = 'sufias-promo-left.jpg' | asset_url -%}<img src="{{ promo_src }}&width=300" srcset="{{ promo_src }}&width=150 150w, {{ promo_src }}&width=300 300w, {{ promo_src }} 480w" sizes="140px" alt="" width="480" height="640" loading="lazy" decoding="async">
+      {%- endif -%}
+    </span>
+    <span class="spb-mid">
+      {%- if kicker != blank -%}<span class="spb-kicker">{{ kicker }}</span>{%- endif -%}
+      <span class="spb-title">{{ t1 }} <em>{{ t2 }}</em></span>
+      <span class="spb-rule" aria-hidden="true"><i></i></span>
+      <span class="spb-date">{{ dline }}</span>
+    </span>
+    <span class="spb-pic spb-pic--r" aria-hidden="true">
+      {%- if img2 != blank -%}
+        {{ img2 | image_url: width: 300 | image_tag: alt: '', width: 180, height: 240, loading: 'lazy', sizes: '140px', widths: '150,300' }}
+      {%- else -%}
+        {%- assign promo_src = 'sufias-promo-right.jpg' | asset_url -%}<img src="{{ promo_src }}&width=300" srcset="{{ promo_src }}&width=150 150w, {{ promo_src }}&width=300 300w, {{ promo_src }} 480w" sizes="140px" alt="" width="480" height="640" loading="lazy" decoding="async">
+      {%- endif -%}
+    </span>
+  </a>
+</div>
+<style>
+  .spb-wrap{max-width:1200px;margin:36px auto 22px;padding:0 16px}
+  .spb{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;grid-template-areas:"l m r";align-items:center;column-gap:10px;padding:14px 12px;border-radius:16px;
+    text-decoration:none!important;color:#F7EFDF;isolation:isolate;
+    background:radial-gradient(120% 160% at 50% 0%,#3A4960 0%,#2A3544 48%,#1F2833 100%);box-shadow:0 14px 34px rgba(31,40,51,.2)}
+  .spb:hover .spb-title em{color:#F0D493}
+  .spb::after{content:"";position:absolute;inset:6px;border:1px solid rgba(216,182,110,.45);border-radius:11px;pointer-events:none}
+  .spb-pic{position:relative;display:block;aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(216,182,110,.75),0 0 0 4px rgba(42,53,68,1),0 0 0 5px rgba(216,182,110,.35),0 8px 18px rgba(0,0,0,.3)}
+  .spb-pic--l{grid-area:l}.spb-pic--r{grid-area:r}
+  .spb-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .spb-mid{grid-area:m;text-align:center;min-width:0;padding:4px 0 2px}
+  .spb-kicker{display:block;font-size:8.5px;font-weight:600;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:#D8B66E;margin-bottom:6px}
+  .spb-title{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:23px;line-height:1.1;color:#F7EFDF;letter-spacing:.01em}
+  .spb-title em{font-style:italic;color:#E2C27E}
+  .spb-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 7px;width:110px}
+  .spb-rule::before,.spb-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,182,110,.85))}
+  .spb-rule::after{background:linear-gradient(90deg,rgba(216,182,110,.85),transparent)}
+  .spb-rule i{width:5px;height:5px;background:#D8B66E;transform:rotate(45deg)}
+  .spb-date{display:block;font-size:11.5px;letter-spacing:.05em;color:#D5D9E0;line-height:1.35}
+  .spb:focus-visible{outline:2px solid #C9A45C;outline-offset:3px}
+  @media (min-width:750px){
+    .spb-wrap{margin:52px auto 32px}
+    .spb{grid-template-columns:118px minmax(0,1fr) 118px;column-gap:28px;padding:18px 26px}
+    .spb::after{inset:8px;border-radius:12px}
+    .spb-kicker{font-size:11px;letter-spacing:.26em;margin-bottom:8px}
+    .spb-title{font-size:36px}
+    .spb-rule{width:150px;margin:10px auto 9px}
+    .spb-date{font-size:14px}
+      @media (min-width:1100px){
+    .spb{grid-template-columns:132px minmax(0,1fr) 132px;column-gap:40px;padding:20px 32px}
+    .spb-title{font-size:42px}
+  }
+</style>
+{%- endif -%}

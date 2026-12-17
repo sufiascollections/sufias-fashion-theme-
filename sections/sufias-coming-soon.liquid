@@ -1,0 +1,74 @@
+{%- comment -%}
+  Coming soon banner for one collection page (2026-12-07, Summer lawn launching 1 Jan 2027).
+  Shows only on the chosen collection, and hides itself on the "hide on" date.
+{%- endcomment -%}
+{%- liquid
+  assign show = false
+  if collection and section.settings.collection != blank and collection.handle == section.settings.collection.handle
+    assign show = true
+  endif
+  assign today_ymd = 'now' | date: '%Y%m%d'
+  assign till = section.settings.until | remove: '-' | strip
+  if till != blank and today_ymd >= till
+    assign show = false
+  endif
+-%}
+{%- if show -%}
+<style>
+.scs{padding:16px 16px 0;font-family:Inter,system-ui,sans-serif}
+.scs__in{max-width:1200px;margin:0 auto;position:relative;overflow:hidden;border-radius:18px;background:#2A3544;color:#FBF6EE;padding:26px 22px;display:flex;flex-direction:column;gap:18px;border:1px solid rgba(201,164,92,.45);background-image:radial-gradient(90% 120% at 100% 0%,rgba(201,164,92,.22),rgba(201,164,92,0) 60%)}
+.scs__in::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,164,92,.22);border-radius:12px;pointer-events:none}
+.scs__k{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#C9A45C;font-weight:700;margin:0}
+.scs__k i{width:7px;height:7px;border-radius:50%;background:#C9A45C;animation:scsP 2s ease-out infinite}
+@keyframes scsP{0%{box-shadow:0 0 0 0 rgba(201,164,92,.55)}80%,100%{box-shadow:0 0 0 9px rgba(201,164,92,0)}}
+.scs__h{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.15;font-weight:600;color:#FBF6EE;margin:8px 0 0}
+.scs__p{font-size:15px;line-height:1.6;color:rgba(251,246,238,.82);margin:8px 0 0;max-width:520px}
+.scs__date{align-self:flex-start;display:flex;flex-direction:column;align-items:center;min-width:150px;padding:12px 22px 14px;border-radius:14px;border:1px solid rgba(201,164,92,.8);background:rgba(17,24,33,.35);text-align:center}
+.scs__date small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#C9A45C;font-weight:700}
+.scs__date b{font-family:'Playfair Display',Georgia,serif;font-size:40px;line-height:1.05;font-weight:600;color:#FBF6EE}
+.scs__date span{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#FBF6EE}
+.scs__a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:999px;background:#C9A45C;color:#1E2733;font-weight:600;font-size:15px;text-decoration:none}
+.scs__a:hover{background:#D8B874;color:#1E2733}
+@media (min-width:750px){
+  .scs{padding:24px 24px 0}
+  .scs__in{flex-direction:row;align-items:center;justify-content:space-between;padding:34px 44px;gap:32px}
+  .scs__h{font-size:36px}
+  .scs__date{align-self:center;min-width:190px;padding:16px 28px 18px}
+  .scs__date b{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){.scs__k i{animation:none}}
+</style>
+<section class="scs" aria-label="Coming soon">
+  <div class="scs__in">
+    <div>
+      <p class="scs__k"><i aria-hidden="true"></i>{{ section.settings.kicker | escape }}</p>
+      <h2 class="scs__h">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="scs__p">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}<a class="scs__a" href="{{ section.settings.button_link | default: '/pages/booking' }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
+    </div>
+    <div class="scs__date" aria-label="Launch date {{ section.settings.day }} {{ section.settings.month }} {{ section.settings.year }}">
+      <small>Launching</small>
+      <b>{{ section.settings.day | escape }}</b>
+      <span>{{ section.settings.month | escape }} {{ section.settings.year | escape }}</span>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Coming soon banner",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Show on this collection" },
+    { "type": "text", "id": "kicker", "label": "Small line", "default": "Coming soon" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New Summer Collection 2027" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "day", "label": "Day", "default": "1" },
+    { "type": "text", "id": "month", "label": "Month", "default": "January" },
+    { "type": "text", "id": "year", "label": "Year", "default": "2027" },
+    { "type": "text", "id": "until", "label": "Hide automatically on (YYYY-MM-DD)", "default": "2027-01-01" },
+    { "type": "text", "id": "button_label", "label": "Button text" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Coming soon banner" }]
+}
+{% endschema %}

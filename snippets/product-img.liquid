@@ -1,0 +1,11 @@
+<div class="t4s-product-img t4s_ratio" {{ imgatt }}style="--aspect-ratioapt: {{ image.aspect_ratio | default: 1 }}">
+    {%- comment -%} eager: first cards on collection/search pages load right away (no lazy JS), so phones show photos faster. {%- endcomment -%}
+    {%- if eager -%}
+    <img data-pr-img class="t4s-product-main-img lazyloadt4sed" src="{{ image | image_url: width: 400 }}" srcset="{{ image | image_url: width: 200 }} 200w, {{ image | image_url: width: 300 }} 300w, {{ image | image_url: width: 400 }} 400w, {{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 800 }} 800w" sizes="(min-width: 1025px) 25vw, (min-width: 768px) 33vw, 50vw" loading="eager"{% if eager == 'high' %} fetchpriority="high"{% endif %} decoding="async" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt | escape }}">
+    {%- else -%}
+    <img {% if request.page_type == 'index' %}data-expand="100"{% endif %} data-pr-img class="t4s-product-main-img lazyloadt4s" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ image | image_url: width: 1 }}" data-widths="[100,200,330,400,500,600,700,800,900]" data-optimumx="2" data-sizes="auto" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt | escape }}">
+    {%- endif -%}
+    <span class="lazyloadt4s-loader"></span>
+    <div data-replace-img2></div>
+    <noscript><img class="t4s-product-main-img" loading="lazy" src="{{ image | image_url: width: 600 }}"  alt="{{ image.alt | escape }}"></noscript>
+</div>

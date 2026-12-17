@@ -1,0 +1,53 @@
+{%- assign hb = blogs[section.settings.blog] | default: blogs.news -%}
+{%- if hb.articles_count > 0 -%}
+<div class="swh shb" id="shb-{{ section.id }}">
+  <section class="swh-wrap swh-sec" aria-labelledby="shb-h-{{ section.id }}">
+    <div class="swh-head">
+      <h2 class="swh-h2" id="shb-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <a class="shb-all" href="{{ hb.url }}">All guides &rarr;</a>
+    </div>
+    <ul class="shb-grid">
+      {%- for a in hb.articles limit: section.settings.limit -%}
+      <li class="shb-card">
+        <a class="shb-link" href="{{ a.url }}">
+          <div class="shb-img">
+            {%- if a.image -%}
+            {{ a.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,480,640', sizes: '(min-width: 990px) 280px, (min-width: 600px) 45vw, 85vw', alt: a.image.alt | default: a.title }}
+            {%- endif -%}
+          </div>
+          <div class="shb-body">
+            <time class="shb-date" datetime="{{ a.published_at | date: '%Y-%m-%d' }}">{{ a.published_at | date: '%d %b %Y' }}</time>
+            <h3 class="shb-title">{{ a.title | escape }}</h3>
+            <p class="shb-ex">{{ a.excerpt_or_content | strip_html | truncatewords: 18 }}</p>
+            <span class="shb-more">Read guide</span>
+          </div>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+</div>
+<style>
+#shb-{{ section.id }}{padding-bottom:48px}
+.shb-all{color:var(--g);font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+.shb-grid{list-style:none;margin:0;padding:0 0 8px;display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shb-card{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex}
+.shb-link{display:flex;flex-direction:column;color:inherit;text-decoration:none;width:100%}
+.shb-img{aspect-ratio:4/3;background:var(--sand);overflow:hidden}
+.shb-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shb-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shb-date{font-size:13px;color:var(--mut)}
+.shb-title{font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);margin:0}
+.shb-ex{font-size:15px;line-height:1.5;color:var(--mut);margin:0}
+.shb-more{margin-top:auto;padding-top:6px;color:var(--g);font-weight:600;text-decoration:underline;min-height:32px;display:flex;align-items:center}
+@media (min-width:600px){.shb-grid{grid-auto-columns:46%}}
+@media (min-width:990px){.shb-grid{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}.shb-link:hover .shb-title{text-decoration:underline}}
+</style>
+{%- endif -%}
+{% schema %}
+{"name":"Sufias blog posts","settings":[
+{"type":"blog","id":"blog","label":"Blog"},
+{"type":"text","id":"heading","label":"Heading","default":"Wholesale guides for boutiques"},
+{"type":"range","id":"limit","label":"Posts","min":2,"max":8,"step":1,"default":4}
+],"presets":[{"name":"Sufias blog posts"}]}
+{% endschema %}

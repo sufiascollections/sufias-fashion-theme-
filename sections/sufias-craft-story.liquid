@@ -1,0 +1,268 @@
+{%- comment -%}
+  Scroll-down story page (owner, 2026-12-15), used by /pages/made-to-measure and
+  /pages/custom-design. Blocks:
+  - step: photo(s) + text. Two or more photos = swipe slider.
+  - cta: closing box with order + WhatsApp buttons.
+  Photos are theme assets: give the base name, the section loads -600.webp and
+  -1200.webp (or -800/-1600 for wide banners).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign wa = s.whatsapp | remove: ' ' | remove: '+' | remove: '-'
+-%}
+<style>
+.scs{--n:#2A3544;--n2:#1E2733;--gold:#C9A45C;--g2:#A8843E;--ink:#1F2833;--mut:#5F6877;--line:#E2DACB;background:#FBF6EE;color:var(--ink);font-family:var(--swh-body,Inter,system-ui,sans-serif);overflow-x:clip}
+.scs *,.scs *::before,.scs *::after{box-sizing:border-box}
+.scs h1,.scs h2,.scs p{margin:0;padding:0;letter-spacing:normal;text-transform:none}
+.scs__in{max-width:1160px;margin:0 auto;padding:0 16px}
+.scs__hero{padding:36px 0 8px;text-align:center}
+.scs .scs__kick{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--g2);text-transform:uppercase}
+.scs .scs__h1{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:32px;line-height:1.15;color:var(--ink);margin-top:10px}
+.scs .scs__lead{font-size:16px;line-height:1.65;color:var(--mut);max-width:640px;margin:14px auto 0}
+.scs__line{width:56px;height:2px;background:var(--gold);margin:22px auto 0;border:0}
+.scs__steps{padding:28px 0 8px;display:grid;gap:44px}
+.scs__step{display:grid;gap:18px;align-items:center}
+.scs__media{position:relative;border-radius:16px;overflow:hidden;background:#ECE5D8}
+.scs__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scs__track::-webkit-scrollbar{display:none}
+.scs__slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;margin:0}
+.scs__slide img{display:block;width:100%;height:100%;object-fit:cover}
+.scs__step--wide .scs__slide{aspect-ratio:auto}
+.scs__step--wide .scs__slide img{height:auto}
+.scs__nav{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:4px;z-index:2}
+.scs__dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.scs__dot::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.15);transition:background .2s,width .2s}
+.scs__dot[aria-current="true"]::before{background:#fff;width:22px;border-radius:6px}
+.scs__arrow{display:none}
+.scs__num{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--g2);text-transform:uppercase}
+.scs__num::before{content:"";width:26px;height:2px;background:var(--gold)}
+.scs .scs__h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:26px;line-height:1.2;color:var(--ink);margin-top:8px}
+.scs .scs__p{font-size:15.5px;line-height:1.7;color:#3A4352;margin-top:12px}
+.scs__cta{margin:44px 0 0;padding:0 0 48px}
+.scs__rel{margin:44px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.scs .scs__relh{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);margin:0 0 12px}
+.scs__rel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.scs__rel a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #d9cfb9;border-radius:999px;background:#fff;color:var(--n);text-decoration:none;font-size:14px;font-weight:600}
+.scs__rel a:hover{border-color:var(--gold)}
+.scs__rel + .scs__cta{margin-top:28px}
+.scs__box{background:var(--n);color:#F5EBD6;border-radius:18px;padding:28px 20px;text-align:center}
+.scs .scs__box h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:26px;line-height:1.2;color:#fff}
+.scs .scs__box p{font-size:15px;line-height:1.6;color:#E6DDCB;margin:10px auto 0;max-width:560px}
+.scs__btns{display:flex;flex-direction:column;gap:12px;margin-top:20px;align-items:stretch}
+.scs__btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none!important}
+.scs__btn--gold{background:var(--gold);color:var(--n2)!important}
+.scs__btn--gold:hover{background:#D8B670}
+.scs__btn--wa{background:#25D366;color:#0B2E17!important}
+.scs__btn--wa:hover{background:#1FBE5B}
+.scs__btn:focus-visible,.scs__dot:focus-visible,.scs__arrow:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (min-width:750px){
+  .scs__in{padding:0 24px}
+  .scs__hero{padding:56px 0 8px}
+  .scs .scs__h1{font-size:44px}
+  .scs .scs__lead{font-size:17px}
+  .scs__steps{gap:72px;padding-top:44px}
+  .scs__step{grid-template-columns:1.15fr 1fr;gap:52px}
+  .scs__step:nth-child(even) .scs__media{order:2}
+  .scs__step--wide{grid-template-columns:1fr;gap:24px}
+  .scs__step--wide .scs__text{max-width:720px;margin:0 auto;text-align:center}
+  .scs__step--wide .scs__num{justify-content:center}
+  .scs .scs__h2{font-size:32px}
+  .scs .scs__p{font-size:16px}
+  .scs__arrow{display:flex;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,246,238,.92);color:var(--n);align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .scs__arrow--prev{left:12px}.scs__arrow--next{right:12px}
+  .scs__cta{margin-top:72px;padding-bottom:72px}
+  .scs__box{padding:44px}
+  .scs .scs__box h2{font-size:32px}
+  .scs__btns{flex-direction:row;justify-content:center}
+}
+</style>
+<div class="scs" id="scs-{{ section.id }}">
+  <div class="scs__in">
+    <header class="scs__hero">
+      {%- if s.kicker != blank -%}<p class="scs__kick">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h1 class="scs__h1">{{ s.title | default: page.title | escape }}</h1>
+      {%- if s.lead != blank -%}<p class="scs__lead">{{ s.lead | escape }}</p>{%- endif -%}
+      <hr class="scs__line">
+    </header>
+
+    <div class="scs__steps">
+    {%- assign img_i = 0 -%}
+    {%- for b in section.blocks -%}
+      {%- if b.type != 'step' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign bs = b.settings
+        assign pics = bs.photos | split: ','
+        assign alts = bs.alts | split: '|'
+        if bs.wide
+          assign w1 = '-800.webp'
+          assign w2 = '-1600.webp'
+          assign ww1 = '800w'
+          assign ww2 = '1600w'
+        else
+          assign w1 = '-600.webp'
+          assign w2 = '-1200.webp'
+          assign ww1 = '600w'
+          assign ww2 = '1200w'
+        endif
+      -%}
+      <article class="scs__step{% if bs.wide %} scs__step--wide{% endif %}" {{ b.shopify_attributes }}>
+        {%- if pics.size > 0 -%}
+        <div class="scs__media"{% if pics.size > 1 %} data-scs-slider{% endif %}>
+          <div class="scs__track"{% if pics.size > 1 %} tabindex="0" aria-label="{{ bs.title | escape }} photos, swipe to see more"{% endif %}>
+            {%- for p in pics -%}
+            {%- assign base = p | strip -%}
+            {%- if base == 'sufias-craft-emb-gold' -%}{%- assign big = '-600.webp' -%}{%- else -%}{%- assign big = w2 -%}{%- endif -%}
+            <figure class="scs__slide">
+              <img src="{{ base | append: w1 | asset_url }}" srcset="{{ base | append: w1 | asset_url }} {{ ww1 }}{% if big != w1 %}, {{ base | append: big | asset_url }} {{ ww2 }}{% endif %}" sizes="{% if bs.wide %}(min-width: 1200px) 1110px, 100vw{% else %}(min-width: 750px) 55vw, 100vw{% endif %}" {% if bs.wide %}width="1600" height="900"{% else %}width="1200" height="900"{% endif %} {% if img_i == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if bs.focus != blank %} style="object-position:{{ bs.focus | escape }}"{% endif %} alt="{%- assign pa = alts[forloop.index0] | strip -%}{% if pa != blank %}{{ pa | escape }}{% else %}{{ bs.title | escape }}{% if pics.size > 1 %} – photo {{ forloop.index }}{% endif %}{% endif %}">
+            </figure>
+            {%- assign img_i = img_i | plus: 1 -%}
+            {%- endfor -%}
+          </div>
+          {%- if pics.size > 1 -%}
+          <button type="button" class="scs__arrow scs__arrow--prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="scs__arrow scs__arrow--next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="scs__nav">
+            {%- for p in pics -%}<button type="button" class="scs__dot" aria-label="Photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{%- endfor -%}
+          </div>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+        <div class="scs__text">
+          {%- if bs.label != blank -%}<p class="scs__num">{{ bs.label | escape }}</p>{%- endif -%}
+          <h2 class="scs__h2">{{ bs.title | escape }}</h2>
+          {%- assign paras = bs.text | newline_to_br | split: '<br />' -%}
+          {%- for para in paras -%}{%- assign t = para | strip -%}{%- if t != blank -%}<p class="scs__p">{{ t | escape }}</p>{%- endif -%}{%- endfor -%}
+        </div>
+      </article>
+    {%- endfor -%}
+    </div>
+
+    {%- assign rel = s.links | newline_to_br | split: '<br />' -%}
+    {%- if s.links != blank -%}
+    <nav class="scs__rel" aria-label="{{ s.links_title | escape }}">
+      <h2 class="scs__relh">{{ s.links_title | escape }}</h2>
+      <ul role="list">
+      {%- for l in rel -%}{%- assign parts = l | strip | split: '|' -%}{%- if parts.size == 2 -%}<li><a href="{{ parts[1] | strip }}">{{ parts[0] | strip | escape }}</a></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    </nav>
+    {%- endif -%}
+    {%- for b in section.blocks -%}
+    {%- if b.type == 'cta' -%}
+    {%- assign bs = b.settings -%}
+    <section class="scs__cta" {{ b.shopify_attributes }}>
+      <div class="scs__box">
+        <h2>{{ bs.title | escape }}</h2>
+        {%- if bs.text != blank -%}<p>{{ bs.text | escape }}</p>{%- endif -%}
+        <div class="scs__btns">
+          {%- if bs.button != blank -%}<a class="scs__btn scs__btn--gold" href="{{ bs.url | default: '/pages/booking' }}">{{ bs.button | escape }}</a>{%- endif -%}
+          {%- if wa != blank and bs.wa_button != blank -%}
+          <a class="scs__btn scs__btn--wa" href="https://wa.me/{{ wa }}?text={{ bs.wa_text | url_encode }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.5"/></svg>
+            {{ bs.wa_button | escape }}
+          </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+    {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- assign page_link = shop.url | append: request.path -%}
+{%- assign ld_name = s.title | default: page.title -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": {{ page_link | append: '#webpage' | json }},
+      "url": {{ page_link | json }},
+      "name": {{ ld_name | json }},
+      "description": {{ s.lead | json }},
+      "inLanguage": "en-PK",
+      {%- assign first_pic = section.blocks.first.settings.photos | split: ',' | first | strip -%}
+      {%- if first_pic != blank -%}"primaryImageOfPage": {"@type": "ImageObject", "url": {{ first_pic | append: '-1200.webp' | asset_url | prepend: 'https:' | json }}},{%- endif -%}
+      "isPartOf": {"@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | json }}},
+      "publisher": {"@id": {{ shop.url | append: '/#organization' | json }}}
+    }{%- if s.service != blank -%},
+    {
+      "@type": "Service",
+      "name": {{ s.service | json }},
+      "serviceType": "Custom embroidery for ladies suits",
+      "description": {{ s.lead | json }},
+      "url": {{ page_link | json }},
+      "areaServed": {"@type": "Country", "name": "Pakistan"},
+      "provider": {"@type": ["Organization", "ClothingStore"], "@id": {{ shop.url | append: '/#organization' | json }}, "name": "Sufias Fashion", "telephone": "+92 301 4509210", "address": {"@type": "PostalAddress", "streetAddress": "Kot Lakhpat", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"}}
+    }{%- endif %}
+  ]
+}
+</script>
+<script>
+(function(){
+  var root=document.getElementById('scs-{{ section.id }}');if(!root)return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('[data-scs-slider]').forEach(function(m){
+    var tr=m.querySelector('.scs__track'),dots=m.querySelectorAll('.scs__dot'),n=dots.length,cur=0,timer=null,user=false;
+    function go(i){cur=(i+n)%n;tr.scrollTo({left:cur*tr.clientWidth,behavior:still?'auto':'smooth'});}
+    function mark(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));cur=i;dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}
+    var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,60);},{passive:true});
+    dots.forEach(function(d,k){d.addEventListener('click',function(){stop();go(k);});});
+    var pv=m.querySelector('.scs__arrow--prev'),nx=m.querySelector('.scs__arrow--next');
+    pv&&pv.addEventListener('click',function(){stop();go(cur-1);});
+    nx&&nx.addEventListener('click',function(){stop();go(cur+1);});
+    function stop(){user=true;clearInterval(timer);timer=null;}
+    ['pointerdown','touchstart','keydown'].forEach(function(e){tr.addEventListener(e,stop,{passive:true});});
+    if(still||!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!user&&!timer){timer=setInterval(function(){go(cur+1);},4000);}
+      else if(!e.isIntersecting&&timer){clearInterval(timer);timer=null;}
+    });},{threshold:.5}).observe(m);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Sufias story page",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small heading", "default": "SUFIAS FASHION" },
+    { "type": "text", "id": "title", "label": "Heading (empty = page title)" },
+    { "type": "textarea", "id": "lead", "label": "Intro text" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+92 301 4509210" },
+    { "type": "text", "id": "links_title", "label": "Related links heading", "default": "You may also like" },
+    { "type": "textarea", "id": "links", "label": "Related links (one per line: Label|/url)" },
+    { "type": "text", "id": "service", "label": "Google service name (optional, for structured data)" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Story step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Small label", "default": "Step 1" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Embroidery" },
+        { "type": "textarea", "id": "text", "label": "Text (new line = new paragraph)" },
+        { "type": "text", "id": "photos", "label": "Photos (theme asset names, comma separated)", "info": "Two or more = swipe slider. Example: sufias-craft-cutting" },
+        { "type": "text", "id": "alts", "label": "Photo descriptions for Google (alt text), separated by |" },
+        { "type": "text", "id": "focus", "label": "Photo focus point (CSS object-position, e.g. 25% center)" },
+        { "type": "checkbox", "id": "wide", "label": "Wide banner photo (full width, not cropped)", "default": false }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Order box",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Ready to order?" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button", "label": "Button text", "default": "Shop wholesale designs" },
+        { "type": "url", "id": "url", "label": "Button link" },
+        { "type": "text", "id": "wa_button", "label": "WhatsApp button text", "default": "Ask on WhatsApp" },
+        { "type": "textarea", "id": "wa_text", "label": "WhatsApp message", "default": "Assalam o Alaikum, I want to know more." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Sufias story page" }]
+}
+{% endschema %}
