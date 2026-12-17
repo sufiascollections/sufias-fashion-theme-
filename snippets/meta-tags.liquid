@@ -8,16 +8,20 @@
   if current_page != 1
     assign seo_title = seo_title | append: ' – Page ' | append: current_page
   endif
-  unless page_title contains shop.name
-    assign seo_title = seo_title | append: ' | ' | append: shop.name
+  assign brand_name = shop.name | strip
+  unless page_title contains 'Sufias'
+    assign seo_title = seo_title | append: ' | ' | append: brand_name
   endunless
-  if request.page_type == 'index' and page_title == shop.name
-    assign seo_title = shop.name
+  if request.page_type == 'index' and page_title == brand_name
+    assign seo_title = brand_name
   endif
 
   assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 160
   assign noindex = false
   if request.page_type == 'search' or request.page_type == 'cart' or request.page_type contains 'customers/' or request.page_type == 'password'
+    assign noindex = true
+  endif
+  if request.page_type == 'collection' and collection.products_count == 0
     assign noindex = true
   endif
   if request.page_type == 'collection' and current_tags
