@@ -1,7 +1,8 @@
 {
   "current": {
     "favicon": "shopify://shop_images/WhatsApp_Image_2025-12-03_at_11.27.44_AM.jpg",
-    "custom_fee_product": "custom-order-fees"
+    "custom_fee_product": "custom-order-fees",
+    "show_whatsapp_float": false
   },
   "presets": {
     "Default": {}
