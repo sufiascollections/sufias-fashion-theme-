@@ -11,7 +11,7 @@
       <p>{{ 'search.count' | t: count: search.results_count, terms: search.terms }}</p>
       <div class="grid grid--products">
         {%- for item in search.results -%}
-          {%- if item.object_type == 'product' -%}{%- if forloop.index <= 4 -%}{%- assign ll = 'eager' -%}{%- else -%}{%- assign ll = 'lazy' -%}{%- endif -%}{%- if forloop.index <= 2 -%}{%- assign fp = 'high' -%}{%- else -%}{%- assign fp = 'auto' -%}{%- endif -%}{% render 'product-card', card_product: item, lazy_load: ll, fetch_priority: fp %}{%- else -%}<article class="card"><div class="card__body"><h2 class="card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2></div></article>{%- endif -%}
+          {%- if item.object_type == 'product' -%}{%- if forloop.index <= 2 -%}{%- assign ll = 'eager' -%}{%- else -%}{%- assign ll = 'lazy' -%}{%- endif -%}{%- if forloop.index == 1 -%}{%- assign fp = 'high' -%}{%- else -%}{%- assign fp = 'auto' -%}{%- endif -%}{% render 'product-card', card_product: item, lazy_load: ll, fetch_priority: fp %}{%- else -%}<article class="card"><div class="card__body"><h2 class="card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2></div></article>{%- endif -%}
         {%- endfor -%}
       </div>
       {% render 'pagination-nav', paginate: paginate %}
