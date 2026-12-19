@@ -51,7 +51,8 @@
   <div data-view-grid class="grid grid--products">
     {%- for p in collection.products -%}
       {%- if forloop.index <= 4 -%}{%- assign ll = 'eager' -%}{%- else -%}{%- assign ll = 'lazy' -%}{%- endif -%}
-      {% render 'product-card', card_product: p, lazy_load: ll %}
+      {%- if forloop.index <= 2 -%}{%- assign fp = 'high' -%}{%- else -%}{%- assign fp = 'auto' -%}{%- endif -%}
+      {% render 'product-card', card_product: p, lazy_load: ll, fetch_priority: fp %}
     {%- else -%}
       <p class="empty">{{ 'collection.empty' | t }}</p>
     {%- endfor -%}
