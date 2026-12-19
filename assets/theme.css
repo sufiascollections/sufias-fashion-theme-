@@ -189,7 +189,7 @@ details[open]>summary svg{transform:rotate(180deg)}
 .gallery__main{border-radius:12px;overflow:hidden;background:#f1e8db}
 .gallery__main img{width:100%}
 .gallery__thumbs{list-style:none;padding:0;margin:.75rem 0 0;display:flex;gap:.5rem;overflow-x:auto}
-.product{grid-template-columns:minmax(0,1fr)}.product>*{min-width:0}.gallery__thumbs li{flex:0 0 auto}
+@media (max-width:989px){.product{grid-template-columns:minmax(0,1fr)}}.product>*{min-width:0}.gallery__thumbs li{flex:0 0 auto}
 .gallery__thumbs button{border:2px solid transparent;border-radius:6px;padding:0;width:72px;background:none;cursor:pointer;overflow:hidden}
 .gallery__thumbs button[aria-current]{border-color:var(--accent)}
 .product__title{font-size:clamp(1.5rem,3vw,2.1rem)}
