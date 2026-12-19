@@ -2,7 +2,7 @@
 {%- paginate collection.products by section.settings.per_page -%}
 <section class="collection container">
   <header class="collection__head">
-    <h1>{{ collection.metafields.custom.seo_h1.value | default: collection.title }}</h1>
+    <h1>{%- if collection.handle == 'all' -%}All Wholesale Suits and Abayas{%- else -%}{{ collection.metafields.custom.seo_h1.value | default: collection.title }}{%- endif -%}</h1>
     {%- if collection.description != blank and current_page == 1 -%}<div class="collection__intro rte">{{ collection.description }}</div>{%- endif -%}
     <p class="collection__count">{{ collection.products_count }} {{ 'collection.designs' | t }} · {{ 'wholesale.moq_short' | t: n: settings.moq_order }}</p>
   </header>

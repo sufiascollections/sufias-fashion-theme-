@@ -44,10 +44,19 @@
         "price": {{ v.price | divided_by: 100.0 | json }},
         "priceValidUntil": {{ price_valid | json }},
         "itemCondition": "https://schema.org/NewCondition",
-        "availability": "https://schema.org/{% if v.available %}{% if product.tags contains 'booking' %}PreOrder{% else %}InStock{% endif %}{% else %}OutOfStock{% endif %}",
+        "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
         "seller": { "@id": {{ shop.url | append: '/#organization' | json }} },
         "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_design | default: 1 }}, "unitCode": "C62" },
-        "shippingDetails": {
+        "shippingDetails": [{
+          "@type": "OfferShippingDetails",
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK", "postalCodeRange": { "@type": "PostalCodeRangeSpecification", "postalCodeBegin": "54000", "postalCodeEnd": "54999" } },
+          "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "PKR" },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+          }
+        },{
           "@type": "OfferShippingDetails",
           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
           "shippingRate": { "@type": "MonetaryAmount", "value": 350, "currency": "PKR" },
@@ -56,7 +65,7 @@
             "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
             "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
           }
-        },
+        }],
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
           "applicableCountry": "PK",

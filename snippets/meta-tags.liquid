@@ -17,6 +17,13 @@
   endif
 
   assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 160
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign seo_title = 'All Wholesale Ladies Suits & Abayas | Sufias Fashion'
+    if current_page != 1
+      assign seo_title = seo_title | append: ' – Page ' | append: current_page
+    endif
+    assign seo_description = 'Every Sufias wholesale design in one place: embroidered winter cotton, silk and chiffon 3 piece suits and abayas from Lahore. Minimum 12 pieces per order.'
+  endif
   assign noindex = false
   if request.page_type == 'search' or request.page_type == 'cart' or request.page_type contains 'customers/' or request.page_type == 'password'
     assign noindex = true
