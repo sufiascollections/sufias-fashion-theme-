@@ -1,8 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "favicon": "shopify://shop_images/WhatsApp_Image_2025-12-03_at_11.27.44_AM.jpg",
+    "show_whatsapp_float": false,
     "custom_fee_product": "custom-order-fees",
-    "show_whatsapp_float": false
+    "content_for_index": [],
+    "blocks": {
+      "2200952712151285029": {
+        "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
+      },
+      "2567389343055140935": {
+        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
+      },
+      "9515275478148931359": {
+        "type": "shopify://apps/whatflow-official-api/blocks/whatsapp_chat_button/019df76e-923a-7ba7-8425-6782ad1655be",
+        "disabled": true,
+        "settings": {
+          "button_size": 56,
+          "responsive_icon_size": true,
+          "icon_size": 22,
+          "mobile_icon_size": 20,
+          "show_label": true,
+          "label_spacing": 8,
+          "font_size": 14,
+          "font_weight": "600",
+          "shape": "pill",
+          "button_background": "#07B850",
+          "button_text_color": "#FFFFFF",
+          "icon_color": "#FFFFFF",
+          "shadow_style": "0 10px 24px rgba(2, 48, 20, 0.28)",
+          "enable_pulse": true,
+          "show_on_mobile": true,
+          "show_on_desktop": true,
+          "position": "bottom-right",
+          "button_label": "Chat on WhatsApp",
+          "prefilled_message": "Hi, I have a question about your products: {product_url}",
+          "greeting_text": "Need help choosing? Chat with us on WhatsApp.",
+          "enable_greeting": true,
+          "greeting_delay_ms": 1000
+        }
+      }
+    }
   },
   "presets": {
     "Default": {}
