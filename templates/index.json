@@ -32,7 +32,7 @@
       "settings": { "heading": "Shop wholesale by fabric" }
     },
     "tiers": { "type": "tier-pricing", "settings": {} },
-    "new": { "type": "featured-collection", "settings": { "heading": "New designs this week", "collection": "new-arrivals", "limit": 8, "slider": true, "autoplay_seconds": 4 } },
+    "new": { "type": "featured-collection", "settings": { "heading": "New designs this week", "collection": "new-arrivals", "extra_products": ["blue-embroidered-net-frock-3-piece-suit-d4813-net"], "limit": 8, "slider": true, "autoplay_seconds": 4 } },
     "how": {
       "type": "how-it-works",
       "blocks": {
