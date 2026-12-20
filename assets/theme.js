@@ -37,7 +37,41 @@
     mainImg.src = b.dataset.thumb;
     document.querySelectorAll('[data-thumb]').forEach((x) => x.removeAttribute('aria-current'));
     b.setAttribute('aria-current', 'true');
+    const cnt = document.querySelector('[data-gallery-count]');
+    const all = [...document.querySelectorAll('[data-thumb]')];
+    if (cnt) cnt.textContent = (all.indexOf(b) + 1) + ' / ' + all.length;
   }));
+
+  /* Gallery slider: arrows, swipe, keyboard */
+  const galleryMain = document.querySelector('.gallery__main');
+  if (galleryMain && mainImg) {
+    const thumbs = () => [...document.querySelectorAll('[data-thumb]')];
+    const go = (step) => {
+      const t = thumbs(); if (t.length < 2) return;
+      let i = t.findIndex((x) => x.hasAttribute('aria-current'));
+      if (i < 0) i = 0;
+      const n = t[(i + step + t.length) % t.length];
+      n.click();
+      n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    const prev = galleryMain.querySelector('[data-gallery-prev]');
+    const next = galleryMain.querySelector('[data-gallery-next]');
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    let sx = null, sy = 0;
+    galleryMain.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    galleryMain.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (e.target.closest('input, textarea, select, [role="tab"]')) return;
+      go(e.key === 'ArrowRight' ? 1 : -1);
+    });
+  }
 
   const updateCartCount = (count) => document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count; });
 
@@ -147,7 +181,12 @@
   });
 
   /* Product: show colour photo */
-  const showMedia = (src) => { if (src && mainImg) { mainImg.removeAttribute('srcset'); mainImg.src = src; } };
+  const showMedia = (src) => {
+    if (!src || !mainImg) return;
+    const t = [...document.querySelectorAll('[data-thumb]')].find((x) => x.dataset.thumb === src);
+    if (t) { t.click(); return; }
+    mainImg.removeAttribute('srcset'); mainImg.src = src;
+  };
   document.querySelectorAll('[data-show-media]').forEach((el) => el.addEventListener('click', () => showMedia(el.dataset.showMedia)));
 
   /* Product: customise form */
