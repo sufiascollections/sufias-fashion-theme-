@@ -30,7 +30,7 @@
   }));
 
   /* Gallery thumbs */
-  const mainImg = document.querySelector('[data-gallery-main]');
+  const mainImg = document.querySelector('[data-gallery-main]') || document.querySelector('.gallery__main img');
   document.querySelectorAll('[data-thumb]').forEach((b) => b.addEventListener('click', () => {
     if (!mainImg) return;
     mainImg.removeAttribute('srcset');
