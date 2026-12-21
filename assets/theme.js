@@ -31,10 +31,15 @@
 
   /* Gallery thumbs */
   const mainImg = document.querySelector('[data-gallery-main]') || document.querySelector('.gallery__main img');
+  /* Phones get a photo that fits the screen instead of the full 1600px file */
+  const fitPhoto = (src) => {
+    const need = (mainImg ? mainImg.clientWidth : window.innerWidth) * Math.min(window.devicePixelRatio || 1, 2);
+    return src.replace(/([?&]width=)1600\b/, '$1' + (need <= 750 ? 750 : need <= 1000 ? 1000 : 1600));
+  };
   document.querySelectorAll('[data-thumb]').forEach((b) => b.addEventListener('click', () => {
     if (!mainImg) return;
     mainImg.removeAttribute('srcset');
-    mainImg.src = b.dataset.thumb;
+    mainImg.src = fitPhoto(b.dataset.thumb);
     document.querySelectorAll('[data-thumb]').forEach((x) => x.removeAttribute('aria-current'));
     b.setAttribute('aria-current', 'true');
     const cnt = document.querySelector('[data-gallery-count]');
@@ -185,7 +190,7 @@
     if (!src || !mainImg) return;
     const t = [...document.querySelectorAll('[data-thumb]')].find((x) => x.dataset.thumb === src);
     if (t) { t.click(); return; }
-    mainImg.removeAttribute('srcset'); mainImg.src = src;
+    mainImg.removeAttribute('srcset'); mainImg.src = fitPhoto(src);
   };
   document.querySelectorAll('[data-show-media]').forEach((el) => el.addEventListener('click', () => showMedia(el.dataset.showMedia)));
 
