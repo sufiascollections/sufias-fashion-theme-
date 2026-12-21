@@ -196,6 +196,7 @@
         "heading": "New designs this week",
         "collection": "new-arrivals",
         "extra_products": [
+          "red-embroidered-winter-cotton-3-piece-suit-d4796",
           "blue-embroidered-net-frock-3-piece-suit-d4813-net"
         ],
         "limit": 8,
@@ -334,6 +335,15 @@
     "outfits": {
       "type": "outfit-showcase",
       "blocks": {
+        "o7": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-hd-d4796-teal-blue.png",
+            "product": "red-embroidered-winter-cotton-3-piece-suit-d4796",
+            "name": "Teal blue suit D4796",
+            "fabric": "Winter cotton"
+          }
+        },
         "o1": {
           "type": "outfit",
           "settings": {
@@ -386,6 +396,7 @@
         }
       },
       "block_order": [
+        "o7",
         "o1",
         "o6",
         "o5",
