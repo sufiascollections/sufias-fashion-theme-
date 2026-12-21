@@ -101,19 +101,22 @@
 @keyframes hp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes hp-zoom{from{transform:scale(1.07)}to{transform:none}}
 @media (max-width:749px){
-  .hp{flex-direction:column;gap:4px;height:auto;min-height:0}
-  .hp__panel{flex:none;height:46px;transition:height .6s cubic-bezier(.22,.8,.24,1)}
-  .hp__panel.is-active{height:360px}
-  .hp__photo{width:38%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
-  .hp__panel.is-active .hp__photo{width:58%}
-  .hp__body{width:56%;padding:1rem .25rem 1rem 1.25rem}
-  .hp__name{font-size:1.45rem;max-width:9.2rem}
-  .hp__text{font-size:.92rem;line-height:1.4;max-width:9.2rem}
-  .hp__price small{display:block}
-  .hp__btn{padding:.7rem 1.1rem;font-size:.92rem}
-  .hp__tab{align-items:center;justify-content:flex-start;padding:0 1.25rem;font-size:.92rem}
-  .hp__tab span{writing-mode:horizontal-tb}
-  .hp__tab small{margin:0 0 0 .7rem}
+  .hp{gap:3px;height:480px;min-height:0}
+  .hp__panel.is-active{flex-grow:5.6}
+  .hp__tab{padding:1rem 0;font-size:.82rem;letter-spacing:.08em}
+  .hp__tab small{font-size:.6rem;letter-spacing:.06em;margin-top:.5rem}
+  .hp__panel.is-active .hp__photo{width:78%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 48%)}
+  .hp__body{width:100%;padding:1rem 0 1.1rem .9rem;justify-content:flex-end}
+  .hp__body p{margin:0 0 .35rem}
+  .hp__panel.is-active::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(0deg,var(--hp-bg) 34%,transparent);pointer-events:none}
+  .hp__body{z-index:1}
+  .hp__count{font-size:.72rem}
+  .hp__count span{width:20px}
+  .hp__fabric{font-size:.7rem;letter-spacing:.12em}
+  .hp__name{font-size:1.4rem;margin:0 0 .3rem}
+  .hp__text{display:none}
+  .hp__price{font-size:1.1rem}
+  .hp__btn{margin-top:.35rem;padding:.6rem 1rem;min-height:44px;font-size:.88rem;letter-spacing:.02em}
 }
 @media (prefers-reduced-motion:reduce){.hp__panel,.hp__body,.hp__body>*,.hp__photo,.hp__tab span,.hp__photo img{animation:none!important;transition:none!important}}
 </style>
