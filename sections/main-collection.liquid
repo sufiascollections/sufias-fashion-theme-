@@ -64,8 +64,12 @@
 
   {% render 'pagination-nav', paginate: paginate %}
 
-  {%- if collection.metafields.custom.seo_content != blank and current_page == 1 -%}
-    <div class="collection__seo rte">{{ collection.metafields.custom.seo_content | metafield_tag }}</div>
+  {%- if current_page == 1 -%}
+    {%- capture copy -%}
+      {%- if collection.metafields.custom.seo_content != blank -%}{{ collection.metafields.custom.seo_content | metafield_tag }}{%- else -%}{% render 'collection-copy', collection: collection %}{%- endif -%}
+    {%- endcapture -%}
+    {%- assign copy = copy | strip -%}
+    {%- if copy != blank -%}<div class="collection__seo rte">{{ copy }}</div>{%- endif -%}
   {%- endif -%}
 </section>
 
@@ -95,7 +99,7 @@
   "class": "section-main-collection",
   "settings": [
     { "type": "range", "id": "per_page", "label": "Designs per page", "min": 12, "max": 48, "step": 4, "default": 24 },
-    { "type": "paragraph", "content": "Long SEO copy goes in the collection metafield custom.seo_content (rich text). It shows below the grid on page 1 only." }
+    { "type": "paragraph", "content": "Long SEO copy goes in the collection metafield custom.seo_content (rich text). Empty = built-in text. It shows below the grid on page 1 only." }
   ]
 }
 {% endschema %}
