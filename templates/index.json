@@ -23,16 +23,96 @@
             "value": "12 pcs",
             "label": "minimum order"
           }
+        },
+        "p1": {
+          "type": "panel",
+          "settings": {
+            "product": "bottle-green-embroidered-winter-cotton-3-piece-suit-d4787",
+            "name": "Bottle green",
+            "fabric": "Winter cotton",
+            "text": "Embroidered winter cotton 3-piece suit. Six colours.",
+            "button": "Shop this design",
+            "color": "#cfe3d6",
+            "focus_x": 35
+          }
+        },
+        "p2": {
+          "type": "panel",
+          "settings": {
+            "product": "maroon-sheesha-silk-embroidered-3-piece-suit-d5038",
+            "name": "Maroon",
+            "fabric": "Sheesha silk",
+            "text": "Festive embroidered sheesha silk. Six colours.",
+            "button": "Shop this design",
+            "color": "#f3d3d7",
+            "focus_x": 30
+          }
+        },
+        "p3": {
+          "type": "panel",
+          "settings": {
+            "product": "mustard-floral-lawn-3-piece-suit",
+            "name": "Mustard floral",
+            "fabric": "Lawn",
+            "text": "Printed lawn 3-piece suit in sizes M and L.",
+            "button": "Shop this design",
+            "color": "#f7e9a8",
+            "focus_x": 45
+          }
+        },
+        "p4": {
+          "type": "panel",
+          "settings": {
+            "product": "mustard-embroidered-winter-cotton-3-piece-suit-d4752",
+            "name": "Mustard gold",
+            "fabric": "Winter cotton",
+            "text": "Tone on tone embroidery on warm winter cotton.",
+            "button": "Shop this design",
+            "color": "#f3dfbf",
+            "focus_x": 45
+          }
+        },
+        "p5": {
+          "type": "panel",
+          "settings": {
+            "product": "purple-silk-embroidered-3-piece-suit-d5034",
+            "name": "Royal purple",
+            "fabric": "Silk",
+            "text": "Embroidered silk 3-piece suit for weddings and Eid.",
+            "button": "Shop this design",
+            "color": "#dccfea",
+            "focus_x": 35
+          }
+        },
+        "p6": {
+          "type": "panel",
+          "settings": {
+            "product": "deep-olive-floral-printed-lawn-3-piece-suit",
+            "name": "Olive floral",
+            "fabric": "Lawn",
+            "text": "Printed lawn with an embroidered neckline.",
+            "button": "Shop this design",
+            "color": "#d5dcc0",
+            "focus_x": 50
+          }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s4"
+        "s4",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
       ],
       "settings": {
         "heading_tag": "h1",
-        "heading": "Wholesale embroidered 3-piece suits, direct from our Lahore factory"
+        "heading": "Wholesale embroidered 3-piece suits, direct from our Lahore factory",
+        "layout": "panels",
+        "autoplay_seconds": 4
       }
     },
     "trust": {
@@ -106,7 +186,8 @@
           "type": "collection",
           "settings": {
             "collection": "2-piece",
-            "label": "Maxi chiffon"
+            "label": "Maxi chiffon",
+            "image": "shopify://shop_images/maxi-chiffon-green-anarkali.jpg"
           }
         },
         "c3": {
@@ -283,11 +364,64 @@
         "heading": "Wholesale ladies suits manufacturer in Lahore",
         "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 12 pieces per order, paid in advance and shipped across Pakistan.</p>"
       }
+    },
+    "outfits": {
+      "type": "outfit-showcase",
+      "blocks": {
+        "o1": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-d4787-bottle-green.png",
+            "product": "bottle-green-embroidered-winter-cotton-3-piece-suit-d4787",
+            "name": "Bottle green suit D4787",
+            "fabric": "Winter cotton"
+          }
+        },
+        "o2": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-d4813-net-frock-blue.png",
+            "product": "blue-embroidered-net-frock-3-piece-suit-d4813-net",
+            "name": "Blue net frock D4813",
+            "fabric": "Net"
+          }
+        },
+        "o3": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-d4813-black-floral.png",
+            "product": "black-embroidered-winter-cotton-3-piece-suit-d4813",
+            "name": "Black floral suit D4813",
+            "fabric": "Winter cotton"
+          }
+        },
+        "o4": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-d4714-champagne-beige.png",
+            "product": "champagne-beige-embroidered-winter-cotton-3-piece-suit-d4714",
+            "name": "Champagne beige suit D4714",
+            "fabric": "Winter cotton"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ],
+      "settings": {
+        "heading": "Pick your look",
+        "text": "Tap a suit to see its price and order it.",
+        "autoplay_seconds": 3
+      }
     }
   },
   "order": [
     "hero",
     "trust",
+    "outfits",
     "cats",
     "tiers",
     "new",

@@ -1,0 +1,154 @@
+{%- if section.blocks.size > 0 -%}
+<section class="section os">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}<div class="section__head"><h2>{{ section.settings.heading }}</h2>{% if section.settings.text != blank %}<p class="section__sub">{{ section.settings.text }}</p>{% endif %}</div>{%- endif -%}
+    <div class="os__wrap" data-os data-autoplay="{{ section.settings.autoplay_seconds }}" role="region" aria-roledescription="carousel" aria-label="{{ section.settings.heading | default: 'Outfits' | escape }}">
+      <div class="os__stage" data-os-stage>
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- assign img = block.settings.image | default: p.featured_media.preview_image -%}
+          <button type="button" class="os__fig" data-os-fig aria-label="{{ block.settings.name | default: p.title | escape }}" {{ block.shopify_attributes }}>
+            {%- if img -%}{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '240, 360, 500, 700', sizes: '(min-width: 750px) 360px, 70vw', alt: '', draggable: 'false' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+      <div class="os__side">
+        <div class="os__cards">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign p = block.settings.product
+              assign name = block.settings.name | default: p.title
+              assign thumb = p.featured_media.preview_image | default: block.settings.image
+            -%}
+            <div class="os__card" data-os-card>
+              <div class="os__row">
+                {%- if thumb -%}{{ thumb | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 200', sizes: '76px', alt: '', class: 'os__thumb' }}{%- endif -%}
+                <div>
+                  {%- if block.settings.fabric != blank -%}<p class="os__fabric">{{ block.settings.fabric }}</p>{%- endif -%}
+                  <h3 class="os__name">{{ name }}</h3>
+                </div>
+              </div>
+              {%- if p != blank -%}
+                <p class="os__line"><span>Shirt, dupatta and trouser</span><strong>{{ p.price_min | money }}</strong></p>
+                {%- if p.available -%}
+                  <a class="os__btn" href="{{ p.url }}#order-grid">Order this suit <span aria-hidden="true">&rarr;</span></a>
+                {%- else -%}
+                  <p class="os__sold">{{ 'products.sold_out' | t }}</p>
+                  <a class="os__btn os__btn--ghost" href="{{ p.url }}">View design <span aria-hidden="true">&rarr;</span></a>
+                {%- endif -%}
+              {%- elsif settings.whatsapp != blank -%}
+                {%- capture msg -%}Assalam o Alaikum, please send the price of this suit: {{ name }}{%- endcapture -%}
+                <a class="os__btn" href="https://wa.me/{{ settings.whatsapp }}?text={{ msg | url_encode }}" target="_blank" rel="noopener">Ask price on WhatsApp</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="os__nav">
+          <button type="button" class="os__arrow" data-os-prev aria-label="Previous outfit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="os__count" data-os-count></span>
+          <button type="button" class="os__arrow" data-os-next aria-label="Next outfit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.os{background:linear-gradient(180deg,#fff,#f7f4f1);overflow:hidden}
+.os__wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;align-items:center}
+.os__stage{--os-h:500px;position:relative;height:calc(var(--os-h) + 20px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.os__stage::after{content:"";position:absolute;left:50%;bottom:0;width:260px;height:26px;margin-left:-130px;background:radial-gradient(ellipse,rgba(40,25,10,.2),transparent 70%)}
+.os__fig{position:absolute;left:50%;bottom:12px;height:var(--os-h);width:380px;margin-left:-190px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.22,.8,.24,1),opacity .9s,filter .9s;-webkit-tap-highlight-color:transparent}
+.os__fig img,.os__fig svg{width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.os__side{background:#eef5f3;border-radius:18px;padding:1.4rem}
+.os__cards{display:grid}
+.os__card{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px);display:flex;flex-direction:column}
+.os__card.is-active{visibility:visible;opacity:1;transform:none;transition:opacity .5s .2s,transform .5s .2s}
+.os__row{display:flex;gap:.9rem;align-items:center;margin-bottom:1rem}
+.os__thumb{width:76px;height:96px;object-fit:cover;object-position:50% 15%;border-radius:10px;flex:none}
+.os__fabric{margin:0 0 .2rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.os__name{margin:0;font-size:1.15rem;line-height:1.3}
+.os__line{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin:0 0 .9rem;font-size:.92rem}
+.os__line strong{font-size:1.2rem;white-space:nowrap}
+.os__sold{margin:0 0 .6rem;font-weight:700;color:var(--accent)}
+.os__btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;border-radius:12px;border:1.5px solid #1f1a1a;background:#1f1a1a;color:#fff;text-decoration:none;font-weight:600}
+.os__btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.os__btn--ghost{background:none;color:#1f1a1a}
+.os__nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}
+.os__arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.os__arrow:hover{color:var(--accent);border-color:var(--accent)}
+.os__count{min-width:3.4rem;text-align:center;font-size:.9rem}
+.os__fig:focus-visible,.os__arrow:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:989px){.os__wrap{grid-template-columns:minmax(0,1fr);gap:1rem}.os__side{width:100%;max-width:440px;margin:0 auto}}
+@media (max-width:749px){.os__stage{--os-h:400px}.os__fig{width:300px;margin-left:-150px}}
+@media (prefers-reduced-motion:reduce){.os__fig,.os__card{transition:none!important}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('[data-os]').forEach(function(root){
+    if(root.dataset.ready)return;root.dataset.ready='1';
+    var q=function(s){return [].slice.call(root.querySelectorAll(s));};
+    var figs=q('[data-os-fig]'),cards=q('[data-os-card]'),stage=root.querySelector('[data-os-stage]'),count=root.querySelector('[data-os-count]');
+    var n=figs.length,cur=0,timer=null,hover=false,seen=false;
+    var secs=parseFloat(root.dataset.autoplay)||0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function render(){
+      var half=stage.clientWidth/2,max=n>4&&half>280?2:1;
+      figs.forEach(function(f,i){
+        var o=(i-cur+n)%n;if(o>n/2)o-=n;
+        var a=Math.abs(o),s=o<0?-1:1,scale=a===0?1:a===1?.7:.52;
+        var x=a===0?0:s*(a===1?Math.min(half*.58,250):Math.min(half*.92,410));
+        f.style.transform='translateX('+x+'px) scale('+scale+')';
+        f.style.opacity=a>max?0:a===0?1:a===1?.5:.25;
+        f.style.filter=a===0?'none':'blur('+a+'px)';
+        f.style.zIndex=10-a;f.style.pointerEvents=a>max?'none':'';
+        f.tabIndex=a>max?-1:0;f.setAttribute('aria-current',a===0?'true':'false');
+      });
+      cards.forEach(function(c,i){c.classList.toggle('is-active',i===cur);});
+      count.textContent=(cur+1)+' / '+n;
+    }
+    function go(i){cur=(i+n)%n;render();}
+    function stop(){clearInterval(timer);timer=null;}
+    function start(){stop();if(secs>0&&!reduce&&!hover&&seen&&!document.hidden&&n>1)timer=setInterval(function(){go(cur+1);},secs*1000);}
+    root.querySelector('[data-os-prev]').addEventListener('click',function(){go(cur-1);start();});
+    root.querySelector('[data-os-next]').addEventListener('click',function(){go(cur+1);start();});
+    var sx=null,moved=false;
+    stage.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;});
+    window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35){moved=true;go(cur+(dx<0?1:-1));start();}});
+    stage.addEventListener('pointercancel',function(){sx=null;});
+    figs.forEach(function(f,i){f.addEventListener('click',function(){
+      if(moved){moved=false;return;}
+      if(i===cur){var a=cards[i].querySelector('a');if(a)a.click();}else{go(i);start();}
+    });});
+    root.addEventListener('mouseenter',function(){hover=true;stop();});
+    root.addEventListener('mouseleave',function(){hover=false;start();});
+    root.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hover=true;stop();}});
+    root.addEventListener('focusout',function(){hover=false;start();});
+    document.addEventListener('visibilitychange',start);
+    window.addEventListener('resize',render);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting;start();},{threshold:.2}).observe(root);
+    root.addEventListener('shopify:block:select',function(e){var i=figs.indexOf(e.target);if(i>-1){go(i);hover=true;stop();}});
+    render();
+  });
+})();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Outfit showcase",
+  "class": "section-outfits",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick your look" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "range", "id": "autoplay_seconds", "label": "Change every (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    { "type": "outfit", "name": "Outfit", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Cut-out photo (transparent PNG)" },
+      { "type": "product", "id": "product", "label": "Product", "info": "Empty = the button asks for the price on WhatsApp" },
+      { "type": "text", "id": "name", "label": "Name (empty = product title)" },
+      { "type": "text", "id": "fabric", "label": "Fabric" }
+    ] }
+  ],
+  "presets": [{ "name": "Outfit showcase", "blocks": [{ "type": "outfit" }, { "type": "outfit" }, { "type": "outfit" }] }]
+}
+{% endschema %}

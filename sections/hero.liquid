@@ -1,5 +1,46 @@
-<section class="hero{% if section.settings.image != blank %} hero--image{% endif %}">
-  {%- if section.settings.image != blank -%}
+{%- liquid
+  assign panels = section.blocks | where: 'type', 'panel'
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign is_panels = false
+  if section.settings.layout == 'panels' and panels.size > 0
+    assign is_panels = true
+  endif
+-%}
+{%- if is_panels -%}
+<div class="hp" data-hp data-autoplay="{{ section.settings.autoplay_seconds }}" role="group" aria-label="Featured designs">
+  {%- for block in panels -%}
+    {%- liquid
+      assign p = block.settings.product
+      assign img = block.settings.image | default: p.featured_media.preview_image
+      assign name = block.settings.name | default: p.title
+      assign loading = 'lazy'
+      assign priority = 'low'
+      if forloop.first
+        assign loading = 'eager'
+        assign priority = 'high'
+      endif
+    -%}
+    <div class="hp__panel{% if forloop.first %} is-active{% endif %}" data-hp-panel style="--hp-bg:{{ block.settings.color }};--hp-x:{{ block.settings.focus_x }}%" {{ block.shopify_attributes }}>
+      <div class="hp__photo">
+        {%- if img -%}{{ img | image_url: width: 1400 | image_tag: loading: loading, fetchpriority: priority, widths: '360, 540, 720, 1000, 1400', sizes: '(min-width: 990px) 45vw, 70vw', alt: name }}{%- endif -%}
+      </div>
+      <div class="hp__body" data-hp-body>
+        <p class="hp__count"><span aria-hidden="true"></span>{{ forloop.index | prepend: '0' }} / {{ panels.size | prepend: '0' }}</p>
+        {%- if block.settings.fabric != blank -%}<p class="hp__fabric">{{ block.settings.fabric }}</p>{%- endif -%}
+        <h2 class="hp__name">{{ name }}</h2>
+        {%- if block.settings.text != blank -%}<p class="hp__text">{{ block.settings.text }}</p>{%- endif -%}
+        {%- if p != blank -%}<p class="hp__price">{{ p.price_min | money }} <small>per suit</small></p>{%- endif -%}
+        <a class="hp__btn" href="{{ block.settings.link | default: p.url | default: routes.all_products_collection_url }}">{{ block.settings.button | default: 'Shop now' }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <button type="button" class="hp__tab" data-hp-tab aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+        <span>{{ name }}{% if block.settings.fabric != blank %}<small>{{ block.settings.fabric }}</small>{% endif %}</span>
+      </button>
+    </div>
+  {%- endfor -%}
+</div>
+{%- endif -%}
+<section class="hero{% if is_panels %} hero--under-panels{% elsif section.settings.image != blank %} hero--image{% endif %}">
+  {%- if section.settings.image != blank and is_panels == false -%}
     <div class="hero__media">
       {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', alt: section.settings.image.alt }}
     </div>
@@ -16,21 +57,90 @@
       {%- if section.settings.btn1_label != blank -%}<a class="btn" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
       {%- if section.settings.btn2_label != blank -%}<a class="btn btn--outline" href="{{ section.settings.btn2_link | default: '/pages/wholesale' }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
     </div>
-    {%- if section.blocks.size > 0 -%}
+    {%- if stats.size > 0 -%}
       <ul class="hero__stats">
-        {%- for block in section.blocks -%}
+        {%- for block in stats -%}
           <li {{ block.shopify_attributes }}><strong>{{ block.settings.value }}</strong><span>{{ block.settings.label }}</span></li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
   </div>
 </section>
+{%- if is_panels -%}
+<style>
+.hp{display:flex;height:min(600px,calc(100vh - 150px));min-height:460px;overflow:hidden;background:var(--bg)}
+.hp__panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--hp-bg);transition:flex-grow .8s cubic-bezier(.22,.8,.24,1)}
+.hp__panel.is-active{flex-grow:8}
+.hp__photo{position:absolute;right:0;bottom:0;width:100%;height:66%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}
+.hp__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp-x,50%) 20%}
+.hp__panel.is-active .hp__photo{width:56%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.hp__panel.is-active .hp__photo img{animation:hp-zoom 6s ease-out both}
+.hp__body{position:absolute;left:0;top:0;bottom:0;width:min(420px,46%);padding:2rem 1rem 2rem clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;visibility:hidden;opacity:0;color:#2a1e1a}
+.hp__panel.is-active .hp__body{visibility:visible;opacity:1;transition:opacity .5s .35s}
+.hp__panel.is-active .hp__body>*{animation:hp-rise .6s .3s both}
+.hp__body p{margin:0 0 .6rem}
+.hp__count{display:flex;align-items:center;gap:.7rem;font-size:.8rem;letter-spacing:.16em}
+.hp__count span{width:34px;height:1px;background:currentColor}
+.hp__fabric{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.hp__name{font-size:clamp(1.7rem,3.2vw,2.9rem);line-height:1.1;margin:0 0 .7rem;text-transform:uppercase;letter-spacing:.03em}
+.hp__price{font-size:1.25rem;font-weight:700}
+.hp__price small{font-size:.85rem;font-weight:400}
+.hp__btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:.5rem;padding:.8rem 1.6rem;min-height:46px;border-radius:999px;background:#1f1a1a;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.hp__btn:hover{background:var(--accent);color:#fff}
+.hp__tab{position:absolute;inset:0;width:100%;border:0;background:none;color:#2a1e1a;cursor:pointer;display:flex;justify-content:center;align-items:flex-start;padding:1.6rem 0;font-family:var(--font-heading);font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
+.hp__tab span{writing-mode:vertical-rl;white-space:nowrap}
+.hp__tab small{font-family:var(--font-body);font-size:.68rem;letter-spacing:.16em;margin-top:.8rem;opacity:.8}
+.hp__tab:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.hp__panel.is-active .hp__tab{visibility:hidden}
+.hero--under-panels{padding:2.25rem 0 2.5rem}
+@keyframes hp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hp-zoom{from{transform:scale(1.07)}to{transform:none}}
+@media (max-width:749px){
+  .hp{flex-direction:column;height:auto;min-height:0}
+  .hp__panel{flex:none;height:46px;transition:height .6s cubic-bezier(.22,.8,.24,1)}
+  .hp__panel.is-active{height:360px}
+  .hp__photo{width:38%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+  .hp__panel.is-active .hp__photo{width:62%}
+  .hp__body{width:56%;padding:1rem .25rem 1rem 1.25rem}
+  .hp__name{font-size:1.45rem}
+  .hp__text{font-size:.92rem;line-height:1.4}
+  .hp__btn{padding:.7rem 1.1rem;font-size:.92rem}
+  .hp__tab{align-items:center;justify-content:flex-start;padding:0 1.25rem;font-size:.92rem}
+  .hp__tab span{writing-mode:horizontal-tb}
+  .hp__tab small{margin:0 0 0 .7rem}
+}
+@media (prefers-reduced-motion:reduce){.hp__panel,.hp__body,.hp__body>*,.hp__photo img{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('[data-hp]').forEach(function(root){
+    if(root.dataset.ready)return;root.dataset.ready='1';
+    var panels=[].slice.call(root.querySelectorAll('[data-hp-panel]')),n=panels.length,cur=0,timer=null,hover=false,seen=true;
+    var secs=parseFloat(root.dataset.autoplay)||0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i){cur=(i+n)%n;panels.forEach(function(p,j){var on=j===cur;p.classList.toggle('is-active',on);p.querySelector('[data-hp-tab]').setAttribute('aria-expanded',on?'true':'false');});}
+    function stop(){clearInterval(timer);timer=null;}
+    function start(){stop();if(secs>0&&!reduce&&!hover&&seen&&!document.hidden&&n>1)timer=setInterval(function(){show(cur+1);},secs*1000);}
+    panels.forEach(function(p,i){p.querySelector('[data-hp-tab]').addEventListener('click',function(e){show(i);if(e.detail===0)p.querySelector('.hp__btn').focus();start();});});
+    root.addEventListener('mouseenter',function(){hover=true;stop();});
+    root.addEventListener('mouseleave',function(){hover=false;start();});
+    root.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hover=true;stop();}});
+    root.addEventListener('focusout',function(){hover=false;start();});
+    document.addEventListener('visibilitychange',start);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting;start();}).observe(root);
+    root.addEventListener('shopify:block:select',function(e){var i=panels.indexOf(e.target);if(i>-1){show(i);hover=true;stop();}});
+    start();
+  });
+})();
+</script>
+{%- endif -%}
 {% schema %}
 {
   "name": "Hero",
   "class": "section-hero",
-  "max_blocks": 4,
+  "max_blocks": 12,
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "classic", "options": [{ "value": "classic", "label": "Classic" }, { "value": "panels", "label": "Coloured design panels" }], "info": "Panels need Design panel blocks." },
+    { "type": "range", "id": "autoplay_seconds", "label": "Panels: change every (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 4 },
     { "type": "image_picker", "id": "image", "label": "Background image" },
     { "type": "text", "id": "eyebrow", "label": "Small text above heading", "default": "Manufacturer · Lahore · Since 2009" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Wholesale embroidered 3-piece suits, straight from our factory" },
@@ -45,6 +155,17 @@
     { "type": "stat", "name": "Stat", "settings": [
       { "type": "text", "id": "value", "label": "Value", "default": "17 yrs" },
       { "type": "text", "id": "label", "label": "Label", "default": "in ladies wear" }
+    ] },
+    { "type": "panel", "name": "Design panel", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "image_picker", "id": "image", "label": "Photo (empty = product photo)" },
+      { "type": "text", "id": "name", "label": "Name", "info": "Keep it short, e.g. Bottle green" },
+      { "type": "text", "id": "fabric", "label": "Fabric" },
+      { "type": "text", "id": "text", "label": "Short text" },
+      { "type": "text", "id": "button", "label": "Button label", "default": "Shop now" },
+      { "type": "url", "id": "link", "label": "Button link (empty = product page)" },
+      { "type": "color", "id": "color", "label": "Panel colour", "default": "#f3d5d8" },
+      { "type": "range", "id": "focus_x", "label": "Photo focus, left to right", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 }
     ] }
   ],
   "presets": [{ "name": "Hero", "blocks": [{ "type": "stat" }] }]
