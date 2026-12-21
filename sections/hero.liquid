@@ -15,14 +15,17 @@
       assign name = block.settings.name | default: p.title
       assign loading = 'lazy'
       assign priority = 'low'
+      assign full_sizes = '(min-width: 750px) 41vw, 320px'
+      assign sizes = '(min-width: 750px) 240px, 192px'
       if forloop.first
         assign loading = 'eager'
         assign priority = 'high'
+        assign sizes = full_sizes
       endif
     -%}
     <div class="hp__panel{% if forloop.first %} is-active{% else %} is-after{% endif %}" data-hp-panel style="--i:{{ forloop.index0 }};--hp-bg:{{ block.settings.color }};--hp-x:{{ block.settings.focus_x }}%" {{ block.shopify_attributes }}>
-      <div class="hp__photo">
-        {%- if img -%}{{ img | image_url: width: 1400 | image_tag: loading: loading, fetchpriority: priority, widths: '240, 360, 440, 560, 720, 1000, 1400', sizes: '(min-width: 750px) 41vw, 320px', alt: name }}{%- endif -%}
+      <div class="hp__photo" data-hp-sizes="{{ full_sizes }}">
+        {%- if img -%}{{ img | image_url: width: 1400 | image_tag: loading: loading, fetchpriority: priority, widths: '240, 360, 440, 560, 720, 1000, 1400', sizes: sizes, alt: name }}{%- endif -%}
       </div>
       <div class="hp__body" data-hp-body>
         <p class="hp__count"><span aria-hidden="true"></span>{{ forloop.index | prepend: '0' }} / {{ panels.size | prepend: '0' }}</p>
@@ -126,7 +129,9 @@
     if(root.dataset.ready)return;root.dataset.ready='1';
     var panels=[].slice.call(root.querySelectorAll('[data-hp-panel]')),n=panels.length,cur=0,timer=null,hover=false,seen=true;
     var secs=parseFloat(root.dataset.autoplay)||0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,loaded=document.readyState==='complete';
-    function show(i){var old=cur;cur=(i+n)%n;if(old===cur)return;panels.forEach(function(p,j){var on=j===cur;p.classList.toggle('was-active',j===old);if(on)p.classList.add('is-live');p.classList.toggle('is-active',on);p.classList.toggle('is-after',j>cur);p.querySelector('[data-hp-tab]').setAttribute('aria-expanded',on?'true':'false');});}
+    /* Closed panels start with a small photo; the full one is fetched just before the panel opens */
+    function full(i){var ph=panels[(i+n)%n].querySelector('[data-hp-sizes]'),im=ph&&ph.querySelector('img');if(im&&im.sizes!==ph.dataset.hpSizes)im.sizes=ph.dataset.hpSizes;}
+    function show(i){var old=cur;cur=(i+n)%n;if(old===cur)return;full(cur);full(cur+1);panels.forEach(function(p,j){var on=j===cur;p.classList.toggle('was-active',j===old);if(on)p.classList.add('is-live');p.classList.toggle('is-active',on);p.classList.toggle('is-after',j>cur);p.querySelector('[data-hp-tab]').setAttribute('aria-expanded',on?'true':'false');});}
     function stop(){clearInterval(timer);timer=null;}
     function start(){stop();if(secs>0&&!reduce&&loaded&&!hover&&seen&&!document.hidden&&n>1)timer=setInterval(function(){show(cur+1);},secs*1000);}
     panels.forEach(function(p,i){p.querySelector('[data-hp-tab]').addEventListener('click',function(e){show(i);if(e.detail===0)p.querySelector('.hp__btn').focus();start();});});
@@ -137,7 +142,7 @@
     document.addEventListener('visibilitychange',start);
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting;start();}).observe(root);
     root.addEventListener('shopify:block:select',function(e){var i=panels.indexOf(e.target);if(i>-1){show(i);hover=true;stop();}});
-    if(!loaded)window.addEventListener('load',function(){loaded=true;start();});
+    if(!loaded)window.addEventListener('load',function(){loaded=true;full(1);start();});else full(1);
     start();
   });
 })();
