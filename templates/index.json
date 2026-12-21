@@ -363,7 +363,7 @@
         "o1": {
           "type": "outfit",
           "settings": {
-            "image": "shopify://shop_images/outfit-d4787-bottle-green.png",
+            "image": "shopify://shop_images/outfit-hd-d4787-bottle-green.png",
             "product": "bottle-green-embroidered-winter-cotton-3-piece-suit-d4787",
             "name": "Bottle green suit D4787",
             "fabric": "Winter cotton"
@@ -381,7 +381,7 @@
         "o3": {
           "type": "outfit",
           "settings": {
-            "image": "shopify://shop_images/outfit-d4813-black-floral.png",
+            "image": "shopify://shop_images/outfit-hd-d4813-black-floral.png",
             "product": "black-embroidered-winter-cotton-3-piece-suit-d4813",
             "name": "Black floral suit D4813",
             "fabric": "Winter cotton"
@@ -390,17 +390,33 @@
         "o4": {
           "type": "outfit",
           "settings": {
-            "image": "shopify://shop_images/outfit-d4714-champagne-beige.png",
+            "image": "shopify://shop_images/outfit-hd-d4714-champagne-beige.png",
             "product": "champagne-beige-embroidered-winter-cotton-3-piece-suit-d4714",
             "name": "Champagne beige suit D4714",
             "fabric": "Winter cotton"
+          }
+        },
+        "o5": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-hd-navy-white-embroidered.png",
+            "name": "Navy blue suit with white embroidery"
+          }
+        },
+        "o6": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-hd-black-gold-medallion.png",
+            "name": "Black suit with gold embroidery"
           }
         }
       },
       "block_order": [
         "o1",
-        "o2",
+        "o6",
+        "o5",
         "o3",
+        "o2",
         "o4"
       ],
       "settings": {
