@@ -93,6 +93,11 @@
 .hp__tab:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
 .hp__panel.is-active .hp__tab{visibility:hidden}
 .hero--under-panels{padding:2.25rem 0 2.5rem}
+.hp .hp__panel.was-active .hp__photo{animation:hp-in-a .55s .4s both}
+.hp .hp__panel.is-live.is-active .hp__photo{animation:hp-in-b .6s .3s both}
+.hp .hp__panel.was-active .hp__tab span{animation:hp-in-a .5s .5s both}
+@keyframes hp-in-a{from{opacity:0}to{opacity:1}}
+@keyframes hp-in-b{from{opacity:0}to{opacity:1}}
 @keyframes hp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes hp-zoom{from{transform:scale(1.07)}to{transform:none}}
 @media (max-width:749px){
@@ -109,7 +114,7 @@
   .hp__tab span{writing-mode:horizontal-tb}
   .hp__tab small{margin:0 0 0 .7rem}
 }
-@media (prefers-reduced-motion:reduce){.hp__panel,.hp__body,.hp__body>*,.hp__photo img{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hp__panel,.hp__body,.hp__body>*,.hp__photo,.hp__tab span,.hp__photo img{animation:none!important;transition:none!important}}
 </style>
 <script>
 (function(){
@@ -117,7 +122,7 @@
     if(root.dataset.ready)return;root.dataset.ready='1';
     var panels=[].slice.call(root.querySelectorAll('[data-hp-panel]')),n=panels.length,cur=0,timer=null,hover=false,seen=true;
     var secs=parseFloat(root.dataset.autoplay)||0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function show(i){cur=(i+n)%n;panels.forEach(function(p,j){var on=j===cur;p.classList.toggle('is-active',on);p.querySelector('[data-hp-tab]').setAttribute('aria-expanded',on?'true':'false');});}
+    function show(i){var old=cur;cur=(i+n)%n;if(old===cur)return;panels.forEach(function(p,j){var on=j===cur;p.classList.toggle('was-active',j===old);if(on)p.classList.add('is-live');p.classList.toggle('is-active',on);p.querySelector('[data-hp-tab]').setAttribute('aria-expanded',on?'true':'false');});}
     function stop(){clearInterval(timer);timer=null;}
     function start(){stop();if(secs>0&&!reduce&&!hover&&seen&&!document.hidden&&n>1)timer=setInterval(function(){show(cur+1);},secs*1000);}
     panels.forEach(function(p,i){p.querySelector('[data-hp-tab]').addEventListener('click',function(e){show(i);if(e.detail===0)p.querySelector('.hp__btn').focus();start();});});

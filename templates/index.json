@@ -179,14 +179,7 @@
           "type": "collection",
           "settings": {
             "collection": "shafoon",
-            "label": "Shafoon"
-          }
-        },
-        "c8": {
-          "type": "collection",
-          "settings": {
-            "collection": "2-piece",
-            "label": "Maxi chiffon",
+            "label": "Shafoon",
             "image": "shopify://shop_images/maxi-chiffon-green-anarkali.jpg"
           }
         },
@@ -210,7 +203,6 @@
         "c1",
         "c2",
         "c7",
-        "c8",
         "c3",
         "c4"
       ],
