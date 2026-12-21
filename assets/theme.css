@@ -27,6 +27,7 @@ table{border-collapse:collapse;width:100%}
 .text-gold{color:var(--gold)}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--gold);margin-bottom:.6rem;font-weight:600}
 .section{padding:3.5rem 0}
+.section.container{padding-left:1.25rem;padding-right:1.25rem}
 .section__head{margin-bottom:1.75rem;text-align:center}
 .section__head--row{display:flex;justify-content:space-between;align-items:baseline;text-align:left;gap:1rem}
 .section__sub{color:var(--muted);max-width:640px;margin:0 auto}
