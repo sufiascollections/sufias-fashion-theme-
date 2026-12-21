@@ -95,13 +95,6 @@
             "label": "Sheesha silk"
           }
         },
-        "c5": {
-          "type": "collection",
-          "settings": {
-            "collection": "party-wear",
-            "label": "Party wear"
-          }
-        },
         "c7": {
           "type": "collection",
           "settings": {
@@ -135,7 +128,6 @@
       "block_order": [
         "c1",
         "c2",
-        "c5",
         "c7",
         "c8",
         "c3",

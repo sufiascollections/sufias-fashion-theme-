@@ -3,7 +3,7 @@
   <h1>{{ 'collection.all_title' | t }}</h1>
   <div class="grid grid--cats">
     {%- for c in collections -%}
-      {%- if c.handle != 'frontpage' and c.products_count > 0 -%}
+      {%- if c.handle != 'frontpage' and c.handle != 'party-wear' and c.products_count > 0 -%}
       <a class="cat" href="{{ c.url }}">
         {%- assign img = c.image | default: c.products.first.featured_media.preview_image -%}
         {%- if img -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 750px) 25vw, 50vw', alt: c.title }}{%- endif -%}
