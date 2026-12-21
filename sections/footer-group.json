@@ -5,13 +5,45 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "buy": { "type": "menu", "settings": { "heading": "Buy wholesale", "menu": "footer-buy" } },
-        "learn": { "type": "menu", "settings": { "heading": "Wholesale guides", "menu": "footer-learn" } },
-        "company": { "type": "menu", "settings": { "heading": "Company", "menu": "footer" } }
+        "fabric": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop by fabric",
+            "menu": "footer-fabric"
+          }
+        },
+        "buy": {
+          "type": "menu",
+          "settings": {
+            "heading": "Buy wholesale",
+            "menu": "footer-buy"
+          }
+        },
+        "learn": {
+          "type": "menu",
+          "settings": {
+            "heading": "Wholesale guides",
+            "menu": "footer-learn"
+          }
+        },
+        "company": {
+          "type": "menu",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer"
+          }
+        }
       },
-      "block_order": ["buy", "learn", "company"],
+      "block_order": [
+        "fabric",
+        "buy",
+        "learn",
+        "company"
+      ],
       "settings": {}
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

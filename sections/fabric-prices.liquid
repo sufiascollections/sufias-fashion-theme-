@@ -1,0 +1,38 @@
+{%- comment -%} Live wholesale price list by fabric. Prices are read from in-stock products, so they never go out of date. {%- endcomment -%}
+{%- assign handles = 'winter-collection,silk-collection,shafoon,lawn-3-piece,party-wear,abaya-collections' | split: ',' -%}
+{%- assign names = 'Winter cotton 3 piece suits,Silk and sheesha silk 3 piece suits,Chiffon (shafoon) 3 piece suits,Lawn 3 piece suits,Party wear suits,Abayas' | split: ',' -%}
+<section class="section fabric-prices">
+  <div class="container container--narrow rte">
+    <h2>{{ section.settings.heading }}</h2>
+    <table>
+      <thead><tr><th scope="col">Fabric</th><th scope="col">Price per piece</th><th scope="col">Price at {{ settings.tier4_qty }}+ pieces</th></tr></thead>
+      <tbody>
+        {%- for h in handles -%}
+          {%- assign live = collections[h].products | where: 'available' | sort: 'price' -%}
+          {%- if live.size > 0 -%}
+            {%- assign low = live.first.price -%}
+            {%- assign high = live.last.price -%}
+            {%- assign best = 100 | minus: settings.tier4_pct | times: low | divided_by: 100 -%}
+            <tr>
+              <td><a href="{{ collections[h].url }}">{{ names[forloop.index0] }}</a></td>
+              <td>{{ low | money_without_trailing_zeros }}{% if high > low %} to {{ high | money_without_trailing_zeros }}{% endif %}</td>
+              <td>from {{ best | money_without_trailing_zeros }}</td>
+            </tr>
+          {%- endif -%}
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p class="small text-muted">{{ section.settings.note }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Price list by fabric",
+  "class": "section-fabric-prices",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wholesale price list by fabric" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Live prices of designs in stock today. Minimum 12 pieces per order, any mix of designs." }
+  ],
+  "presets": [{ "name": "Price list by fabric" }]
+}
+{% endschema %}

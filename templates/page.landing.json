@@ -1,10 +1,54 @@
 {
   "sections": {
-    "head": { "type": "page-hero", "settings": { "btn_label": "Shop wholesale", "btn_link": "/collections/all" } },
-    "tiers": { "type": "tier-pricing", "settings": {} },
-    "products": { "type": "featured-collection", "settings": { "collection": "hot-collections" } },
-    "faq": { "type": "faq", "blocks": { "q1": { "type": "qa", "settings": {} } }, "block_order": ["q1"] },
-    "cta": { "type": "cta-banner", "settings": {} }
+    "head": {
+      "type": "page-hero",
+      "settings": {
+        "btn_label": "Shop wholesale",
+        "btn_link": "/collections/all"
+      }
+    },
+    "tiers": {
+      "type": "tier-pricing",
+      "settings": {}
+    },
+    "products": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "hot-collections"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "q1"
+      ]
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {}
+    },
+    "prices": {
+      "type": "fabric-prices",
+      "settings": {}
+    },
+    "content": {
+      "type": "page-seo-content",
+      "settings": {}
+    }
   },
-  "order": ["head", "tiers", "products", "faq", "cta"]
+  "order": [
+    "head",
+    "prices",
+    "products",
+    "content",
+    "tiers",
+    "faq",
+    "cta"
+  ]
 }

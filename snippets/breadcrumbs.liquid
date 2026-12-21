@@ -9,6 +9,12 @@
         assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: collection.url
       elsif product.collections.size > 0
         assign c = product.collections.first
+        for pc in product.collections
+          unless pc.handle == 'new-arrivals' or pc.handle == 'hot-collections' or pc.handle == '3-piece' or pc.handle == '2-piece'
+            assign c = pc
+            break
+          endunless
+        endfor
         assign crumbs_names = crumbs_names | append: '|||' | append: c.title
         assign crumbs_urls = crumbs_urls | append: '|||' | append: shop.url | append: c.url
       endif

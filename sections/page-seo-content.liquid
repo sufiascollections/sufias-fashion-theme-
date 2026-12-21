@@ -1,0 +1,28 @@
+{%- comment -%} Long page copy: page metafield custom.seo_content (rich text) if set, else the built-in copy in snippets/landing-copy.liquid. {%- endcomment -%}
+{%- liquid
+  if page.metafields.custom.seo_content != blank
+    assign copy = page.metafields.custom.seo_content | metafield_tag
+  else
+    capture copy
+      render 'landing-copy', page: page
+    endcapture
+  endif
+  assign copy = copy | strip
+-%}
+{%- if copy != blank -%}
+<section class="section">
+  <div class="container container--narrow rte">
+    {{ copy }}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Page long text",
+  "class": "section-page-seo-content",
+  "settings": [
+    { "type": "paragraph", "content": "To change the text, fill the page metafield custom.seo_content (rich text). Empty = built-in text." }
+  ],
+  "presets": [{ "name": "Page long text" }]
+}
+{% endschema %}

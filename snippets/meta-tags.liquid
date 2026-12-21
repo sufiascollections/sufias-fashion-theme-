@@ -16,13 +16,17 @@
     assign seo_title = brand_name
   endif
 
-  assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 160
+  assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 300
   if request.page_type == 'collection' and collection.handle == 'all'
     assign seo_title = 'All Wholesale Ladies Suits & Abayas | Sufias Fashion'
     if current_page != 1
       assign seo_title = seo_title | append: ' – Page ' | append: current_page
     endif
     assign seo_description = 'Every Sufias wholesale design in one place: embroidered winter cotton, silk and chiffon 3 piece suits and abayas from Lahore. Minimum 12 pieces per order.'
+  endif
+  if request.page_type == 'list-collections'
+    assign seo_title = 'Wholesale Suit Collections by Fabric | Sufias Fashion'
+    assign seo_description = 'Browse Sufias wholesale collections by fabric: winter cotton, sheesha silk, chiffon, lawn, party wear and abayas. Made in Lahore, minimum 12 pieces per order.'
   endif
   assign noindex = false
   if request.page_type == 'search' or request.page_type == 'cart' or request.page_type contains 'customers/' or request.page_type == 'password'
@@ -31,7 +35,7 @@
   if request.page_type == 'collection' and collection.products_count == 0
     assign noindex = true
   endif
-  if request.page_type == 'collection' and current_tags
+  if current_tags
     assign noindex = true
   endif
   if request.path contains '/collections/vendors' or request.path contains '/collections/types'
@@ -55,9 +59,9 @@
       endif
   endcase
 -%}
-<title>{{ seo_title | escape }}</title>
+<title>{{ seo_title | escape_once }}</title>
 {%- if seo_description != blank %}
-<meta name="description" content="{{ seo_description | escape }}">
+<meta name="description" content="{{ seo_description | escape_once }}">
 {%- endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 {%- if noindex %}
@@ -69,21 +73,21 @@
 {%- if paginate.next %}<link rel="next" href="{{ shop.url }}{{ paginate.next.url }}">{% endif %}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:title" content="{{ page_title | escape_once }}">
 <meta property="og:type" content="{{ og_type }}">
-<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:description" content="{{ seo_description | escape_once }}">
 <meta property="og:locale" content="en_PK">
 {%- if og_image != blank %}
 <meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
 <meta property="og:image:secure_url" content="https:{{ og_image | image_url: width: 1200 }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="{{ 1200 | divided_by: og_image.aspect_ratio | round }}">
-<meta property="og:image:alt" content="{{ og_image.alt | default: page_title | escape }}">
+<meta property="og:image:alt" content="{{ og_image.alt | default: page_title | escape_once }}">
 {%- endif %}
 {%- if request.page_type == 'product' %}
 <meta property="product:price:amount" content="{{ product.price | money_without_currency | strip_html | remove: ',' }}">
 <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape }}">
-<meta name="twitter:description" content="{{ seo_description | escape }}">
+<meta name="twitter:title" content="{{ page_title | escape_once }}">
+<meta name="twitter:description" content="{{ seo_description | escape_once }}">
