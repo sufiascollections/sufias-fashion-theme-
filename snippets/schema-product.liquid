@@ -6,6 +6,9 @@
       assign code = tag
     endif
   endfor
+  capture product_text
+    render 'product-text', product: product
+  endcapture
   assign price_valid = 'now' | date: '%s' | plus: 31536000 | date: '%Y-12-31'
 -%}
 <script type="application/ld+json">
@@ -15,7 +18,7 @@
   "@id": {{ canonical_url | append: '#product' | json }},
   "name": {{ product.title | json }},
   "url": {{ canonical_url | json }},
-  "description": {{ product.description | strip_html | strip_newlines | truncate: 5000 | json }},
+  "description": {{ product_text | replace: '</li>', '. ' | replace: '</p>', ' ' | strip_html | strip_newlines | strip | truncate: 5000 | json }},
   "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
   {%- if code != '' %}"productGroupID": {{ code | json }},{% else %}"productGroupID": {{ product.id | json }},{% endif %}
   {%- if product.type != blank %}"category": {{ product.type | json }},{% endif %}

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Product description without the repeated "Wholesale sourcing in Pakistan" opening
+  paragraph. That paragraph sat on almost every product, so pages looked alike to Google.
+{%- endcomment -%}
+{%- liquid
+  assign text = product.description
+  assign first = text | split: '</p>' | first
+  if first contains 'Wholesale sourcing in Pakistan'
+    assign first = first | append: '</p>'
+    assign text = text | remove_first: first
+  endif
+  echo text
+-%}

@@ -293,7 +293,7 @@
     <div class="product__tabs">
       <details open>
         <summary>{{ 'products.details' | t }} {% render 'icon', name: 'chevron' %}</summary>
-        <div class="rte">{{ product.description }}</div>
+        <div class="rte">{% render 'product-text', product: product %}</div>
       </details>
       <details>
         <summary>{{ 'products.size_guide' | t }} {% render 'icon', name: 'chevron' %}</summary>
