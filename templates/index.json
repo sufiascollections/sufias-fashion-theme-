@@ -196,6 +196,7 @@
         "heading": "New designs this week",
         "collection": "new-arrivals",
         "extra_products": [
+          "embroidered-winter-cotton-3-piece-suit-d4788",
           "red-embroidered-winter-cotton-3-piece-suit-d4796",
           "blue-embroidered-net-frock-3-piece-suit-d4813-net"
         ],
@@ -335,6 +336,15 @@
     "outfits": {
       "type": "outfit-showcase",
       "blocks": {
+        "o8": {
+          "type": "outfit",
+          "settings": {
+            "image": "shopify://shop_images/outfit-hd-d4788-pink.png",
+            "product": "embroidered-winter-cotton-3-piece-suit-d4788",
+            "name": "Pink suit D4788",
+            "fabric": "Winter cotton"
+          }
+        },
         "o7": {
           "type": "outfit",
           "settings": {
@@ -396,6 +406,7 @@
         }
       },
       "block_order": [
+        "o8",
         "o7",
         "o1",
         "o6",
