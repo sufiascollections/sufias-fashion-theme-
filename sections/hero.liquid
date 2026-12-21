@@ -71,7 +71,7 @@
 .hp{display:flex;gap:6px;height:min(600px,calc(100vh - 150px));min-height:460px;overflow:hidden;background:var(--bg)}
 .hp__panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--hp-bg);transition:flex-grow .8s cubic-bezier(.22,.8,.24,1)}
 .hp__panel.is-active{flex-grow:8}
-.hp__photo{position:absolute;right:0;bottom:0;width:100%;height:66%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}
+.hp__photo{position:absolute;right:0;bottom:0;width:100%;height:60%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}
 .hp__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp-x,50%) 20%}
 .hp__panel.is-active .hp__photo{width:56%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
 .hp__panel.is-active .hp__photo img{animation:hp-zoom 6s ease-out both}
@@ -89,7 +89,7 @@
 .hp__btn:hover{background:var(--accent);color:#fff}
 .hp__tab{position:absolute;inset:0;width:100%;border:0;background:none;color:#2a1e1a;cursor:pointer;display:flex;justify-content:center;align-items:flex-start;padding:1.6rem 0;font-family:var(--font-heading);font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
 .hp__tab span{writing-mode:vertical-rl;white-space:nowrap}
-.hp__tab small{font-family:var(--font-body);font-size:.68rem;letter-spacing:.16em;margin-top:.8rem;opacity:.8}
+.hp__tab small{font-family:var(--font-body);font-size:.66rem;letter-spacing:.1em;margin-top:.7rem;opacity:.85}
 .hp__tab:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
 .hp__panel.is-active .hp__tab{visibility:hidden}
 .hero--under-panels{padding:2.25rem 0 2.5rem}
@@ -107,7 +107,7 @@
   .hp__photo{width:38%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
   .hp__panel.is-active .hp__photo{width:58%}
   .hp__body{width:56%;padding:1rem .25rem 1rem 1.25rem}
-  .hp__name{font-size:1.45rem}
+  .hp__name{font-size:1.45rem;max-width:9.2rem}
   .hp__text{font-size:.92rem;line-height:1.4;max-width:9.2rem}
   .hp__price small{display:block}
   .hp__btn{padding:.7rem 1.1rem;font-size:.92rem}
