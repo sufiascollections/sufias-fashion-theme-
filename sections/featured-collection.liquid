@@ -17,14 +17,21 @@
     {%- endif -%}
       {%- assign extra = section.settings.extra_products -%}
       {%- assign extra_count = extra.count | default: 0 -%}
+      {%- assign extra_ids = '|' -%}
       {%- for p in extra -%}
+        {%- assign extra_ids = extra_ids | append: p.id | append: '|' -%}
         {%- if is_slider -%}<div class="pslider__slide">{%- endif -%}
         {% render 'product-card', card_product: p, lazy_load: 'lazy' %}
         {%- if is_slider -%}</div>{%- endif -%}
       {%- endfor -%}
       {%- assign coll_limit = section.settings.limit | minus: extra_count -%}
       {%- if c != blank and c.products_count > 0 and coll_limit > 0 -%}
-        {%- for p in c.products limit: coll_limit -%}
+        {%- assign shown = 0 -%}
+        {%- for p in c.products -%}
+          {%- assign id_key = '|' | append: p.id | append: '|' -%}
+          {%- if extra_ids contains id_key -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= coll_limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
           {%- if is_slider -%}<div class="pslider__slide">{%- endif -%}
           {% render 'product-card', card_product: p, lazy_load: 'lazy' %}
           {%- if is_slider -%}</div>{%- endif -%}
