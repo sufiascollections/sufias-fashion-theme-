@@ -138,7 +138,7 @@
   endfor
 -%}
 <h2>Questions from wholesale buyers</h2>
-{%- if lo > 0 -%}
+{%- if lo > 0 and collection.products_count <= 50 -%}
 <h3>What is the wholesale price of a {{ item }}?</h3>
 <p>{% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece for designs in stock today. Orders of 24, 60 and 150 pieces cost less: see the <a href="/pages/wholesale">wholesale price list</a>.</p>
 {%- endif -%}
