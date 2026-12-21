@@ -1,0 +1,45 @@
+{%- comment -%} Questions per landing page, as "question::answer" pairs split by "||". Prices are live from in-stock suits. {%- endcomment -%}
+{%- liquid
+  assign lo = 0
+  assign hi = 0
+  for p in collections['3-piece'].products limit: 50
+    if p.available
+      if lo == 0 or p.price_min < lo
+        assign lo = p.price_min
+      endif
+      if p.price_max > hi
+        assign hi = p.price_max
+      endif
+    endif
+  endfor
+  assign lo_txt = lo | money_without_trailing_zeros
+  assign hi_txt = hi | money_without_trailing_zeros
+-%}
+{%- capture price_line -%}At Sufias Fashion, 3 piece ladies suits in stock today cost {{ lo_txt }} to {{ hi_txt }} per piece at wholesale. The price goes down by {{ settings.tier2_pct }}% from {{ settings.tier2_qty }} pieces, {{ settings.tier3_pct }}% from {{ settings.tier3_qty }} pieces and {{ settings.tier4_pct }}% from {{ settings.tier4_qty }} pieces in one order.{%- endcapture -%}
+{%- case page.handle -%}
+{%- when '3-piece-wholesale-suits-pakistan' -%}
+What is the wholesale price of a 3 piece suit in Pakistan?::{{ price_line }} Fabric and embroidery change the price most.
+||Where can I buy 3 piece suits wholesale online in Pakistan?::You can order from the maker on sufias.com. Sufias Fashion embroiders its suits in Kot Lakhpat, Lahore, shows the wholesale price on every design and sends orders to all cities by PostEx. The minimum is {{ settings.moq_order }} pieces, and you can mix designs and colours.
+||Do I have to buy a full bundle of one design?::No. Many wholesalers sell a fixed bundle of 6, 10 or 20 suits. At Sufias Fashion you choose any designs and colours, as long as the order has {{ settings.moq_order }} pieces in total.
+||What is included in a ladies 3 piece suit?::A shirt, a trouser and a dupatta. In our suits the shirt is embroidered or printed, and the dupatta matches the design.
+{%- when 'wholesale-ladies-suits-lahore' -%}
+Where can I buy wholesale ladies suits in Lahore?::You have two main choices. The cloth markets of the Walled City, such as Azam Cloth Market, have many sellers in one place. Or you can buy from a manufacturer: Sufias Fashion in Kot Lakhpat makes embroidered 3 piece suits and sells from {{ settings.moq_order }} pieces, online or at the workshop.
+||What is the price of wholesale ladies suits in Lahore?::{{ price_line }}
+||How do I choose a good wholesale ladies suits dealer in Lahore?::Check four things: a real address you can visit, prices shown before you order, clear photos with a design code, and a written return policy. Start with a small mixed order and look at the fabric and embroidery before you buy more.
+||Can I order wholesale suits online and get delivery in Lahore?::Yes. Choose the designs on sufias.com and pay online. Delivery is free on Lahore addresses with a 54xxx postal code.
+||When is the Sufias Fashion workshop open?::Monday to Saturday, 10 AM to 8 PM, at Plot 500, Pindi Stop, Maulana Shaukat Ali Road, Kot Lakhpat. Please message on WhatsApp before you visit.
+{%- when 'wholesale-ladies-suits-karachi' -%}
+Where can I buy wholesale ladies suits in Karachi?::Shops in Karachi can order from local markets, or online from a Lahore manufacturer. Sufias Fashion sends embroidered 3 piece suits and abayas from Lahore to Karachi by PostEx, from {{ settings.moq_order }} pieces in mixed designs.
+||What is the wholesale price of ladies suits in Karachi?::{{ price_line }} Delivery to Karachi is added by weight and shown at checkout.
+||How long does delivery to Karachi take?::Ready stock leaves Lahore in 24 to 48 hours, and PostEx usually needs 3 to 5 working days after that.
+||Can I buy lawn suits wholesale for Karachi?::Yes. Our lawn 3 piece suits, printed and embroidered, are on the lawn suits page with live wholesale prices.
+{%- when 'wholesale-ladies-suits-rawalpindi-islamabad' -%}
+Where can I buy wholesale ladies suits in Rawalpindi and Islamabad?::You can order online from a Lahore manufacturer. Sufias Fashion sends embroidered 3 piece suits and abayas to Rawalpindi and Islamabad by PostEx, from {{ settings.moq_order }} pieces in mixed designs.
+||What is the wholesale price of ladies suits in Rawalpindi?::{{ price_line }} Delivery is added by weight and shown at checkout.
+||How long does delivery to Rawalpindi and Islamabad take?::Ready stock leaves Lahore in 24 to 48 hours, and PostEx usually needs 3 to 5 working days after that.
+{%- when 'wholesale-embroidered-suits-pakistan' -%}
+Who makes embroidered suits wholesale in Pakistan?::Sufias Fashion is one of the makers. We run our own 24-head embroidery machine in Kot Lakhpat, Lahore, and sell embroidered 3 piece suits to boutiques and resellers from {{ settings.moq_order }} pieces.
+||What is the wholesale price of an embroidered suit?::{{ price_line }}
+||Can I order my own embroidery design in bulk?::Yes. Custom embroidery starts from 24 suits in one design and one colour. Send the design on WhatsApp for a price.
+||Which embroidered fabrics can I buy wholesale?::Winter cotton, sheesha silk, chiffon and lawn, all as 3 piece sets with a shirt, trouser and dupatta.
+{%- endcase -%}

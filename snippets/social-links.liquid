@@ -1,0 +1,24 @@
+{%- comment -%} Social profile icons from Theme settings > Social profile URLs (one per line). {%- endcomment -%}
+{%- assign urls = settings.same_as | newline_to_br | strip_newlines | split: '<br />' -%}
+{%- if urls.size > 0 -%}
+<ul class="social" aria-label="Sufias Fashion on social media">
+  {%- for u in urls -%}
+    {%- liquid
+      assign link = u | strip
+      assign net = ''
+      if link contains 'facebook.com'
+        assign net = 'Facebook'
+      elsif link contains 'instagram.com'
+        assign net = 'Instagram'
+      elsif link contains 'tiktok.com'
+        assign net = 'TikTok'
+      elsif link contains 'youtube.com'
+        assign net = 'YouTube'
+      endif
+    -%}
+    {%- if net != '' -%}
+    <li><a href="{{ link }}" target="_blank" rel="me noopener" aria-label="Sufias Fashion on {{ net }}">{% render 'icon', name: net %}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

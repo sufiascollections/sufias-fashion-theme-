@@ -18,16 +18,8 @@
       }
     },
     "faq": {
-      "type": "faq",
-      "blocks": {
-        "q1": {
-          "type": "qa",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "q1"
-      ]
+      "type": "landing-faq",
+      "settings": {}
     },
     "cta": {
       "type": "cta-banner",
@@ -47,8 +39,8 @@
     "prices",
     "products",
     "content",
-    "tiers",
     "faq",
+    "tiers",
     "cta"
   ]
 }

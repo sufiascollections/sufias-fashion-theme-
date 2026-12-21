@@ -7,7 +7,9 @@
         {{ settings.street }}, {{ settings.city }}<br>
         <a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a><br>
         <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+        {%- if settings.maps_url != blank -%}<br><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">See us on Google Maps</a>{%- endif -%}
       </address>
+      {% render 'social-links' %}
       {%- if settings.whatsapp != blank -%}
         <a class="btn btn--small btn--wa" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'whatsapp.chat' | t }}</a>
       {%- endif -%}

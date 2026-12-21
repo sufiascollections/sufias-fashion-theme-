@@ -16,7 +16,7 @@
     assign seo_title = brand_name
   endif
 
-  assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 300
+  assign seo_description = page_description | default: 'Sufias Fashion, Lahore: wholesale embroidered 3 piece ladies suits and abayas for boutiques and resellers. Prices online, minimum 12 pieces per order.' | strip_html | strip_newlines | truncate: 300
   if request.page_type == 'collection' and collection.handle == 'all'
     assign seo_title = 'All Wholesale Ladies Suits & Abayas | Sufias Fashion'
     if current_page != 1

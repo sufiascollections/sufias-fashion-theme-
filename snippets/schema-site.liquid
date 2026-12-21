@@ -9,7 +9,7 @@
     {
       "@type": ["Organization", "ClothingStore"],
       "@id": {{ shop.url | append: '/#organization' | json }},
-      "name": {{ shop.name | json }},
+      "name": {{ shop.name | strip | json }},
       "legalName": {{ settings.legal_name | json }},
       "url": {{ shop.url | json }},
       {%- if settings.logo != blank %}
@@ -17,7 +17,9 @@
       "image": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
       {%- endif %}
       {%- if settings.founding_year != blank %}"foundingDate": {{ settings.founding_year | json }},{% endif %}
-      "description": {{ shop.description | default: 'Wholesale embroidered 3-piece ladies suits and abayas from Lahore, Pakistan.' | json }},
+      "alternateName": ["Sufias", "Sufias Fashion Lahore"],
+      "description": "Sufias Fashion is a manufacturer and wholesaler of embroidered 3 piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops and online resellers across Pakistan order online from 12 pieces.",
+      "knowsAbout": ["Wholesale ladies suits", "3 piece suits wholesale", "Lawn suits wholesale", "Winter cotton suits", "Sheesha silk suits", "Machine embroidery"],
       "telephone": {{ settings.phone | json }},
       "email": {{ settings.email | json }},
       "priceRange": "Rs 2,500 - Rs 6,000",
@@ -36,6 +38,8 @@
       "geo": { "@type": "GeoCoordinates", "latitude": {{ settings.geo_lat | json }}, "longitude": {{ settings.geo_lng | json }} },
       {%- endif %}
       {%- if settings.opening_hours != blank %}"openingHours": {{ settings.opening_hours | json }},{% endif %}
+      {%- if settings.maps_url != blank %}
+      "hasMap": {{ settings.maps_url | json }},{% endif %}
       "contactPoint": [{
         "@type": "ContactPoint",
         "telephone": {{ settings.phone | json }},
@@ -53,7 +57,7 @@
       "@type": "WebSite",
       "@id": {{ shop.url | append: '/#website' | json }},
       "url": {{ shop.url | json }},
-      "name": {{ shop.name | json }},
+      "name": {{ shop.name | strip | json }},
       "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
       "inLanguage": "en-PK",
       "potentialAction": {

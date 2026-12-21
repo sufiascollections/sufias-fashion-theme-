@@ -306,6 +306,9 @@ details[open]>summary svg{transform:rotate(180deg)}
 @media (min-width:750px){.footer__grid{grid-template-columns:1.4fr repeat(4,1fr)}}
 .footer__name{font-family:var(--font-heading);font-size:1.4rem;margin-bottom:.5rem}
 .footer__address{font-style:normal;margin:1rem 0;line-height:1.8}
+.footer .social{display:flex;gap:.6rem;margin:0 0 1.1rem}
+.footer .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+.footer .social a:hover{background:rgba(255,255,255,.12)}
 .footer__heading{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--gold)}
 .footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
 .footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.15);margin-top:2.5rem;padding-top:1.25rem;font-size:.8rem}

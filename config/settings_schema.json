@@ -83,19 +83,19 @@
         "type": "text",
         "id": "geo_lat",
         "label": "Latitude",
-        "default": "31.4697"
+        "default": "31.4603924"
       },
       {
         "type": "text",
         "id": "geo_lng",
         "label": "Longitude",
-        "default": "74.3400"
+        "default": "74.3283787"
       },
       {
         "type": "text",
         "id": "opening_hours",
         "label": "Opening hours (schema format)",
-        "default": "Mo-Sa 10:00-19:00"
+        "default": "Mo-Sa 10:00-20:00"
       },
       {
         "type": "text",
@@ -116,10 +116,17 @@
         "default": "sufiasfashionofficial@gmail.com"
       },
       {
+        "type": "text",
+        "id": "maps_url",
+        "label": "Google Maps link",
+        "default": "https://www.google.com/maps?cid=10213809771225635575"
+      },
+      {
         "type": "textarea",
         "id": "same_as",
         "label": "Social profile URLs (one per line)",
-        "info": "Facebook, Instagram, TikTok, YouTube. Used in Organization schema."
+        "info": "Facebook, Instagram, TikTok, YouTube. Used for the footer icons and in the Organization schema.",
+        "default": "https://www.facebook.com/SufiasFashionofficial\nhttps://www.instagram.com/sufias_fashion\nhttps://www.tiktok.com/@sufias.fashion\nhttps://www.youtube.com/@sufias.fashion"
       }
     ]
   },
