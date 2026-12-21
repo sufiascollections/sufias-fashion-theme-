@@ -24,6 +24,9 @@
     endif
     assign seo_description = 'Every Sufias wholesale design in one place: embroidered winter cotton, silk and chiffon 3 piece suits and abayas from Lahore. Minimum 12 pieces per order.'
   endif
+  if request.page_type == 'index'
+    assign seo_description = 'Wholesale ladies suits in Pakistan, direct from our Lahore workshop: embroidered 3 piece suits in winter cotton, sheesha silk, chiffon and lawn, plus abayas. Prices online, minimum 12 pieces.'
+  endif
   if request.page_type == 'list-collections'
     assign seo_title = 'Wholesale Suit Collections by Fabric | Sufias Fashion'
     assign seo_description = 'Browse Sufias wholesale collections by fabric: winter cotton, sheesha silk, chiffon, lawn, party wear and abayas. Made in Lahore, minimum 12 pieces per order.'

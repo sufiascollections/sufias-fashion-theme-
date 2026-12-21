@@ -12,7 +12,7 @@
           {%- if live.size > 0 -%}
             {%- assign low = live.first.price -%}
             {%- assign high = live.last.price -%}
-            {%- assign best = 100 | minus: settings.tier4_pct | times: low | divided_by: 100 -%}
+            {%- assign best = 100 | minus: settings.tier4_pct | times: low | divided_by: 10000.0 | round | times: 100 -%}
             <tr>
               <td><a href="{{ collections[h].url }}">{{ names[forloop.index0] }}</a></td>
               <td>{{ low | money_without_trailing_zeros }}{% if high > low %} to {{ high | money_without_trailing_zeros }}{% endif %}</td>
