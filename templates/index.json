@@ -48,18 +48,6 @@
             "focus_x": 30
           }
         },
-        "p3": {
-          "type": "panel",
-          "settings": {
-            "product": "mustard-floral-lawn-3-piece-suit",
-            "name": "Mustard floral",
-            "fabric": "Lawn",
-            "text": "Printed lawn 3-piece suit in sizes M and L.",
-            "button": "Shop this design",
-            "color": "#f7e9a8",
-            "focus_x": 45
-          }
-        },
         "p4": {
           "type": "panel",
           "settings": {
@@ -83,18 +71,6 @@
             "color": "#dccfea",
             "focus_x": 35
           }
-        },
-        "p6": {
-          "type": "panel",
-          "settings": {
-            "product": "deep-olive-floral-printed-lawn-3-piece-suit",
-            "name": "Olive floral",
-            "fabric": "Lawn",
-            "text": "Printed lawn with an embroidered neckline.",
-            "button": "Shop this design",
-            "color": "#d5dcc0",
-            "focus_x": 50
-          }
         }
       },
       "block_order": [
@@ -103,10 +79,8 @@
         "s4",
         "p1",
         "p2",
-        "p3",
         "p4",
-        "p5",
-        "p6"
+        "p5"
       ],
       "settings": {
         "heading_tag": "h1",
