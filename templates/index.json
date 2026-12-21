@@ -25,11 +25,15 @@
       "blocks": {
         "c1": { "type": "collection", "settings": { "collection": "winter-collection", "label": "Winter cotton" } },
         "c2": { "type": "collection", "settings": { "collection": "silk-collection", "label": "Sheesha silk" } },
+        "c5": { "type": "collection", "settings": { "collection": "party-wear", "label": "Party wear" } },
+        "c6": { "type": "collection", "settings": { "collection": "organza", "label": "Organza" } },
+        "c7": { "type": "collection", "settings": { "collection": "shafoon", "label": "Shafoon" } },
+        "c8": { "type": "collection", "settings": { "collection": "2-piece", "label": "Maxi chiffon" } },
         "c3": { "type": "collection", "settings": { "collection": "lawn-3-piece", "label": "Lawn 2027", "note": "Booking opens 1 Jan" } },
         "c4": { "type": "collection", "settings": { "collection": "abaya-collections", "label": "Abayas" } }
       },
-      "block_order": ["c1", "c2", "c3", "c4"],
-      "settings": { "heading": "Shop wholesale by fabric" }
+      "block_order": ["c1", "c2", "c5", "c6", "c7", "c8", "c3", "c4"],
+      "settings": { "heading": "Shop wholesale by fabric", "layout": "slider_3d", "autoplay_seconds": 3 }
     },
     "tiers": { "type": "tier-pricing", "settings": {} },
     "new": { "type": "featured-collection", "settings": { "heading": "New designs this week", "collection": "new-arrivals", "extra_products": ["blue-embroidered-net-frock-3-piece-suit-d4813-net"], "limit": 8, "slider": true, "autoplay_seconds": 4 } },

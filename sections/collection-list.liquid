@@ -1,6 +1,26 @@
-<section class="section">
+{%- assign is_3d = false -%}
+{%- if section.settings.layout == 'slider_3d' -%}{%- assign is_3d = true -%}{%- endif -%}
+<section class="section{% if is_3d %} section--cf{% endif %}">
   <div class="container">
-    {%- if section.settings.heading != blank -%}<div class="section__head"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<div class="section__head{% if is_3d %} cf__head{% endif %}"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
+    {%- if is_3d -%}
+      <div class="cf" data-cf data-autoplay="{{ section.settings.autoplay_seconds }}" role="region" aria-roledescription="carousel" aria-label="{{ section.settings.heading | default: 'Collections' | escape }}">
+        <div class="cf__stage" data-cf-stage>
+          {%- for block in section.blocks -%}
+            {%- assign c = block.settings.collection -%}
+            <a class="cf__card" href="{{ c.url | default: '#' }}" data-cf-card {{ block.shopify_attributes }}>
+              {%- assign img = block.settings.image | default: c.image | default: c.products.first.featured_media.preview_image -%}
+              {%- if img -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 750px) 300px, 60vw', alt: c.title, draggable: 'false' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+              <span class="cf__label">{% if block.settings.note != blank %}<small>{{ block.settings.note }}</small>{% endif %}{{ block.settings.label | default: c.title }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+        <div class="cf__nav">
+          <button type="button" class="cf__btn" data-cf-prev aria-label="Previous collection"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="cf__btn" data-cf-next aria-label="Next collection"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    {%- else -%}
     <div class="grid grid--cats">
       {%- for block in section.blocks -%}
         {%- assign c = block.settings.collection -%}
@@ -11,14 +31,79 @@
         </a>
       {%- endfor -%}
     </div>
+    {%- endif -%}
   </div>
 </section>
+{%- if is_3d -%}
+<style>
+.section--cf{overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f3ece2 70%)}
+.cf__head{text-align:center;justify-content:center}
+.cf{position:relative;--cf-w:min(300px,58vw)}
+.cf__stage{position:relative;height:calc(var(--cf-w)*1.42);perspective:1100px;transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cf__card{position:absolute;left:50%;top:0;width:var(--cf-w);aspect-ratio:3/4.1;margin-left:calc(var(--cf-w)/-2);border-radius:12px;overflow:hidden;background:#eadfcd;box-shadow:0 18px 40px rgba(40,25,10,.28);text-decoration:none;transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .7s,filter .7s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.cf__card img,.cf__card svg{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 4s ease}
+.cf__card.is-active img{transform:scale(1.06)}
+.cf__card:not(.is-active){filter:brightness(.78) saturate(.9)}
+.cf__label{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .8rem 1rem;text-align:center;color:#fff;font-family:var(--font-heading);font-size:clamp(1.05rem,3.6vw,1.45rem);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+.cf__label small{display:block;font-family:var(--font-body);font-size:.68rem;letter-spacing:.18em;opacity:.9;margin-bottom:.2rem}
+.cf__nav{display:flex;justify-content:center;gap:.8rem;margin-top:1.1rem}
+.cf__btn{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1d;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s}
+.cf__btn:hover{transform:scale(1.08);background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.cf__card,.cf__card img{transition:none}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('[data-cf]').forEach(function(root){
+    if(root.dataset.cfReady)return;root.dataset.cfReady='1';
+    var cards=[].slice.call(root.querySelectorAll('[data-cf-card]')),n=cards.length;if(!n)return;
+    var cur=Math.floor((n-1)/2),timer=null,stage=root.querySelector('[data-cf-stage]');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var secs=parseFloat(root.dataset.autoplay)||0;
+    function render(){
+      var mobile=window.innerWidth<750;
+      cards.forEach(function(card,i){
+        var o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;
+        var a=Math.abs(o),s=o<0?-1:1;
+        var x=a===0?0:s*(mobile?52:62)*Math.min(a,1)+s*(a-1)*(mobile?30:42);
+        var t='translateX('+x+'%) translateZ('+(-a*140)+'px) rotateY('+(-s*Math.min(a,1)*38)+'deg) scale('+(1-Math.min(a,3)*0.06)+')';
+        card.style.transform=t;card.style.zIndex=100-a;
+        card.style.opacity=a>(mobile?1:2)?0:1;card.style.pointerEvents=a>(mobile?1:2)?'none':'';
+        card.classList.toggle('is-active',a===0);
+        card.setAttribute('aria-hidden',a>2?'true':'false');card.tabIndex=a===0?0:-1;
+      });
+    }
+    function go(d){cur=(cur+d+n)%n;render();}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function start(){stop();if(secs>0&&!reduce)timer=setInterval(function(){go(1);},secs*1000);}
+    root.querySelector('[data-cf-prev]').addEventListener('click',function(){go(-1);start();});
+    root.querySelector('[data-cf-next]').addEventListener('click',function(){go(1);start();});
+    cards.forEach(function(card,i){card.addEventListener('click',function(e){if(i!==cur){e.preventDefault();cur=i;render();start();}});});
+    var sx=null,moved=false;
+    stage.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false;});
+    stage.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){moved=true;go(dx<0?1:-1);start();}});
+    stage.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
+    root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(-1);}else if(e.key==='ArrowRight'){go(1);}});
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+    window.addEventListener('resize',render);
+    render();start();
+  });
+})();
+</script>
+{%- endif -%}
 {% schema %}
 {
   "name": "Collection tiles",
   "class": "section-cats",
-  "max_blocks": 8,
-  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Shop by fabric" }],
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by fabric" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "grid", "options": [
+      { "value": "grid", "label": "Grid" },
+      { "value": "slider_3d", "label": "Animated 3D card slider" }
+    ] },
+    { "type": "range", "id": "autoplay_seconds", "label": "3D slider: auto-slide every (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 3 }
+  ],
   "blocks": [
     { "type": "collection", "name": "Collection", "settings": [
       { "type": "collection", "id": "collection", "label": "Collection" },
