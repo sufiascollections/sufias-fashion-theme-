@@ -5,21 +5,58 @@ const name=c=>names?.of(c)||c;
 for(const c of ['PK',...Object.keys(codes).sort((a,b)=>name(a).localeCompare(name(b)))])country.add(new Option(name(c),c));
 const create=(tag,host,txt)=>{const n=document.createElement(tag);host.append(n);if(txt)n.textContent=txt;return n};
 let fx,ccy='USD',limit=12;
+const optionName=v=>(v.name==='Default Title'?'Standard':v.name)+(v.available?'':' · Sold out');
+const priceText=(p,v)=>v.available?(fx&&v.amount>0?new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'code'}).format(v.amount/100*fx):'Price pending')+(p.booking?' · Booking':''):'Sold out';
+/* Product view: opens over the catalogue, so the visitor never reaches a page with Pakistan prices. */
+const view=el('view'),vPhoto=el('view-photo'),vThumbs=el('view-thumbs'),vOption=el('view-option'),vText=el('view-text');
+const large=u=>u.replace(/([?&]width=)\d+/,(m,key)=>key+'1080'),details={};
+/* Lines about Pakistan-only terms (local prices, discounts, delivery, WhatsApp, phone numbers) are left out. */
+const localOnly=/wholesale sourcing in pakistan|whats\s?app|wa\.me|\brs\.?\s?\d|\bpkr\b|rupee|discount|% ?off|\bdeliver|\bshipping\b|\bcod\b|cash on|\+?92[\s-]?3\d\d|\b03\d\d/i;
+let shown=null;
+function viewPhoto(src){vPhoto.hidden=!src;if(!src)return;vPhoto.src=large(src);for(const b of vThumbs.children)b.setAttribute('aria-current',String(b.dataset.src===src))}
+function viewPrice(){if(shown)el('view-price').textContent=priceText(shown,shown.variants[vOption.selectedIndex])}
+async function viewText(p){
+ vText.replaceChildren();
+ try{
+  if(!details[p.handle]){const res=await fetch('/products/'+encodeURIComponent(p.handle)+'.js');if(!res.ok)throw Error();
+   const body=new DOMParser().parseFromString((await res.json()).description||'','text/html').body;
+   details[p.handle]=[...body.querySelectorAll('p,li,h2,h3,h4,h5,h6')].filter(n=>!n.querySelector('p,li')).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(t=>t&&!localOnly.test(t))}
+  if(shown!==p)return;
+  for(const t of details[p.handle])create('p',vText,t)
+ }catch{}
+}
+function openView(p,index){
+ shown=p;el('view-name').textContent=p.title;
+ vOption.replaceChildren(...p.variants.map((v,j)=>new Option(optionName(v),j)));vOption.selectedIndex=index;
+ vThumbs.replaceChildren();
+ if(p.photos.length>1)p.photos.forEach((src,j)=>{const b=create('button',vThumbs),pic=create('img',b);b.type='button';b.dataset.src=src;b.setAttribute('aria-label','Photo '+(j+1)+' of '+p.photos.length);pic.src=src;pic.alt='';b.onclick=()=>viewPhoto(src)});
+ vPhoto.alt=p.title;viewPhoto(p.variants[index].photo||p.photos[0]);viewPrice();viewText(p);
+ if(!view.open){history.pushState({sfView:true},'');view.showModal?view.showModal():view.setAttribute('open','')}
+ view.scrollTop=0
+}
+function hideView(){shown=null;if(view.open){view.close?view.close():view.removeAttribute('open')}}
+const closeView=()=>history.state?.sfView?history.back():hideView();
+vOption.onchange=()=>{viewPrice();const v=shown?.variants[vOption.selectedIndex];if(v?.photo)viewPhoto(v.photo)};
+el('view-close').onclick=closeView;
+view.addEventListener('cancel',e=>{e.preventDefault();closeView()});
+view.addEventListener('click',e=>{if(e.target===view)closeView()});
+window.addEventListener('popstate',hideView);
 function paint(){
  const q=search.value.trim().toLowerCase(),matches=products.filter(p=>[p.handle,p.title,...p.variants.map(v=>v.name)].join(' ').toLowerCase().includes(q));
  grid.replaceChildren();el('total').textContent=matches.length?matches.length+' designs':'No matches. Try another design or colour.';
- const money=new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'code'});
+ viewPrice();
  el('more').hidden=matches.length<=limit;for(const p of matches.slice(0,limit)){
  const card=create('article',grid),frame=create('figure',card),pic=create('img',frame);
  pic.loading='eager';pic.alt=p.title;let i=0;
  if(p.photos.length)pic.src=p.photos[0];else frame.hidden=true;
  if(p.photos.length>1){const more=create('button',frame,'1 / '+p.photos.length+' ›');more.setAttribute('aria-label','Next photo of '+p.title);more.onclick=()=>{i=(i+1)%p.photos.length;pic.src=p.photos[i];more.textContent=(i+1)+' / '+p.photos.length+' ›'}}
- create('h2',card,p.title);
+ const open=()=>openView(p,select.selectedIndex);
+ const title=create('button',create('h2',card),p.title);title.type='button';title.onclick=open;pic.onclick=open;
  const select=create('select',card);select.setAttribute('aria-label','Options for '+p.title);
- p.variants.forEach((v,j)=>select.add(new Option((v.name==='Default Title'?'Standard':v.name)+(v.available?'':' · Sold out'),j)));
- select.selectedIndex=Math.max(0,p.variants.findIndex(v=>v.available));const price=create('output',card);
+ p.variants.forEach((v,j)=>select.add(new Option(optionName(v),j)));
+ select.selectedIndex=Math.max(0,p.variants.findIndex(v=>v.available));const price=create('output',card);const go=create('button',card,'View details');go.type='button';go.setAttribute('aria-label','View details of '+p.title);go.onclick=open;
  function update(){const v=p.variants[select.selectedIndex];if(!v)return;
- price.textContent=v.available?(fx&&v.amount>0?money.format(v.amount/100*fx):'Price pending')+(p.booking?' · Booking':''):'Sold out';
+ price.textContent=priceText(p,v);
  if(v.photo){pic.src=v.photo;i=p.photos.indexOf(v.photo);const btn=frame.querySelector?.('button');if(btn)btn.textContent=i<0?'More photos ›':(i+1)+' / '+p.photos.length+' ›'}}
  select.onchange=update;update();
  }}
