@@ -1,5 +1,6 @@
 <style>
-html[data-sf-wait]:not(:has(#sf-confirm))::before{content:"SUFIAS FASHION  ·  Checking your region…";display:grid;position:fixed;inset:0;place-items:center;background:#fcf6ef;color:#771e3e;font:16px Georgia,serif;z-index:2147483646;animation:sf-reveal .35s step-end}
+html[data-sf-fail]:not(:has(#sf-confirm))::before{content:"Prices for your region could not load. Please refresh the page."!important}
+html[data-sf-wait]:not(:has(#sf-confirm))::before{content:"SUFIAS FASHION  ·  Checking your region…";display:grid;position:fixed;inset:0;place-items:center;background:#fcf6ef;color:#771e3e;font:16px Georgia,serif;z-index:2147483646;animation:sf-reveal .6s step-end}
 @keyframes sf-reveal{from{opacity:0}to{opacity:1}}
 html[data-sf-wait] body{visibility:hidden}
 html[data-sf-wait] body>:not(#sf-confirm){opacity:0!important}
@@ -13,52 +14,50 @@ html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;in
 </style>
 <script>
 (function(){
- const catalogue={% if sf_catalogue %}true{% else %}false{% endif %};
- if(!catalogue&&({{ request.design_mode | json }}||window.Shopify?.designMode||/^\/(account|checkouts?)(\/|$)/.test(location.pathname)))return;
- /* Search and shopping crawlers mostly visit from the US; redirecting them would send every page to the noindex catalogue. */
- if(!catalogue&&/googlebot|adsbot-google|storebot-google|google-inspectiontool|googleother|mediapartners-google|bingbot|bingpreview|adidxbot|applebot|duckduckbot|yandex(bot|images)|baiduspider|slurp|petalbot|facebookexternalhit|meta-externalagent|twitterbot|linkedinbot|pinterestbot|whatsapp\/|telegrambot/i.test(navigator.userAgent))return;
+ /* Visitors outside Pakistan see this same website. Only then is assets/sf-international.js loaded, which turns every Rs price into the
+    international price in the local currency. The page stays covered until that is done, so a Pakistan price never shows. */
+ if({{ request.design_mode | json }}||window.Shopify?.designMode||/^\/(account|checkouts?)(\/|$)/.test(location.pathname))return;
+ /* Search and shopping crawlers mostly visit from the US. They must keep reading the Pakistan prices that the product data states. */
+ if(/googlebot|adsbot-google|storebot-google|google-inspectiontool|googleother|mediapartners-google|bingbot|bingpreview|adidxbot|applebot|duckduckbot|yandex(bot|images)|baiduspider|slurp|petalbot|facebookexternalhit|meta-externalagent|twitterbot|linkedinbot|pinterestbot|whatsapp\/|telegrambot/i.test(navigator.userAgent))return;
  const codes='PK AC AD AE AF AG AI AL AM AO AR AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MK ML MM MN MO MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PL PM PN PS PT PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SZ TA TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
  const parse=x=>{const v=typeof x==='string'?x.trim().toUpperCase():'';return codes.includes(v)?v:''};
- const key='sf.destination.v3', home='sf.home.v1', root=document.documentElement, url=new URL(location.href);
+ const key='sf.destination.v4', home='sf.home.v1', root=document.documentElement, life=1800000;
+ const api=window.sfRegion={currency:{{ cart.currency.iso_code | json }},country:{{ localization.country.iso_code | json }},change:()=>{root.setAttribute('data-sf-wait','');ask()}};
  /* Pakistan already confirmed in this tab during the last 30 minutes: show the page at once and re-check in the background. */
- function confirmed(){try{const t=Number(sessionStorage.getItem(home));return t>Date.now()&&t<=Date.now()+1800000}catch{return false}}
- function confirm(on){try{if(on)sessionStorage.setItem(home,String(Date.now()+1800000));else sessionStorage.removeItem(home)}catch{}}
- function remember(c,manual){
-   if(!parse(c))return false;
-   try{sessionStorage.setItem(key,JSON.stringify({code:c,manual:!!manual,until:Date.now()+(manual?1800000:15000)}));return true}catch{return false}
- }
- function cached(allowAuto=false){
-   try{const v=JSON.parse(sessionStorage.getItem(key));if(v&&(v.manual===true||allowAuto&&v.manual===false)&&v.until>Date.now()&&v.until<=Date.now()+1800000)return parse(v.code)}catch{}
+ function confirmed(){try{const t=Number(sessionStorage.getItem(home));return t>Date.now()&&t<=Date.now()+life}catch{return false}}
+ function confirm(on){try{if(on)sessionStorage.setItem(home,String(Date.now()+life));else sessionStorage.removeItem(home)}catch{}}
+ /* A country that the visitor picked is kept for 30 minutes after the last page. */
+ function remember(c){try{sessionStorage.setItem(key,JSON.stringify({code:c,until:Date.now()+life}))}catch{}}
+ function forget(){try{sessionStorage.removeItem(key)}catch{}}
+ function picked(){
+   try{const v=JSON.parse(sessionStorage.getItem(key));if(v&&v.until>Date.now()&&v.until<=Date.now()+life)return parse(v.code)}catch{}
    return ''
  }
- function target(c,product){
-   const u=new URL(c==='PK'?'/':'/collections/all',url.origin);
-   if(c!=='PK'){u.searchParams.set('view','international');if(product)u.searchParams.set('design',product)}
-   for(const k of ['preview_theme_id','_fd','pb'])if(url.searchParams.has(k))u.searchParams.set(k,url.searchParams.get(k));
-   if(!cached(true))u.hash='sf-once-'+c;
-   let sent=false;
-   function send(){if(sent)return;sent=true;location.replace(u.href)}
-   if(!catalogue&&document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',send,{once:true});
-    setTimeout(send,1200)
-   }else send()
+ function load(again){
+   const s=document.createElement('script');s.src={{ 'sf-international.js' | asset_url | json }}+(again?'&again=1':'');
+   s.onerror=()=>{if(again)root.setAttribute('data-sf-fail','');else load(true)};
+   document.head.append(s)
  }
- const product={{ product.handle | json }};
- const api=window.sfRegion={remember,target};
- function go(c,manual=false){
-   if(!parse(c))return;
-   remember(c,manual);
-   confirm(c==='PK');
-   if(catalogue&&c==='PK'){target(c);return}
-   if(!catalogue&&c!=='PK'){target(c,product);return}
-   root.removeAttribute('data-sf-wait');
+ function show(c){
    document.getElementById('sf-confirm')?.remove();
+   if(api.code===c&&c!=='PK'){root.removeAttribute('data-sf-wait');return}
+   if(api.code&&api.code!=='PK'){location.reload();return}
    api.code=c;
-   window.dispatchEvent(new Event('sf-region-ready'))
+   if(c==='PK'){root.removeAttribute('data-sf-wait');return}
+   root.setAttribute('data-sf-wait','');load()
+ }
+ /* The visitor's own choice. */
+ function go(c){remember(c);show(c)}
+ /* The country that was detected. Pakistan always wins; elsewhere an earlier choice is kept. */
+ function decide(c){
+   confirm(c==='PK');
+   if(c==='PK')forget();
+   else{const own=picked();if(own){if(own!=='PK')remember(own);c=own}}
+   show(c)
  }
  function ask(){
   const draw=()=>{
-   if(api.code||document.getElementById('sf-confirm'))return;
+   if(document.getElementById('sf-confirm'))return;
    const panel=document.createElement('div');panel.id='sf-confirm';
    panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="sf-title"><strong>SUFIAS FASHION</strong><h2 id="sf-title">Where should we deliver?</h2><p>Choose your country to see the correct prices.</p><select aria-label="Delivery country"><option value="">Select country</option></select><button type="button" disabled>Continue</button></section>';
    const select=panel.querySelector('select'),btn=panel.querySelector('button');
@@ -66,7 +65,7 @@ html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;in
    const label=c=>{try{return names?.of(c)||c}catch{return c}};
    for(const c of ['PK',...codes.slice(1).sort((a,b)=>label(a).localeCompare(label(b)))])select.add(new Option(label(c),c));
    select.onchange=()=>{btn.disabled=!parse(select.value)};
-   btn.onclick=()=>{if(parse(select.value))go(select.value,true)};
+   btn.onclick=()=>{if(parse(select.value))go(select.value)};
    document.body.append(panel);select.focus()
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw,{once:true});else draw()
@@ -89,35 +88,16 @@ html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;in
     return a&&b&&a!==b?'':a||b
    }catch{return ''}finally{clearTimeout(timer)}
  }
- const once=!cached()&&document.referrer.startsWith(url.origin+'/')?parse(url.hash.match(/^#sf-once-([A-Z]{2})$/)?.[1]):'';
- if(once)try{history.replaceState(null,'',url.pathname+url.search)}catch{}
- const previous=cached(true);
- const known=once;
  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
- if(!catalogue&&known==='PK')return;
- function decide(c){
-  if(!cached()&&previous&&previous!==c&&document.referrer.startsWith(url.origin+'/')&&
-    ((catalogue&&c==='PK')||(!catalogue&&c!=='PK'))){ask();return}
-  go(c)
- }
- const seen=known?'':pageCountry();
- if(seen){
-  if(seen==='PK'?catalogue:!catalogue)root.setAttribute('data-sf-wait','');
-  decide(seen);
-  return
- }
- if(!catalogue&&!known&&confirmed()){
+ if(/[?&]view=international(&|$)/.test(location.search))try{const u=new URL(location.href);u.searchParams.delete('view');history.replaceState(null,'',u)}catch{}
+ const seen=pageCountry();
+ if(seen){decide(seen);return}
+ if(confirmed()){
   api.code='PK';
-  lookup(4500).then(c=>{
-   if(!c)return;
-   if(c!=='PK'){api.code='';confirm(false);root.setAttribute('data-sf-wait','')}
-   decide(c)
-  });
+  lookup(4500).then(c=>{if(c&&c!=='PK'){api.code='';decide(c)}});
   return
  }
  root.setAttribute('data-sf-wait','');
- if(known){go(known);return}
- (async()=>{const c=await lookup(4500)||await lookup(2500);if(!c){const chosen=cached();if(chosen&&document.referrer.startsWith(url.origin+'/')&&((chosen==='PK')!==catalogue)){go(chosen,true);return}ask();return}
- decide(c)})().catch(ask)
+ (async()=>{const c=await lookup(4500)||await lookup(2500);if(c)decide(c);else{const own=picked();if(own)go(own);else ask()}})().catch(ask)
 })();
 </script>
