@@ -21,6 +21,17 @@
 </div>
 <footer><button type="button" id="change" hidden>Change country</button> &nbsp; SUFIAS FASHION &nbsp; · &nbsp; <a href="https://www.exchangerate-api.com" rel="noreferrer">Rates by ExchangeRate-API</a></footer>
 </main>
+<dialog id="view" aria-labelledby="view-name">
+<button type="button" id="view-close" aria-label="Close">&times;</button>
+<div class="view-photos"><img id="view-photo" alt=""><div id="view-thumbs"></div></div>
+<div class="view-info">
+<h2 id="view-name"></h2>
+<output id="view-price"></output>
+<label>Option <select id="view-option" aria-label="Option"></select></label>
+<p class="view-note">Estimated price per piece. Minimum {{ settings.moq_order | default: 12 }} pieces per order. Shipping excluded. International checkout is not yet available.</p>
+<div id="view-text"></div>
+</div>
+</dialog>
 {% paginate collection.products by 250 %}
 <script type="application/json" id="stock">[
 {% for p in collection.products %}
