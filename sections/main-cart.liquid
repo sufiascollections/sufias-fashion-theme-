@@ -104,6 +104,7 @@
     <p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
   {%- endif -%}
 </section>
+{% render 'sf-order' %}
 {% schema %}
 { "name": "Cart", "class": "section-main-cart", "settings": [] }
 {% endschema %}
