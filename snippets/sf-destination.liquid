@@ -2,6 +2,7 @@
 html[data-sf-wait]:not(:has(#sf-confirm))::before{content:"SUFIAS FASHION  ·  Checking your region…";display:grid;position:fixed;inset:0;place-items:center;background:#fcf6ef;color:#771e3e;font:16px Georgia,serif;z-index:2147483646;animation:sf-reveal .35s step-end}
 @keyframes sf-reveal{from{opacity:0}to{opacity:1}}
 html[data-sf-wait] body{visibility:hidden}
+html[data-sf-wait] body>:not(#sf-confirm){opacity:0!important}
 html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;inset:0;z-index:2147483647;background:#fcf6ef;color:#262121;place-items:center;overflow:auto;padding:18px;font:16px/1.5 system-ui,sans-serif}
 #sf-confirm section{width:min(100%,385px);text-align:center;margin:auto}
 #sf-confirm h2{font:normal 28px/1.2 Georgia,serif;margin:18px 0}
