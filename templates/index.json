@@ -196,6 +196,7 @@
         "heading": "New designs this week",
         "collection": "new-arrivals",
         "extra_products": [
+          "embroidered-3-piece-winter-suit-d4753",
           "embroidered-winter-cotton-3-piece-suit-d4788",
           "red-embroidered-winter-cotton-3-piece-suit-d4796",
           "blue-embroidered-net-frock-3-piece-suit-d4813-net"
@@ -401,15 +402,17 @@
           "type": "outfit",
           "settings": {
             "image": "shopify://shop_images/outfit-hd-black-gold-medallion.png",
-            "name": "Black suit with gold embroidery"
+            "product": "embroidered-3-piece-winter-suit-d4753",
+            "name": "Black suit D4753",
+            "fabric": "Embroidered, printed dupatta"
           }
         }
       },
       "block_order": [
+        "o6",
         "o8",
         "o7",
         "o1",
-        "o6",
         "o5",
         "o3",
         "o2",
