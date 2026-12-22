@@ -1,0 +1,31 @@
+{% layout none %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>International wholesale | Sufias Fashion</title>
+{% render 'sf-destination', sf_catalogue: true %}
+{{ content_for_header }}
+{{ 'sf-export.css' | asset_url | stylesheet_tag }}
+{% for item in collection.products limit: 6 %}{% if item.featured_image %}<link rel="preload" as="image" href="{{ item.featured_image | image_url: width: 540 }}">{% endif %}{% endfor %}</head><body>
+<header><div class="wrap line"><strong>SUFIAS <small>FASHION</small></strong><label id="pick" hidden>Country <select id="country" aria-label="Delivery country"><option value="">Select country</option></select></label></div></header>
+<main class="wrap">
+<p class="label">LAHORE &nbsp; / &nbsp; WHOLESALE</p>
+<h1>International collection</h1>
+<p>Explore our designs by colour and fabric. Minimum {{ settings.moq_order | default: 12 }} pieces per order. Shipping excluded.</p>
+<p id="rate" aria-live="polite">Checking your region…</p>
+<noscript>Enable JavaScript to see local prices.</noscript>
+<div id="shop" hidden>
+<div class="line filters"><input type="search" id="find" placeholder="Search design, fabric or colour" aria-label="Search designs"><span id="total"></span></div>
+<div id="grid"></div><button id="more" hidden style="margin:24px auto">Show more designs</button>
+</div>
+<footer><button type="button" id="change" hidden>Change country</button> &nbsp; SUFIAS FASHION &nbsp; · &nbsp; <a href="https://www.exchangerate-api.com" rel="noreferrer">Rates by ExchangeRate-API</a></footer>
+</main>
+{% paginate collection.products by 250 %}
+<script type="application/json" id="stock">[
+{% for p in collection.products %}
+{"title":{{ p.title | json | replace: '<', '\u003c' }},"handle":{{ p.handle | json }},"booking":{% if p.tags contains 'booking' %}true{% else %}false{% endif %},"photos":[{% for img in p.images limit: 8 %}{{ img | image_url: width: 540 | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],"variants":[{% for v in p.variants %}{"id":"{{ v.id }}","name":{{ v.title | json | replace: '<', '\u003c' }},"available":{{ v.available | json }},"photo":{% if v.image %}{{ v.image | image_url: width: 540 | json }}{% else %}null{% endif %},"amount":{{ v.price | times: 170 | divided_by: 100.0 | round }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+{% endpaginate %}
+<script src="{{ 'sf-export.js' | asset_url }}" defer data-currency="{{ cart.currency.iso_code }}" data-country="{{ localization.country.iso_code }}"></script>
+</body></html>
