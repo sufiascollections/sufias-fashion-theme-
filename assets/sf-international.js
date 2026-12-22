@@ -1,19 +1,22 @@
 /* International view of the normal website. Loaded by snippets/sf-destination.liquid for visitors outside Pakistan only.
-   Every Rs amount on the page becomes: Pakistan price x 1.70, once, in the visitor's currency. No discounts, no checkout yet. */
+   Every Rs amount on the page becomes: Pakistan price x 1.70, once, in the visitor's currency. No discounts. */
 (()=>{
 const MARKUP=1.7;
 const codes={"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","FI":"EUR","FJ":"FJD","FK":"FKP","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GW":"XOF","GY":"GYD","HK":"HKD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PL":"PLN","PM":"EUR","PN":"NZD","PS":"ILS","PT":"EUR","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"USD"};
 const region=window.sfRegion,root=document.documentElement,code=region.code;
 let name=code;try{name=new Intl.DisplayNames('en',{type:'region'}).of(code)||code}catch{}
 
-/* Pakistan-only parts of the page: tier discounts, the Rs price filter, ordering by WhatsApp, buttons that lead to the Rs checkout,
+/* Pakistan-only parts of the page: tier discounts, the Rs price filter, ordering by WhatsApp, custom orders at Rs fees,
    and the shopping assistant app, which answers with Pakistan prices. */
 const css=document.createElement('style');
 css.textContent=`
 .tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
-.custom-summary > .text-muted,[data-grid-submit],[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
+.custom-summary > .text-muted,[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
 .fabric-prices th:nth-child(3),.fabric-prices td:nth-child(3),.facet:has(input[name*="price"]),#ads-agent-host{display:none!important}
 .sf-closed{margin:0;padding:12px 14px;border:1px solid currentColor;border-radius:6px;text-align:center}
+[data-sf-order] h2{margin-top:2rem}
+[data-sf-order] [hidden]{display:none!important}
+.sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a{text-decoration:underline}
 .sf-price{white-space:nowrap}
 @media (max-width:749px){.announcement__inner:has(.sf-region) p:first-child{display:none}.sf-region{text-align:center}}
 .sf-region button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}`;
@@ -92,34 +95,135 @@ function reword(){
  for(const item of document.querySelectorAll('.trust__item')){
   const title=item.querySelector('.trust__title'),text=item.querySelector('.trust__text');
   if(/tier/i.test(title?.textContent)){set(title,'Wholesale prices');set(text,'Shown in your local currency')}
-  if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,'Checkout is not yet available')}
+  if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,'Order online from '+name)}
  }
  for(const step of document.querySelectorAll('.step__title'))if(/whatsapp/i.test(step.textContent)){
-  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'International checkout is not yet available.')
+  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. We reply with the shipping cost and how to pay.')
  }
  for(const li of document.querySelectorAll('.product__assure li'))if(/lahore|postex/i.test(li.textContent))
-  set(li.querySelector('span:last-child'),'International checkout is not yet available. Shipping is not included in the price.');
+  set(li.querySelector('span:last-child'),'Shipping is not included in the price. We confirm it after you order, before you pay.');
  document.querySelectorAll('main :is(p,li,td,summary,h2,h3,h4,h5,h6,.section__sub)').forEach(el=>{
   if(el.isConnected&&!el.closest('form,.product__assure,.trust,.card')&&!el.querySelector('p,li,table,div,form'))cut(el)
  })
 }
 
-/* Ordering stays closed until international checkout exists: the cart and checkout would charge the Pakistan price. */
-const CLOSED='International checkout is not yet available.';
-function close(){
- document.querySelectorAll('.order-grid__actions').forEach(el=>{
-  if(!el.querySelector('[data-grid-submit],[data-custom-submit]'))return;
-  const p=document.createElement('p');p.className='sf-closed';p.textContent=CLOSED;el.prepend(p)
- });
- const cart=document.querySelector('[data-cart]');
- if(cart){
-  const h=document.createElement('h1'),p=document.createElement('p'),a=document.createElement('a');
-  h.textContent=cart.querySelector('h1')?.textContent||'Your order';p.textContent=CLOSED+' You can see every design with its price for '+name+'.';
-  a.className='btn';a.href='/collections/all';a.textContent='See all designs';cart.replaceChildren(h,p,a)
+/* Orders: kept in this browser at the Pakistan base price and shown at the international price. They never enter Shopify's own cart, whose
+   checkout would charge the Pakistan price. The cart page sends the order with the buyer's details to the store email. */
+const ORDER='sf.order.1',MIN=Number(window.Sufias?.wholesale?.moqOrder)||12;
+const $=(sel,host=document)=>host.querySelector(sel);
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
+function order(){
+ try{
+  const v=JSON.parse(localStorage.getItem(ORDER));
+  if(Array.isArray(v))return v.filter(x=>x&&x.id>0&&x.cents>0&&Number.isInteger(x.qty)&&x.qty>0&&/^\/products\/[^/?#]+$/.test(x.url))
+ }catch{}
+ return []
+}
+const pieces=list=>list.reduce((n,x)=>n+x.qty,0);
+function save(list){
+ try{localStorage.setItem(ORDER,JSON.stringify(list))}catch{return false}
+ count();return true
+}
+const count=()=>document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=pieces(order())});
+function addFrom(form){
+ const page=form.closest('[data-product]'),list=order();let added=0;
+ for(const input of form.querySelectorAll('input[data-variant-id]')){
+  const qty=Math.max(0,parseInt(input.value,10)||0);if(!qty||input.disabled)continue;
+  const row=input.closest('tr'),group=input.closest('tbody'),link=page?page.dataset.productUrl:$('a[href*="/products/"]',group)?.href;
+  const url=link&&new URL(link,location.href).pathname.replace(/^.*(?=\/products\/)/,''),id=Number(input.dataset.variantId);
+  if(!url)continue;
+  const old=list.find(x=>x.id===id),max=input.max?Number(input.max):Infinity;
+  const title=page?page.dataset.productTitle+' – '+input.dataset.title:input.dataset.title;
+  const photo=($('img',row)||$('img',page?$('.gallery__main'):group)||{}).src||'';
+  if(old){old.qty=Math.min(max,old.qty+qty);old.cents=Number(input.dataset.price)}
+  else list.push({id,url,title,photo,cents:Number(input.dataset.price),qty:Math.min(max,qty)});
+  added+=qty;input.value=0
  }
+ if(!added)return;
+ const ok=save(list);form.dispatchEvent(new Event('input',{bubbles:true}));
+ let note=$('.sf-added',form);
+ if(!note){note=make('p','','sf-added');note.setAttribute('role','status');($('.order-grid__actions',form)||$('.quick-order__bar',form)).append(note)}
+ if(!ok){note.textContent='Your browser blocked saving the order. Please allow site storage and try again.';return}
+ const go=make('a','Review and place order');go.href='/cart';
+ note.replaceChildren(pieces(list)+' pieces in your order. ',go)
+}
+let paintOrder=()=>{};
+function cartPage(){
+ const box=$('[data-sf-order]'),old=$('[data-cart]');
+ if(!old)return;
+ if(!box){old.replaceChildren(make('h1','Your order'),make('p','International ordering is not available right now. Please try again soon.'));return}
+ old.remove();box.hidden=false;
+ if($('[data-sf-sent]',box)){
+  let ref='';try{ref=sessionStorage.getItem('sf.ref')||'';sessionStorage.removeItem('sf.ref')}catch{}
+  if(ref)$('[data-sf-sent-ref]',box).textContent=' '+ref;
+  save([]);return
+ }
+ const form=$('form',box),send=$('[data-sf-send]',box),lines=$('[data-sf-lines]',box),select=$('[data-sf-country]',box),gone=new Set();
+ const ref='SF-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const label=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)||c}catch{return c}};
+ for(const [c,n] of Object.keys(codes).filter(c=>c!=='PK').map(c=>[c,label(c)]).sort((a,b)=>a[1].localeCompare(b[1])))select.add(new Option(n,n,c===code,c===code));
+ let checking=true;
+ const good=()=>order().filter(x=>!gone.has(x.id));
+ function facts(){
+  const all=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]);
+  const problem=!rate?'Prices are not available right now. Please try again soon.':all.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
+  $('[data-sf-count]',box).textContent=n;$('[data-sf-sum]',box).replaceChildren(priceNode(sum));
+  $('[data-sf-problem]',box).textContent=problem;send.disabled=!!problem||checking||sending;
+  $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(sum)+' (without shipping)';
+  $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+'; prices are Pakistan price x '+MARKUP;
+  $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[x.cents,1]])+' = '+say([[x.cents,x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,'Total without shipping: '+say(sum),'Shipping and payment: to be confirmed with the customer.'].join('\n')
+ }
+ let sending=false;
+ paintOrder=()=>{
+  const list=order();
+  $('[data-sf-empty]',box).hidden=!!list.length;$('[data-sf-filled]',box).hidden=!list.length;
+  lines.replaceChildren(...list.map(x=>{
+   const row=make('tr'),item=make('th','','cart__item'),info=make('div'),link=make('a',x.title),each=make('p','','text-muted'),q=make('td'),input=make('input','','qty__input'),drop=make('button','Remove','link-btn'),total=make('td');
+   item.scope='row';link.href=x.url;
+   if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';img.loading='lazy';item.append(img)}
+   if(gone.has(x.id))each.textContent='Sold out';else each.append(priceNode([[x.cents,1]]),' each');
+   info.append(link,each);item.append(info);
+   input.type='number';input.min=1;input.value=x.qty;input.setAttribute('aria-label','Quantity of '+x.title);
+   const cell=()=>total.replaceChildren(gone.has(x.id)?'':priceNode([[x.cents,x.qty]]));
+   input.onchange=()=>{x.qty=Math.min(9999,Math.max(1,parseInt(input.value,10)||1));input.value=x.qty;save(order().map(y=>y.id===x.id?{...y,qty:x.qty}:y));cell();facts()};
+   drop.type='button';drop.onclick=()=>{save(order().filter(y=>y.id!==x.id));gone.delete(x.id);paintOrder()};
+   q.append(input,' ',drop);cell();row.append(item,q,total);return row
+  }));
+  facts()
+ };
+ paintOrder();
+ /* Prices and stock may have changed since the item was added. */
+ (async()=>{
+  const urls=[...new Set(order().map(x=>x.url))],fresh=new Map();
+  await Promise.all(urls.map(async u=>{
+   try{
+    const r=await fetch(u+'.js',{cache:'no-store'});
+    if(r.ok)for(const v of (await r.json()).variants)fresh.set(v.id,v);
+    else if(r.status===404)order().filter(x=>x.url===u).forEach(x=>gone.add(x.id))
+   }catch{}
+  }));
+  const list=order();
+  for(const x of list){const v=fresh.get(x.id);if(v){if(v.available)x.cents=v.price;else gone.add(x.id)}}
+  save(list);checking=false;paintOrder()
+ })();
+ form.addEventListener('submit',e=>{
+  facts();
+  if(send.disabled){e.preventDefault();e.stopImmediatePropagation();return}
+  try{sessionStorage.setItem('sf.ref',ref)}catch{}
+  setTimeout(()=>{sending=true;send.disabled=true;send.textContent='Sending…'});
+  setTimeout(()=>{sending=false;send.textContent='Place order request';facts()},15000)
+ },true)
+}
+function ordering(){
+ const custom=$('[data-custom-submit]')?.closest('.order-grid__actions');
+ if(custom){const p=make('p','','sf-closed'),a=make('a','Send us your custom order');a.href='/pages/custom-design#quote';p.append(a);custom.prepend(p)}
  const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
- document.addEventListener('submit',e=>{if(e.target.matches?.('[data-order-grid],[data-quick-order],[data-custom-form],[action*="/cart"],[action*="/checkout"]'))stop(e)},true);
- document.addEventListener('click',e=>{if(e.target.closest?.('a[href*="/checkout"],[name="checkout"]'))stop(e)},true)
+ document.addEventListener('submit',e=>{
+  const f=e.target;if(!f.matches?.('[data-order-grid],[data-quick-order],[data-custom-form],[action*="/cart"]:not(#sf-order-form),[action*="/checkout"]'))return;
+  stop(e);if(f.matches('[data-order-grid],[data-quick-order]'))addFrom(f)
+ },true);
+ document.addEventListener('click',e=>{if(e.target.closest?.('a[href*="/checkout"],[name="checkout"]'))stop(e)},true);
+ cartPage();count()
 }
 
 /* The bar at the top names the country and currency. */
@@ -133,7 +237,7 @@ function bar(){
  change.type='button';change.textContent='Change country';change.onclick=()=>region.change();
  b.append(line,' ',change);host.replaceChildren(a,b);label()
 }
-const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+' '+CLOSED};
+const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+' Shipping is not included.'};
 
 /* Exchange rates */
 const fresh=r=>r?.base_code==='PKR'&&r.rates?.PKR===1&&Math.abs(Date.now()/1000-r.time_last_update_unix)<172800;
@@ -158,7 +262,7 @@ function use(r){
    digits=format.resolvedOptions().maximumFractionDigits
   }
  }
- repaint();label()
+ repaint();label();paintOrder()
 }
 ccy=codes[code]||'USD';
 const saved=stored();
@@ -167,7 +271,7 @@ const pending=saved?null:rates();
 
 function start(){
  try{
-  bar();reword();close();convert(document.body);
+  bar();reword();ordering();convert(document.body);
   new MutationObserver(list=>{for(const m of list){
    if(m.type==='characterData')convertText(m.target);
    else for(const n of m.addedNodes)if(n.isConnected)convert(n)
