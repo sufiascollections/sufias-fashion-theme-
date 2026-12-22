@@ -21,6 +21,7 @@ document.head.append(css);
 
 /* Prices */
 const MONEY=/(?:\bRs\.?|\bPKR|₨)\s*(\d[\d,]*(?:\.\d+)?)(?:(\s*(?:to|-|–)\s*)(\d[\d,]*(?:\.\d+)?)(?!\s*(?:pieces|suits|days|different|designs|%)))?/g;
+const hasMoney=text=>text.search(MONEY)>=0;
 const SKIP='script,style,noscript,template,textarea,.sf-price';
 const parts=new WeakMap();
 let rate=0,ccy='USD',format,digits=2,settled=false;
@@ -43,8 +44,8 @@ function linesOf(el){
 }
 function priceNode(list){const el=document.createElement('span');el.className='sf-price';parts.set(el,list);el.textContent=say(list);return el}
 function convertText(node){
- const text=node.data;MONEY.lastIndex=0;
- if(!MONEY.test(text)||node.parentElement?.closest(SKIP))return;
+ const text=node.data;
+ if(!hasMoney(text)||node.parentElement?.closest(SKIP))return;
  const lines=linesOf(node.parentElement),out=document.createDocumentFragment();let at=0;
  for(const m of text.matchAll(MONEY)){
   out.append(text.slice(at,m.index),priceNode(lines||[[cents(m[1]),1]]));
@@ -60,7 +61,7 @@ function convert(host){
  while(walk.nextNode())found.push(walk.currentNode);
  found.forEach(convertText);
  for(const el of [host,...host.querySelectorAll('[aria-label],[title],[alt],[placeholder]')])for(const a of ['aria-label','title','alt','placeholder']){
-  const v=el.getAttribute(a);MONEY.lastIndex=0;if(v&&MONEY.test(v))el.setAttribute(a,v.replace(MONEY,'').trim())
+  const v=el.getAttribute(a);if(v&&hasMoney(v))el.setAttribute(a,v.replace(MONEY,'').trim())
  }
 }
 const repaint=()=>document.querySelectorAll('.sf-price').forEach(el=>{const list=parts.get(el);if(list)el.textContent=say(list)});
