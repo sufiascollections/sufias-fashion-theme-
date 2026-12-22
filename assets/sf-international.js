@@ -14,7 +14,16 @@ css.textContent=`
 .custom-summary > .text-muted,[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
 .fabric-prices th:nth-child(3),.fabric-prices td:nth-child(3),.facet:has(input[name*="price"]),#ads-agent-host{display:none!important}
 .sf-closed{margin:0;padding:12px 14px;border:1px solid currentColor;border-radius:6px;text-align:center}
-[data-sf-order] h2{margin-top:2rem}
+[data-sf-order] h2{margin:2rem 0 .75rem}[data-sf-order] aside h2{margin:0}
+[data-sf-next][aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.sf-box{margin:0;padding:1rem;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.sf-crumbs{margin:0;font-size:.9rem;color:var(--muted)}
+.sf-mini{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;font-size:.88rem;text-align:left}
+.sf-mini li{display:flex;gap:.75rem;align-items:center}.sf-mini li span:not(.sf-price){flex:1}
+.sf-mini img{width:48px;height:64px;object-fit:cover;border-radius:6px}
+.sf-done{max-width:620px;margin:0 auto;text-align:center;display:grid;gap:1rem;justify-items:center}.sf-done p,.sf-done h1{margin:0}
+.sf-done__tick{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#e8f3ea;color:var(--success)}.sf-done__tick svg{width:36px;height:36px}
+.sf-done__ref{padding:.8rem 1.4rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:1.15rem}
 [data-sf-order] [hidden]{display:none!important}
 .sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a{text-decoration:underline}
 .sf-price{white-space:nowrap}
@@ -148,32 +157,50 @@ function addFrom(form){
  note.replaceChildren(pieces(list)+' pieces in your order. ',go)
 }
 let paintOrder=()=>{};
+/* After sending: the order number and what was ordered, kept for this tab only. */
+function done(box){
+ let sent=null;try{sent=JSON.parse(sessionStorage.getItem('sf.sent'))}catch{}
+ const ref=$('[data-sf-sent-ref]',box),to=$('[data-sf-sent-to]',box),list=$('[data-sf-sent-lines]',box),total=$('[data-sf-sent-total]',box);
+ if(sent?.ref){
+  ref.textContent=' '+sent.ref;if(to)to.textContent=' to '+sent.email;
+  list?.append(...sent.lines.map(t=>make('li',t)));if(total)total.textContent=sent.total;
+ }else ref.parentElement.hidden=ref.parentElement.matches('.sf-done__ref');
+ save([]);scrollTo(0,0)
+}
 function cartPage(){
  const box=$('[data-sf-order]'),old=$('[data-cart]');
  if(!old)return;
  if(!box){old.replaceChildren(make('h1','Your order'),make('p','International ordering is not available right now. Please try again soon.'));return}
  old.remove();box.hidden=false;
- if($('[data-sf-sent]',box)){
-  let ref='';try{ref=sessionStorage.getItem('sf.ref')||'';sessionStorage.removeItem('sf.ref')}catch{}
-  if(ref)$('[data-sf-sent-ref]',box).textContent=' '+ref;
-  save([]);return
- }
- const form=$('form',box),send=$('[data-sf-send]',box),lines=$('[data-sf-lines]',box),select=$('[data-sf-country]',box),gone=new Set();
+ if($('[data-sf-sent]',box)){done(box);return}
+ const all=sel=>box.querySelectorAll(sel);
+ const form=$('form',box),next=$('[data-sf-next]',box),mini=$('[data-sf-mini]',box),send=$('[data-sf-send]',box),lines=$('[data-sf-lines]',box),select=$('[data-sf-country]',box),gone=new Set();
  const ref='SF-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
  const label=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)||c}catch{return c}};
  for(const [c,n] of Object.keys(codes).filter(c=>c!=='PK').map(c=>[c,label(c)]).sort((a,b)=>a[1].localeCompare(b[1])))select.add(new Option(n,n,c===code,c===code));
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  function facts(){
-  const all=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]);
-  const problem=!rate?'Prices are not available right now. Please try again soon.':all.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
-  $('[data-sf-count]',box).textContent=n;$('[data-sf-sum]',box).replaceChildren(priceNode(sum));
-  $('[data-sf-problem]',box).textContent=problem;send.disabled=!!problem||checking||sending;
+  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]);
+  const problem=!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
+  all('[data-sf-count]').forEach(el=>{el.textContent=n});all('[data-sf-sum]').forEach(el=>el.replaceChildren(priceNode(sum)));
+  all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
+  mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[x.cents,x.qty]]));return li}));
+  blocked=!!problem;step();send.disabled=!!problem||checking||sending;
   $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(sum)+' (without shipping)';
   $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+'; prices are Pakistan price x '+MARKUP;
   $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[x.cents,1]])+' = '+say([[x.cents,x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,'Total without shipping: '+say(sum),'Shipping and payment: to be confirmed with the customer.'].join('\n')
  }
- let sending=false;
+ let sending=false,blocked=false;
+ /* /cart#checkout is the second page. It opens only for an order that can be placed. */
+ function step(){
+  const on=location.hash==='#checkout'&&!blocked?'checkout':'cart';
+  all('[data-sf-step]').forEach(el=>{el.hidden=el.dataset.sfStep!==on});
+  const title=$('[data-sf-title]',box);if(title)title.textContent=on==='checkout'?'Checkout':'Your international order'
+ }
+ next?.addEventListener('click',e=>{if(blocked)e.preventDefault()});
+ window.addEventListener('hashchange',()=>{step();scrollTo(0,0)});
+ if($('[data-sf-errors]',box)&&location.hash!=='#checkout')history.replaceState(null,'','#checkout');
  paintOrder=()=>{
   const list=order();
   $('[data-sf-empty]',box).hidden=!!list.length;$('[data-sf-filled]',box).hidden=!list.length;
@@ -185,6 +212,7 @@ function cartPage(){
    info.append(link,each);item.append(info);
    input.type='number';input.min=1;input.value=x.qty;input.setAttribute('aria-label','Quantity of '+x.title);
    const cell=()=>total.replaceChildren(gone.has(x.id)?'':priceNode([[x.cents,x.qty]]));
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}};
    input.onchange=()=>{x.qty=Math.min(9999,Math.max(1,parseInt(input.value,10)||1));input.value=x.qty;save(order().map(y=>y.id===x.id?{...y,qty:x.qty}:y));cell();facts()};
    drop.type='button';drop.onclick=()=>{save(order().filter(y=>y.id!==x.id));gone.delete(x.id);paintOrder()};
    q.append(input,' ',drop);cell();row.append(item,q,total);return row
@@ -209,9 +237,9 @@ function cartPage(){
  form.addEventListener('submit',e=>{
   facts();
   if(send.disabled){e.preventDefault();e.stopImmediatePropagation();return}
-  try{sessionStorage.setItem('sf.ref',ref)}catch{}
+  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:'Total without shipping: '+say(good().map(x=>[x.cents,x.qty]))}))}catch{}
   setTimeout(()=>{sending=true;send.disabled=true;send.textContent='Sending…'});
-  setTimeout(()=>{sending=false;send.textContent='Place order request';facts()},15000)
+  setTimeout(()=>{sending=false;send.textContent='Place order';facts()},15000)
  },true)
 }
 function ordering(){

@@ -1,54 +1,82 @@
-{%- comment -%} International order form, on the cart page. Stays hidden in Pakistan; assets/sf-international.js shows and fills it for visitors abroad. The order goes to the store email through Shopify's contact form. {%- endcomment -%}
+{%- comment -%} International order: cart, checkout page (#checkout) and confirmation. Stays hidden in Pakistan; assets/sf-international.js shows and fills it for visitors abroad. The order goes to the store email through Shopify's contact form. {%- endcomment -%}
 <section class="cart container" data-sf-order hidden>
-  <h1>Your international order</h1>
   {%- form 'contact', class: 'form', id: 'sf-order-form' -%}
     {%- if form.posted_successfully? -%}
-      <div class="form__success" role="status" data-sf-sent>{% render 'icon', name: 'check' %}
-        <p>Thank you. We have received your order request<span data-sf-sent-ref></span>. We will reply with the shipping cost and how to pay. Nothing has been charged.</p></div>
-      <p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+      <div class="sf-done" role="status" data-sf-sent>
+        <span class="sf-done__tick">{% render 'icon', name: 'check' %}</span>
+        <h1>Order received</h1>
+        <p class="sf-done__ref">Order number<strong data-sf-sent-ref></strong></p>
+        <p>Thank you. Your order has reached us. We check stock and reply<span data-sf-sent-to></span> with the shipping cost and how to pay. Nothing has been charged.</p>
+        <ul class="sf-mini" data-sf-sent-lines></ul>
+        <p data-sf-sent-total></p>
+        <p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+      </div>
     {%- else -%}
-      {%- if form.errors -%}<div class="form__errors" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <h1 data-sf-title>Your international order</h1>
+      {%- if form.errors -%}<div class="form__errors" role="alert" data-sf-errors>{{ form.errors | default_errors }}</div>{%- endif -%}
       <div data-sf-empty hidden>
         <p>Your order is empty.</p>
         <p><a class="btn" href="{{ routes.all_products_collection_url }}">See all designs</a></p>
       </div>
-      <div class="cart__layout" data-sf-filled hidden>
-        <div>
+      <div data-sf-filled hidden>
+        <div class="cart__layout" data-sf-step="cart">
           <table class="cart__table">
             <thead><tr><th scope="col">Design</th><th scope="col">Quantity</th><th scope="col">Total</th></tr></thead>
             <tbody data-sf-lines></tbody>
           </table>
-          <h2 class="h4">Order information</h2>
-          <div class="form__grid">
-            <label>Full name*<input type="text" name="contact[Name]" required maxlength="100" autocomplete="name"></label>
-            <label>Business name (optional)<input type="text" name="contact[Business name]" maxlength="100" autocomplete="organization"></label>
-            <label>Email*<input type="email" name="contact[email]" required maxlength="150" autocomplete="email"></label>
-            <label>Phone with country code*<input type="tel" name="contact[Phone]" required minlength="7" maxlength="25" pattern="[+0-9 ()\-]{7,25}" title="Numbers only, with the country code" autocomplete="tel" placeholder="+"></label>
-            <label class="form__full">Street address*<input type="text" name="contact[Address]" required maxlength="200" autocomplete="street-address"></label>
-            <label>City*<input type="text" name="contact[City]" required maxlength="100" autocomplete="address-level2"></label>
-            <label>State, province or region<input type="text" name="contact[State or region]" maxlength="100" autocomplete="address-level1"></label>
-            <label>Postal or ZIP code<input type="text" name="contact[Postal code]" maxlength="20" autocomplete="postal-code"></label>
-            <label>Country*<select name="contact[Country]" required data-sf-country></select></label>
-            <label class="form__full">Note (optional)<textarea name="contact[Note]" rows="3" maxlength="1000"></textarea></label>
-          </div>
-          <input type="hidden" name="contact[Form]" value="INTERNATIONAL ORDER">
-          <input type="hidden" name="contact[Order reference]" data-sf-ref>
-          <input type="hidden" name="contact[Pieces]" data-sf-pieces>
-          <input type="hidden" name="contact[Order total]" data-sf-total>
-          <input type="hidden" name="contact[Exchange rate]" data-sf-rate>
-          <textarea name="contact[body]" data-sf-body hidden aria-hidden="true" tabindex="-1"></textarea>
+          <aside class="cart__summary">
+            <dl class="cart__totals">
+              <div><dt>Pieces</dt><dd data-sf-count></dd></div>
+              <div><dt>Shipping</dt><dd>Confirmed after you order</dd></div>
+              <div class="cart__grand"><dt>Total without shipping</dt><dd data-sf-sum></dd></div>
+            </dl>
+            <p class="cart__moq" role="status" data-sf-problem></p>
+            <a class="btn btn--block" href="#checkout" data-sf-next>Checkout</a>
+          </aside>
         </div>
-        <aside class="cart__summary">
-          <dl class="cart__totals">
-            <div><dt>Pieces</dt><dd data-sf-count></dd></div>
-            <div><dt>Shipping</dt><dd>Confirmed after you order</dd></div>
-            <div class="cart__grand"><dt>Total without shipping</dt><dd data-sf-sum></dd></div>
-          </dl>
-          <p class="cart__moq" role="status" data-sf-problem></p>
-          <button type="submit" class="btn btn--block" data-sf-send>Place order request</button>
-          <p class="small text-muted">You pay nothing now. We check stock and reply with the shipping cost and how to pay.</p>
-          <p class="small text-muted">{{ 'forms.privacy' | t }}</p>
-        </aside>
+        <div class="cart__layout sf-checkout" data-sf-step="checkout">
+          <div>
+            <p class="sf-crumbs"><a href="#cart">Cart</a> <span aria-hidden="true">›</span> <strong>Checkout</strong> <span aria-hidden="true">›</span> Order received</p>
+            <h2 class="h4">Contact</h2>
+            <div class="form__grid">
+              <label>Email*<input type="email" name="contact[email]" required maxlength="150" autocomplete="email"></label>
+              <label>Phone with country code*<input type="tel" name="contact[Phone]" required minlength="7" maxlength="25" pattern="[+0-9 ()\-]{7,25}" title="Numbers only, with the country code" autocomplete="tel" placeholder="+"></label>
+            </div>
+            <h2 class="h4">Delivery</h2>
+            <div class="form__grid">
+              <label class="form__full">Country*<select name="contact[Country]" required data-sf-country></select></label>
+              <label>Full name*<input type="text" name="contact[Name]" required maxlength="100" autocomplete="name"></label>
+              <label>Business name (optional)<input type="text" name="contact[Business name]" maxlength="100" autocomplete="organization"></label>
+              <label class="form__full">Street address*<input type="text" name="contact[Address]" required maxlength="200" autocomplete="street-address"></label>
+              <label>City*<input type="text" name="contact[City]" required maxlength="100" autocomplete="address-level2"></label>
+              <label>State, province or region<input type="text" name="contact[State or region]" maxlength="100" autocomplete="address-level1"></label>
+              <label>Postal or ZIP code<input type="text" name="contact[Postal code]" maxlength="20" autocomplete="postal-code"></label>
+              <label class="form__full">Order note (optional)<textarea name="contact[Note]" rows="3" maxlength="1000"></textarea></label>
+            </div>
+            <h2 class="h4">Shipping method</h2>
+            <p class="sf-box">International shipping. We confirm the cost for your address after you order.</p>
+            <h2 class="h4">Payment</h2>
+            <p class="sf-box">You pay nothing now. We reply with how to pay once stock and shipping are confirmed.</p>
+            <input type="hidden" name="contact[Form]" value="INTERNATIONAL ORDER">
+            <input type="hidden" name="contact[Order reference]" data-sf-ref>
+            <input type="hidden" name="contact[Pieces]" data-sf-pieces>
+            <input type="hidden" name="contact[Order total]" data-sf-total>
+            <input type="hidden" name="contact[Exchange rate]" data-sf-rate>
+            <textarea name="contact[body]" data-sf-body hidden aria-hidden="true" tabindex="-1"></textarea>
+          </div>
+          <aside class="cart__summary">
+            <h2 class="h4">Order summary</h2>
+            <ul class="sf-mini" data-sf-mini></ul>
+            <dl class="cart__totals">
+              <div><dt>Pieces</dt><dd data-sf-count></dd></div>
+              <div><dt>Shipping</dt><dd>Confirmed after you order</dd></div>
+              <div class="cart__grand"><dt>Total without shipping</dt><dd data-sf-sum></dd></div>
+            </dl>
+            <p class="cart__moq" role="status" data-sf-problem></p>
+            <button type="submit" class="btn btn--block" data-sf-send>Place order</button>
+            <p class="small text-muted">{{ 'forms.privacy' | t }}</p>
+          </aside>
+        </div>
       </div>
     {%- endif -%}
   {%- endform -%}
