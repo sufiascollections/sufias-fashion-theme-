@@ -36,9 +36,11 @@ const MONEY=/(?:\bRs\.?|\bPKR|₨)\s*(\d[\d,]*(?:\.\d+)?)(?:(\s*(?:to|-|–)\s*)
 const hasMoney=text=>text.search(MONEY)>=0;
 const SKIP='script,style,noscript,template,textarea,.sf-price';
 const parts=new WeakMap();
-let rate=0,ccy='USD',format,digits=2,settled=false;
+/* Delivery abroad: a flat charge per order, set by the owner in US dollars. The markup does not apply to it. */
+const DELIVERY_USD=25,DELIVERY='delivery';
+let rate=0,usd=0,ccy='USD',format,digits=2,settled=false;
 const cents=s=>Math.round(parseFloat(s.replace(/,/g,''))*100);
-const local=c=>{const f=10**digits;return Math.round(c/100*MARKUP*rate*f+1e-7)/f};
+const local=c=>{const f=10**digits;return Math.round((c===DELIVERY?DELIVERY_USD*rate/usd:c/100*MARKUP*rate)*f+1e-7)/f};
 const say=list=>!settled?'…':rate?format.format(list.reduce((sum,[c,n])=>sum+local(c)*n,0)):'Price pending';
 /* Totals are the sum of the prices shown, so that they always add up. */
 function linesOf(el){
@@ -107,10 +109,10 @@ function reword(){
   if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,'Order online from '+name)}
  }
  for(const step of document.querySelectorAll('.step__title'))if(/whatsapp/i.test(step.textContent)){
-  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. We reply with the shipping cost and how to pay.')
+  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. Delivery is a flat charge per order. We reply with how to pay.')
  }
  for(const li of document.querySelectorAll('.product__assure li'))if(/lahore|postex/i.test(li.textContent))
-  set(li.querySelector('span:last-child'),'Shipping is not included in the price. We confirm it after you order, before you pay.');
+  set(li.querySelector('span:last-child'),'International delivery is one flat charge per order, shown in your cart.');
  document.querySelectorAll('main :is(p,li,td,summary,h2,h3,h4,h5,h6,.section__sub)').forEach(el=>{
   if(el.isConnected&&!el.closest('form,.product__assure,.trust,.card')&&!el.querySelector('p,li,table,div,form'))cut(el)
  })
@@ -181,15 +183,15 @@ function cartPage(){
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  function facts(){
-  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]);
+  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]),ship=[[DELIVERY,1]],grand=[...sum,...ship];
   const problem=!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
-  all('[data-sf-count]').forEach(el=>{el.textContent=n});all('[data-sf-sum]').forEach(el=>el.replaceChildren(priceNode(sum)));
+  all('[data-sf-count]').forEach(el=>{el.textContent=n});for(const [sel,v] of [['sum',sum],['ship',ship],['grand',grand]])all('[data-sf-'+sel+']').forEach(el=>el.replaceChildren(priceNode(v)));
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
   mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[x.cents,x.qty]]));return li}));
   blocked=!!problem;step();send.disabled=!!problem||checking||sending;
-  $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(sum)+' (without shipping)';
+  $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(grand)+' (delivery included)';
   $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+'; prices are Pakistan price x '+MARKUP;
-  $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[x.cents,1]])+' = '+say([[x.cents,x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,'Total without shipping: '+say(sum),'Shipping and payment: to be confirmed with the customer.'].join('\n')
+  $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[x.cents,1]])+' = '+say([[x.cents,x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,'Subtotal: '+say(sum),'International delivery: '+say(ship)+(ccy==='USD'?'':' (USD '+DELIVERY_USD+')'),'Total: '+say(grand),'Payment: to be confirmed with the customer.'].join('\n')
  }
  let sending=false,blocked=false;
  /* /cart#checkout is the second page. It opens only for an order that can be placed. */
@@ -237,7 +239,7 @@ function cartPage(){
  form.addEventListener('submit',e=>{
   facts();
   if(send.disabled){e.preventDefault();e.stopImmediatePropagation();return}
-  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:'Total without shipping: '+say(good().map(x=>[x.cents,x.qty]))}))}catch{}
+  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:'International delivery: '+say([[DELIVERY,1]])+'. Total: '+say([...good().map(x=>[x.cents,x.qty]),[DELIVERY,1]])}))}catch{}
   setTimeout(()=>{sending=true;send.disabled=true;send.textContent='Sending…'});
   setTimeout(()=>{sending=false;send.textContent='Place order';facts()},15000)
  },true)
@@ -265,7 +267,7 @@ function bar(){
  change.type='button';change.textContent='Change country';change.onclick=()=>region.change();
  b.append(line,' ',change);host.replaceChildren(a,b);label()
 }
-const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+' Shipping is not included.'};
+const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate?' Delivery '+say([[DELIVERY,1]])+' per order.':'')};
 
 /* Exchange rates */
 const fresh=r=>r?.base_code==='PKR'&&r.rates?.PKR===1&&Math.abs(Date.now()/1000-r.time_last_update_unix)<172800;
@@ -284,9 +286,9 @@ function use(r){
  /* If Shopify itself already prices this page for another market, adding the markup here would count it twice. */
  if(r&&region.currency==='PKR'&&region.country==='PK'){
   ccy=r.rates[codes[code]]>0?codes[code]:'USD';
-  const v=r.rates[ccy];
-  if(Number.isFinite(v)&&v>0){
-   rate=v;format=new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'code'});
+  const v=r.rates[ccy],d=r.rates.USD;
+  if(Number.isFinite(v)&&v>0&&d>0){
+   rate=v;usd=d;format=new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'code'});
    digits=format.resolvedOptions().maximumFractionDigits
   }
  }

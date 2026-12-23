@@ -6,7 +6,7 @@
         <span class="sf-done__tick">{% render 'icon', name: 'check' %}</span>
         <h1>Order received</h1>
         <p class="sf-done__ref">Order number<strong data-sf-sent-ref></strong></p>
-        <p>Thank you. Your order has reached us. We check stock and reply<span data-sf-sent-to></span> with the shipping cost and how to pay. Nothing has been charged.</p>
+        <p>Thank you. Your order has reached us. We check stock and reply<span data-sf-sent-to></span> with how to pay. Nothing has been charged.</p>
         <ul class="sf-mini" data-sf-sent-lines></ul>
         <p data-sf-sent-total></p>
         <p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
@@ -27,8 +27,9 @@
           <aside class="cart__summary">
             <dl class="cart__totals">
               <div><dt>Pieces</dt><dd data-sf-count></dd></div>
-              <div><dt>Shipping</dt><dd>Confirmed after you order</dd></div>
-              <div class="cart__grand"><dt>Total without shipping</dt><dd data-sf-sum></dd></div>
+              <div><dt>Subtotal</dt><dd data-sf-sum></dd></div>
+              <div><dt>International delivery</dt><dd data-sf-ship></dd></div>
+              <div class="cart__grand"><dt>Total</dt><dd data-sf-grand></dd></div>
             </dl>
             <p class="cart__moq" role="status" data-sf-problem></p>
             <a class="btn btn--block" href="#checkout" data-sf-next>Checkout</a>
@@ -54,9 +55,9 @@
               <label class="form__full">Order note (optional)<textarea name="contact[Note]" rows="3" maxlength="1000"></textarea></label>
             </div>
             <h2 class="h4">Shipping method</h2>
-            <p class="sf-box">International shipping. We confirm the cost for your address after you order.</p>
+            <p class="sf-box">International delivery, one flat charge per order: <strong data-sf-ship></strong></p>
             <h2 class="h4">Payment</h2>
-            <p class="sf-box">You pay nothing now. We reply with how to pay once stock and shipping are confirmed.</p>
+            <p class="sf-box">You pay nothing now. We reply with how to pay once stock is confirmed.</p>
             <input type="hidden" name="contact[Form]" value="INTERNATIONAL ORDER">
             <input type="hidden" name="contact[Order reference]" data-sf-ref>
             <input type="hidden" name="contact[Pieces]" data-sf-pieces>
@@ -69,8 +70,9 @@
             <ul class="sf-mini" data-sf-mini></ul>
             <dl class="cart__totals">
               <div><dt>Pieces</dt><dd data-sf-count></dd></div>
-              <div><dt>Shipping</dt><dd>Confirmed after you order</dd></div>
-              <div class="cart__grand"><dt>Total without shipping</dt><dd data-sf-sum></dd></div>
+              <div><dt>Subtotal</dt><dd data-sf-sum></dd></div>
+              <div><dt>International delivery</dt><dd data-sf-ship></dd></div>
+              <div class="cart__grand"><dt>Total</dt><dd data-sf-grand></dd></div>
             </dl>
             <p class="cart__moq" role="status" data-sf-problem></p>
             <button type="submit" class="btn btn--block" data-sf-send>Place order</button>
