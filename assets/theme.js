@@ -440,8 +440,7 @@
   document.addEventListener('shopify:section:load', all);
 })();
 
-/* Product cards in grids: photos change by themselves while the card is on screen.
-   Cards inside a slider are skipped, they already move. */
+/* Product cards: photos slide by themselves while the card is on screen */
 (() => {
   const saveData = navigator.connection && navigator.connection.saveData;
   if (saveData || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -449,22 +448,30 @@
   const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) onScreen.add(x.target); else onScreen.delete(x.target); }), { threshold: .5 });
   let total = 0;
   const init = () => document.querySelectorAll('.card__media[data-photos]').forEach((el) => {
-    if (el.dataset.ready || el.closest('[data-pslider]')) return;
+    const base = el.querySelector('img');
+    if (el.dataset.ready || !base) return;
     el.dataset.ready = '1';
-    el._show = { urls: el.dataset.photos.split('|'), layers: [], at: 0, turn: total++ % 4 };
+    el._show = { urls: el.dataset.photos.split('|'), layers: [base], at: 0, turn: total++ % 4 };
     io.observe(el);
   });
+  const slide = { duration: 600, easing: 'ease' };
   const next = (el) => {
-    const s = el._show, to = (s.at + 1) % (s.urls.length + 1);
-    if (to === 0) { s.layers.forEach((l) => l && l.classList.remove('is-on')); s.at = 0; return; }
-    let layer = s.layers[to - 1];
-    if (!layer) {
-      layer = s.layers[to - 1] = new Image();
-      layer.alt = ''; layer.className = 'card__photo'; layer.src = s.urls[to - 1];
-      el.insertBefore(layer, s.layers[to - 2] ? s.layers[to - 2].nextSibling : el.firstElementChild.nextSibling);
+    const s = el._show, to = (s.at + 1) % (s.urls.length + 1), out = s.layers[s.at];
+    let photo = s.layers[to];
+    if (!photo) {
+      photo = s.layers[to] = new Image();
+      photo.alt = ''; photo.className = 'card__photo'; photo.src = s.urls[to - 1];
+      s.layers[to - 1].after(photo);
     }
-    if (!layer.complete || !layer.naturalWidth) return; /* still loading: try again next turn */
-    layer.classList.add('is-on'); s.at = to;
+    if (!photo.complete || !photo.naturalWidth) { /* still loading: slide as soon as it is ready */
+      photo.onload = () => { if (s.at === to - 1 && onScreen.has(el)) next(el); };
+      return;
+    }
+    s.at = to;
+    photo.style.opacity = 1;
+    if (!photo.animate) { out.style.opacity = 0; return; }
+    photo.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], slide);
+    out.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], slide).onfinish = () => { if (s.layers[s.at] !== out) out.style.opacity = 0; };
   };
   const run = () => {
     let beat = 0;

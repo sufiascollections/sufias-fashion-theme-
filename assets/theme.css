@@ -403,6 +403,5 @@ details[open]>summary svg{transform:rotate(180deg)}
 .pslider__bar{height:4px;background:var(--border);border-radius:4px;margin-top:1rem;overflow:hidden}
 .pslider__bar span{display:block;height:100%;width:25%;background:var(--accent);border-radius:4px;transition:transform .35s ease,width .35s ease}
 
-/* Product card photos that change by themselves */
-.card__media img.card__photo{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform .4s}
-.card__media img.card__photo.is-on{opacity:1}
+/* Product card photos that slide by themselves */
+.card__media img.card__photo{position:absolute;inset:0;opacity:0}
