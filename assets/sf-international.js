@@ -113,6 +113,12 @@ function reword(){
  }
  for(const li of document.querySelectorAll('.product__assure li'))if(/lahore|postex/i.test(li.textContent))
   set(li.querySelector('span:last-child'),'International delivery is one flat charge per order, shown in your cart.');
+ /* Pakistan's delivery terms and the old freight quote answer give way to the flat charge. */
+ const flat='Delivery outside Pakistan is USD '+DELIVERY_USD+' per order. It is added to the total in your cart.';
+ for(const p of document.querySelectorAll('main :is(p,li)'))if(!p.children.length){
+  if(/freight quote/i.test(p.textContent))set(p,'Yes. '+flat);
+  else if(/free in(?:side)? Lahore/i.test(p.textContent))set(p,p.textContent.replace(/(?:Delivery is )?free in(?:side)? Lahore[\s\S]*$/i,flat))
+ }
  document.querySelectorAll('main :is(p,li,td,summary,h2,h3,h4,h5,h6,.section__sub)').forEach(el=>{
   if(el.isConnected&&!el.closest('form,.product__assure,.trust,.card')&&!el.querySelector('p,li,table,div,form'))cut(el)
  })
