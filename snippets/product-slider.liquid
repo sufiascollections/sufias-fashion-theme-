@@ -1,0 +1,15 @@
+{%- comment -%}
+  Auto-sliding row of product cards. Behaviour: "Product slider" in assets/theme.js.
+  slides: HTML, each card wrapped in <div class="pslider__slide">
+  seconds: time between slides, 0 = off
+{%- endcomment -%}
+<div class="pslider" data-pslider data-autoplay="{{ seconds }}">
+  <button type="button" class="pslider__arrow pslider__arrow--prev" data-pslider-prev aria-label="Previous designs">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="pslider__track" data-pslider-track>{{ slides }}</div>
+  <button type="button" class="pslider__arrow pslider__arrow--next" data-pslider-next aria-label="Next designs">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="pslider__bar" aria-hidden="true"><span data-pslider-bar></span></div>
+</div>

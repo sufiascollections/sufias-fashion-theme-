@@ -30,7 +30,7 @@
 <section class="product container" data-product data-product-title="{{ product.title | escape }}" data-product-url="{{ shop.url }}{{ product.url }}">
   <div class="product__gallery">
     {%- assign main = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
-    <div class="gallery__main">
+    <div class="gallery__main" data-autoplay="{{ section.settings.gallery_seconds }}">
       {%- if main -%}
         {{ main.preview_image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 680, 750, 1000, 1300, 1600', sizes: '(min-width: 990px) 55vw, calc(100vw - 2rem)', alt: main.alt | default: product.title, data-gallery-main: 'true' }}
       {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
@@ -325,6 +325,7 @@
   "name": "Product",
   "class": "section-main-product",
   "settings": [
+    { "type": "range", "id": "gallery_seconds", "label": "Photos: auto-slide every (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "show_tiers", "label": "Show price tier table", "default": true },
     { "type": "page", "id": "fabric_page", "label": "Fabric and care page (optional)" },
     { "type": "page", "id": "size_page", "label": "Size guide page (optional)", "info": "Leave empty to show the built-in size chart." },

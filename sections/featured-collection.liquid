@@ -6,15 +6,7 @@
       <h2>{{ section.settings.heading | default: c.title }}</h2>
       {%- if c != blank -%}<a class="link-arrow" href="{{ c.url }}">{{ 'general.view_all' | t }} &rarr;</a>{%- endif -%}
     </div>
-    {%- if is_slider -%}
-    <div class="pslider" data-pslider data-autoplay="{{ section.settings.autoplay_seconds }}">
-      <button type="button" class="pslider__arrow pslider__arrow--prev" data-pslider-prev aria-label="Previous designs">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="pslider__track" data-pslider-track>
-    {%- else -%}
-    <div class="grid grid--products">
-    {%- endif -%}
+    {%- capture cards -%}
       {%- assign extra = section.settings.extra_products -%}
       {%- assign extra_count = extra.count | default: 0 -%}
       {%- assign extra_ids = '|' -%}
@@ -43,83 +35,14 @@
           {%- if is_slider -%}</div>{%- endif -%}
         {%- endfor -%}
       {%- endif -%}
+    {%- endcapture -%}
     {%- if is_slider -%}
-      </div>
-      <button type="button" class="pslider__arrow pslider__arrow--next" data-pslider-next aria-label="Next designs">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="pslider__bar" aria-hidden="true"><span data-pslider-bar></span></div>
-    </div>
+      {% render 'product-slider', slides: cards, seconds: section.settings.autoplay_seconds %}
     {%- else -%}
-    </div>
+      <div class="grid grid--products">{{ cards }}</div>
     {%- endif -%}
   </div>
 </section>
-{% stylesheet %}
-.pslider{position:relative}
-.pslider__track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}
-.pslider__track::-webkit-scrollbar{display:none}
-.pslider__slide{flex:0 0 calc((100% - 1rem) / 2);min-width:0;scroll-snap-align:start;display:flex}
-.pslider__slide > *{width:100%}
-@media (min-width:750px){.pslider__slide{flex-basis:calc((100% - 2rem) / 3)}}
-@media (min-width:1100px){.pslider__track{gap:1.25rem}.pslider__slide{flex-basis:calc((100% - 3.75rem) / 4)}}
-.pslider__arrow{position:absolute;top:38%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);padding:0}
-.pslider__arrow:hover{color:var(--accent);border-color:var(--accent)}
-.pslider__arrow--prev{left:-6px}
-.pslider__arrow--next{right:-6px}
-@media (min-width:1340px){.pslider__arrow--prev{left:-22px}.pslider__arrow--next{right:-22px}}
-.pslider__arrow[disabled]{opacity:.35;cursor:default}
-.pslider__bar{height:4px;background:var(--border);border-radius:4px;margin-top:1rem;overflow:hidden}
-.pslider__bar span{display:block;height:100%;width:25%;background:var(--accent);border-radius:4px;transition:transform .35s ease,width .35s ease}
-{% endstylesheet %}
-{% javascript %}
-(() => {
-  const init = (root) => {
-    if (root.dataset.ready) return; root.dataset.ready = '1';
-    const track = root.querySelector('[data-pslider-track]');
-    const prev = root.querySelector('[data-pslider-prev]');
-    const next = root.querySelector('[data-pslider-next]');
-    const bar = root.querySelector('[data-pslider-bar]');
-    const secs = parseFloat(root.dataset.autoplay) || 0;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const step = () => { const s = track.children[0]; if (!s) return track.clientWidth; const gap = parseFloat(getComputedStyle(track).columnGap) || 0; return s.getBoundingClientRect().width + gap; };
-    const max = () => track.scrollWidth - track.clientWidth;
-    const update = () => {
-      const m = max();
-      const fits = m <= 2;
-      prev.hidden = next.hidden = fits; bar.parentNode.hidden = fits;
-      const vis = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
-      bar.style.width = (vis * 100) + '%';
-      const pos = m > 0 ? track.scrollLeft / m : 0;
-      bar.style.transform = 'translateX(' + (pos * (1 / vis - 1) * 100) + '%)';
-    };
-    const go = (dir) => {
-      const m = max();
-      if (dir > 0 && track.scrollLeft >= m - 4) track.scrollTo({ left: 0 });
-      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: m });
-      else track.scrollBy({ left: dir * step() });
-    };
-    let timer = null, paused = false, seen = !('IntersectionObserver' in window);
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (secs > 0 && !reduce && !paused && seen) timer = setInterval(() => { if (!document.hidden) go(1); }, secs * 1000); };
-    prev.addEventListener('click', () => { go(-1); start(); });
-    next.addEventListener('click', () => { go(1); start(); });
-    root.addEventListener('mouseenter', () => { paused = true; stop(); });
-    root.addEventListener('mouseleave', () => { paused = false; start(); });
-    root.addEventListener('focusin', () => { paused = true; stop(); });
-    root.addEventListener('focusout', () => { paused = false; start(); });
-    track.addEventListener('touchstart', () => { paused = true; stop(); }, { passive: true });
-    track.addEventListener('touchend', () => { paused = false; setTimeout(start, 3000); }, { passive: true });
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener('resize', update);
-    if (!seen) new IntersectionObserver((en) => { seen = en[0].isIntersecting; start(); }, { threshold: .2 }).observe(root);
-    update(); start();
-  };
-  const all = () => document.querySelectorAll('[data-pslider]').forEach(init);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
-  document.addEventListener('shopify:section:load', all);
-})();
-{% endjavascript %}
 {% schema %}
 {
   "name": "Featured collection",

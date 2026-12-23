@@ -38,6 +38,8 @@
   };
   document.querySelectorAll('[data-thumb]').forEach((b) => b.addEventListener('click', () => {
     if (!mainImg) return;
+    /* Keep the first photo's shape so the page below never jumps */
+    if (!mainImg.style.aspectRatio && mainImg.clientHeight) { mainImg.style.aspectRatio = mainImg.clientWidth + ' / ' + mainImg.clientHeight; mainImg.style.objectFit = 'contain'; }
     mainImg.removeAttribute('srcset');
     mainImg.src = fitPhoto(b.dataset.thumb);
     document.querySelectorAll('[data-thumb]').forEach((x) => x.removeAttribute('aria-current'));
@@ -57,7 +59,9 @@
       if (i < 0) i = 0;
       const n = t[(i + step + t.length) % t.length];
       n.click();
-      n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      /* Scroll only the thumbnail row, never the page */
+      const row = n.closest('.gallery__thumbs');
+      if (row) row.scrollLeft += n.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - n.offsetWidth) / 2;
     };
     const prev = galleryMain.querySelector('[data-gallery-prev]');
     const next = galleryMain.querySelector('[data-gallery-next]');
@@ -76,6 +80,40 @@
       if (e.target.closest('input, textarea, select, [role="tab"]')) return;
       go(e.key === 'ArrowRight' ? 1 : -1);
     });
+
+    /* Auto-slide: waits 10 s after the buyer touches the photos or picks a colour */
+    const secs = parseFloat(galleryMain.dataset.autoplay) || 0;
+    const count = galleryMain.querySelector('[data-gallery-count]');
+    if (secs > 0 && thumbs().length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let timer = null, seen = !('IntersectionObserver' in window), hover = false, auto = false, turn = 0;
+      const wait = (ms) => { clearTimeout(timer); turn++; timer = setTimeout(tick, ms); };
+      const tick = () => {
+        if (hover || !seen || document.hidden || galleryMain.querySelector(':focus-visible')) return wait(1000);
+        const t = thumbs(), mine = ++turn;
+        const n = t[(Math.max(0, t.findIndex((x) => x.hasAttribute('aria-current'))) + 1) % t.length];
+        const pre = new Image();
+        const done = (ok) => {
+          if (mine !== turn) return;
+          if (ok && !hover && seen) {
+            auto = true; if (count) count.setAttribute('aria-live', 'off');
+            go(1);
+            auto = false;
+            if (mainImg.animate) mainImg.animate([{ transform: 'translateX(6%)', opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'ease-out' });
+          }
+          wait(secs * 1000);
+        };
+        pre.onload = () => done(true); pre.onerror = () => done(false);
+        pre.src = fitPhoto(n.dataset.thumb);
+      };
+      const hold = () => { if (auto) return; if (count) count.setAttribute('aria-live', 'polite'); wait(10000); };
+      const box = galleryMain.closest('.product__gallery') || galleryMain;
+      thumbs().forEach((b) => b.addEventListener('click', hold));
+      box.addEventListener('touchstart', hold, { passive: true });
+      box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+      box.addEventListener('pointerleave', () => { hover = false; });
+      if (!seen) new IntersectionObserver((en) => { seen = en[0].isIntersecting; }, { threshold: .3 }).observe(galleryMain);
+      if (document.readyState === 'complete') wait(secs * 1000); else window.addEventListener('load', () => wait(secs * 1000));
+    }
   }
 
   const updateCartCount = (count) => document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count; });
@@ -340,11 +378,99 @@
     const load = () => fetch(rec.dataset.url).then((r) => r.text()).then((html) => {
       const tmp = document.createElement('div'); tmp.innerHTML = html;
       const inner = tmp.querySelector('[data-recommendations]');
-      if (inner && inner.innerHTML.trim()) rec.innerHTML = inner.innerHTML;
+      if (inner && inner.innerHTML.trim()) { rec.innerHTML = inner.innerHTML; document.dispatchEvent(new Event('sufias:cards')); }
     }).catch(() => {});
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
       io.observe(rec);
     } else load();
   }
+})();
+
+/* Product slider: snippets/product-slider.liquid */
+(() => {
+  const init = (root) => {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    const track = root.querySelector('[data-pslider-track]');
+    const prev = root.querySelector('[data-pslider-prev]');
+    const next = root.querySelector('[data-pslider-next]');
+    const bar = root.querySelector('[data-pslider-bar]');
+    const secs = parseFloat(root.dataset.autoplay) || 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = () => { const s = track.children[0]; if (!s) return track.clientWidth; const gap = parseFloat(getComputedStyle(track).columnGap) || 0; return s.getBoundingClientRect().width + gap; };
+    const max = () => track.scrollWidth - track.clientWidth;
+    const update = () => {
+      const m = max();
+      const fits = m <= 2;
+      prev.hidden = next.hidden = fits; bar.parentNode.hidden = fits;
+      const vis = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+      bar.style.width = (vis * 100) + '%';
+      const pos = m > 0 ? track.scrollLeft / m : 0;
+      bar.style.transform = 'translateX(' + (pos * (1 / vis - 1) * 100) + '%)';
+    };
+    const go = (dir) => {
+      const m = max();
+      if (dir > 0 && track.scrollLeft >= m - 4) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: m });
+      else track.scrollBy({ left: dir * step() });
+    };
+    let timer = null, paused = false, seen = !('IntersectionObserver' in window);
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (secs > 0 && !reduce && !paused && seen) timer = setInterval(() => { if (!document.hidden) go(1); }, secs * 1000); };
+    prev.addEventListener('click', () => { go(-1); start(); });
+    next.addEventListener('click', () => { go(1); start(); });
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { paused = true; stop(); } });
+    root.addEventListener('pointerleave', () => { paused = false; start(); });
+    root.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { paused = true; stop(); } });
+    root.addEventListener('focusout', () => { paused = false; start(); });
+    track.addEventListener('touchstart', () => { paused = true; stop(); }, { passive: true });
+    /* A swipe ends in touchcancel, not touchend, once the browser takes over the scroll */
+    let resume = null;
+    const release = () => { paused = false; clearTimeout(resume); resume = setTimeout(start, 3000); };
+    track.addEventListener('touchend', release, { passive: true });
+    track.addEventListener('touchcancel', release, { passive: true });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    if (!seen) new IntersectionObserver((en) => { seen = en[0].isIntersecting; start(); }, { threshold: .2 }).observe(root);
+    update(); start();
+  };
+  const all = () => document.querySelectorAll('[data-pslider]').forEach(init);
+  all();
+  document.addEventListener('sufias:cards', all);
+  document.addEventListener('shopify:section:load', all);
+})();
+
+/* Product cards in grids: photos change by themselves while the card is on screen.
+   Cards inside a slider are skipped, they already move. */
+(() => {
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (saveData || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const onScreen = new Set();
+  const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) onScreen.add(x.target); else onScreen.delete(x.target); }), { threshold: .5 });
+  let total = 0;
+  const init = () => document.querySelectorAll('.card__media[data-photos]').forEach((el) => {
+    if (el.dataset.ready || el.closest('[data-pslider]')) return;
+    el.dataset.ready = '1';
+    el._show = { urls: el.dataset.photos.split('|'), layers: [], at: 0, turn: total++ % 4 };
+    io.observe(el);
+  });
+  const next = (el) => {
+    const s = el._show, to = (s.at + 1) % (s.urls.length + 1);
+    if (to === 0) { s.layers.forEach((l) => l && l.classList.remove('is-on')); s.at = 0; return; }
+    let layer = s.layers[to - 1];
+    if (!layer) {
+      layer = s.layers[to - 1] = new Image();
+      layer.alt = ''; layer.className = 'card__photo'; layer.src = s.urls[to - 1];
+      el.insertBefore(layer, s.layers[to - 2] ? s.layers[to - 2].nextSibling : el.firstElementChild.nextSibling);
+    }
+    if (!layer.complete || !layer.naturalWidth) return; /* still loading: try again next turn */
+    layer.classList.add('is-on'); s.at = to;
+  };
+  const run = () => {
+    let beat = 0;
+    init();
+    document.addEventListener('sufias:cards', init);
+    setInterval(() => { beat++; if (!document.hidden) onScreen.forEach((el) => { if (el._show.turn === beat % 4) next(el); }); }, 900);
+  };
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
 })();

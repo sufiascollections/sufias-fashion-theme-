@@ -142,8 +142,8 @@
       if(moved){moved=false;return;}
       if(i===cur){var a=cards[i].querySelector('a');if(a)a.click();}else{go(i);start();}
     });});
-    root.addEventListener('mouseenter',function(){hover=true;stop();});
-    root.addEventListener('mouseleave',function(){hover=false;start();});
+    root.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;stop();}});
+    root.addEventListener('pointerleave',function(){hover=false;start();});
     root.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hover=true;stop();}});
     root.addEventListener('focusout',function(){hover=false;start();});
     document.addEventListener('visibilitychange',start);

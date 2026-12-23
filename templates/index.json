@@ -250,7 +250,9 @@
       "settings": {
         "heading": "Best-selling wholesale designs",
         "collection": "hot-collections",
-        "limit": 8
+        "limit": 8,
+        "slider": true,
+        "autoplay_seconds": 4
       }
     },
     "private": {

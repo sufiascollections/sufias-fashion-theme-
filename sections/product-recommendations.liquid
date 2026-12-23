@@ -1,10 +1,11 @@
-<section class="section" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent=related">
+<section class="section" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
   <div class="container">
     <div class="section__head"><h2>{{ section.settings.heading }}</h2></div>
-    <div class="grid grid--products">
-      {%- for p in recommendations.products -%}{% render 'product-card', card_product: p, lazy_load: 'lazy' %}{%- endfor -%}
-    </div>
+    {%- capture cards -%}
+      {%- for p in recommendations.products -%}<div class="pslider__slide">{% render 'product-card', card_product: p, lazy_load: 'lazy' %}</div>{%- endfor -%}
+    {%- endcapture -%}
+    {% render 'product-slider', slides: cards, seconds: section.settings.autoplay_seconds %}
   </div>
   {%- endif -%}
 </section>
@@ -12,6 +13,9 @@
 {
   "name": "Related designs",
   "class": "section-recommendations",
-  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Add these to the same order" }]
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Add these to the same order" },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 4, "max": 10, "step": 1, "default": 8 },
+    { "type": "range", "id": "autoplay_seconds", "label": "Auto-slide every (seconds, 0 = off)", "min": 0, "max": 10, "step": 1, "default": 4 }
+  ]
 }
 {% endschema %}

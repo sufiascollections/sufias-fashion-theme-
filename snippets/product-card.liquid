@@ -15,9 +15,25 @@
       assign colours = option.values.size
     endif
   endfor
+  assign more_photos = ''
+  assign more_count = 0
+  for im in card_product.images
+    if im.id == card_product.featured_image.id
+      continue
+    endif
+    if more_count == 3
+      break
+    endif
+    assign more_count = more_count | plus: 1
+    assign photo_url = im | image_url: width: 480
+    if more_count > 1
+      assign more_photos = more_photos | append: '|'
+    endif
+    assign more_photos = more_photos | append: photo_url
+  endfor
 -%}
 <article class="card">
-  <a class="card__media" href="{{ card_product.url }}">
+  <a class="card__media" href="{{ card_product.url }}"{% if more_count > 0 %} data-photos="{{ more_photos | escape }}"{% endif %}>
     {%- if img -%}
       {{ img | image_url: width: 800 | image_tag:
         loading: lazy_load,

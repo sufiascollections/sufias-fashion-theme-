@@ -135,8 +135,8 @@
     function stop(){clearInterval(timer);timer=null;}
     function start(){stop();if(secs>0&&!reduce&&loaded&&!hover&&seen&&!document.hidden&&n>1)timer=setInterval(function(){show(cur+1);},secs*1000);}
     panels.forEach(function(p,i){p.querySelector('[data-hp-tab]').addEventListener('click',function(e){show(i);if(e.detail===0)p.querySelector('.hp__btn').focus();start();});});
-    root.addEventListener('mouseenter',function(){hover=true;stop();});
-    root.addEventListener('mouseleave',function(){hover=false;start();});
+    root.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;stop();}});
+    root.addEventListener('pointerleave',function(){hover=false;start();});
     root.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){hover=true;stop();}});
     root.addEventListener('focusout',function(){hover=false;start();});
     document.addEventListener('visibilitychange',start);
