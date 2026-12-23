@@ -1,17 +1,9 @@
 {%- comment -%} International visitors: see assets/sf-international.js {%- endcomment -%}
 <style>
-html[data-sf-fail]:not(:has(#sf-confirm))::before{content:"Prices for your region could not load. Please refresh the page."!important}
-html[data-sf-wait]:not(:has(#sf-confirm))::before{content:"SUFIAS FASHION  ·  Checking your region…";display:grid;position:fixed;inset:0;place-items:center;background:#fcf6ef;color:#771e3e;font:16px Georgia,serif;z-index:2147483646;animation:sf-reveal .6s step-end}
+html[data-sf-fail]::before{content:"Prices for your region could not load. Please refresh the page."!important}
+html[data-sf-wait]::before{content:"SUFIAS FASHION  ·  Checking your region…";display:grid;position:fixed;inset:0;place-items:center;background:#fcf6ef;color:#771e3e;font:16px Georgia,serif;z-index:2147483646;animation:sf-reveal .6s step-end}
 @keyframes sf-reveal{from{opacity:0}to{opacity:1}}
 html[data-sf-wait] body{visibility:hidden}
-html[data-sf-wait] body>:not(#sf-confirm){opacity:0!important}
-html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;inset:0;z-index:2147483647;background:#fcf6ef;color:#262121;place-items:center;overflow:auto;padding:18px;font:16px/1.5 system-ui,sans-serif}
-#sf-confirm section{width:min(100%,385px);text-align:center;margin:auto}
-#sf-confirm h2{font:normal 28px/1.2 Georgia,serif;margin:18px 0}
-#sf-confirm select,#sf-confirm button{box-sizing:border-box;width:100%;border-radius:6px;padding:12px;margin-top:12px;font:inherit;min-height:46px}
-#sf-confirm select{background:white;color:#222;border:1px solid #aaa}
-#sf-confirm button{background:#771e3e;color:white;border:none;cursor:pointer}
-#sf-confirm button:disabled{opacity:.55}
 </style>
 <script>
 (function(){
@@ -22,55 +14,25 @@ html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;in
  if(/googlebot|adsbot-google|storebot-google|google-inspectiontool|googleother|mediapartners-google|bingbot|bingpreview|adidxbot|applebot|duckduckbot|yandex(bot|images)|baiduspider|slurp|petalbot|facebookexternalhit|meta-externalagent|twitterbot|linkedinbot|pinterestbot|whatsapp\/|telegrambot/i.test(navigator.userAgent))return;
  const codes='PK AC AD AE AF AG AI AL AM AO AR AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MK ML MM MN MO MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PL PM PN PS PT PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SZ TA TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
  const parse=x=>{const v=typeof x==='string'?x.trim().toUpperCase():'';return codes.includes(v)?v:''};
- const key='sf.destination.v4', home='sf.home.v1', root=document.documentElement, life=1800000;
- const api=window.sfRegion={currency:{{ cart.currency.iso_code | json }},country:{{ localization.country.iso_code | json }},change:()=>{root.setAttribute('data-sf-wait','');ask()}};
+ const home='sf.home.v1', root=document.documentElement, life=1800000;
+ const api=window.sfRegion={currency:{{ cart.currency.iso_code | json }},country:{{ localization.country.iso_code | json }}};
  /* Pakistan already confirmed in this tab during the last 30 minutes: show the page at once and re-check in the background. */
  function confirmed(){try{const t=Number(sessionStorage.getItem(home));return t>Date.now()&&t<=Date.now()+life}catch{return false}}
  function confirm(on){try{if(on)sessionStorage.setItem(home,String(Date.now()+life));else sessionStorage.removeItem(home)}catch{}}
- /* A country that the visitor picked is kept for 30 minutes after the last page. */
- function remember(c){try{sessionStorage.setItem(key,JSON.stringify({code:c,until:Date.now()+life}))}catch{}}
- function forget(){try{sessionStorage.removeItem(key)}catch{}}
- function picked(){
-   try{const v=JSON.parse(sessionStorage.getItem(key));if(v&&v.until>Date.now()&&v.until<=Date.now()+life)return parse(v.code)}catch{}
-   return ''
- }
  function load(again){
    const s=document.createElement('script');s.src={{ 'sf-international.js' | asset_url | json }}+(again?'&again=1':'');
    s.onerror=()=>{if(again)root.setAttribute('data-sf-fail','');else load(true)};
    document.head.append(s)
  }
  function show(c){
-   document.getElementById('sf-confirm')?.remove();
    if(api.code===c&&c!=='PK'){root.removeAttribute('data-sf-wait');return}
    if(api.code&&api.code!=='PK'){location.reload();return}
    api.code=c;
    if(c==='PK'){root.removeAttribute('data-sf-wait');return}
    root.setAttribute('data-sf-wait','');load()
  }
- /* The visitor's own choice. */
- function go(c){remember(c);show(c)}
- /* The country that was detected. Pakistan always wins; elsewhere an earlier choice is kept. */
- function decide(c){
-   confirm(c==='PK');
-   if(c==='PK')forget();
-   else{const own=picked();if(own){if(own!=='PK')remember(own);c=own}}
-   show(c)
- }
- function ask(){
-  const draw=()=>{
-   if(document.getElementById('sf-confirm'))return;
-   const panel=document.createElement('div');panel.id='sf-confirm';
-   panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="sf-title"><strong>SUFIAS FASHION</strong><h2 id="sf-title">Where should we deliver?</h2><p>Choose your country to see the correct prices.</p><select aria-label="Delivery country"><option value="">Select country</option></select><button type="button" disabled>Continue</button></section>';
-   const select=panel.querySelector('select'),btn=panel.querySelector('button');
-   let names;try{names=new Intl.DisplayNames('en',{type:'region'})}catch{}
-   const label=c=>{try{return names?.of(c)||c}catch{return c}};
-   for(const c of ['PK',...codes.slice(1).sort((a,b)=>label(a).localeCompare(label(b)))])select.add(new Option(label(c),c));
-   select.onchange=()=>{btn.disabled=!parse(select.value)};
-   btn.onclick=()=>{if(parse(select.value))go(select.value)};
-   document.body.append(panel);select.focus()
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw,{once:true});else draw()
- }
+ /* The country comes only from the visitor's connection. By the owner's decision nobody can pick another country or currency. */
+ function decide(c){root.removeAttribute('data-sf-fail');confirm(c==='PK');show(c)}
  /* Shopify's edge names the visitor's country in the Server-Timing header of every response. It is there as soon as the page arrives and
     is right for addresses that the suggestions endpoint misplaces. Browsers or responses without it fall back to the endpoint. */
  function pageCountry(){
@@ -99,6 +61,14 @@ html[data-sf-wait] #sf-confirm{visibility:visible;display:grid;position:fixed;in
   return
  }
  root.setAttribute('data-sf-wait','');
- (async()=>{const c=await lookup(4500)||await lookup(2500);if(c)decide(c);else{const own=picked();if(own)go(own);else ask()}})().catch(ask)
+ /* Without a country no price may show: say so, and keep trying. */
+ (async()=>{
+  for(let n=0;;n++){
+   const c=await lookup(4500);
+   if(c){decide(c);return}
+   if(n)root.setAttribute('data-sf-fail','');
+   await new Promise(resolve=>setTimeout(resolve,Math.min(30000,1000*2**n)))
+  }
+ })();
 })();
 </script>

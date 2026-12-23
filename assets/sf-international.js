@@ -27,8 +27,7 @@ css.textContent=`
 [data-sf-order] [hidden]{display:none!important}
 .sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a{text-decoration:underline}
 .sf-price{white-space:nowrap}
-@media (max-width:749px){.announcement__inner:has(.sf-region) p:first-child{display:none}.sf-region{text-align:center}}
-.sf-region button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}`;
+@media (max-width:749px){.announcement__inner:has(.sf-region) p:first-child{display:none}.sf-region{text-align:center}}`;
 document.head.append(css);
 
 /* Prices */
@@ -182,10 +181,10 @@ function cartPage(){
  old.remove();box.hidden=false;
  if($('[data-sf-sent]',box)){done(box);return}
  const all=sel=>box.querySelectorAll(sel);
- const form=$('form',box),next=$('[data-sf-next]',box),mini=$('[data-sf-mini]',box),send=$('[data-sf-send]',box),lines=$('[data-sf-lines]',box),select=$('[data-sf-country]',box),gone=new Set();
+ const form=$('form',box),next=$('[data-sf-next]',box),mini=$('[data-sf-mini]',box),send=$('[data-sf-send]',box),lines=$('[data-sf-lines]',box),land=$('[data-sf-country]',box),gone=new Set();
  const ref='SF-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
- const label=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)||c}catch{return c}};
- for(const [c,n] of Object.keys(codes).filter(c=>c!=='PK').map(c=>[c,label(c)]).sort((a,b)=>a[1].localeCompare(b[1])))select.add(new Option(n,n,c===code,c===code));
+ /* The order goes to the detected country. It cannot be changed, like the currency. */
+ if(land.add)land.add(new Option(name,name,true,true));else land.value=name;
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  function facts(){
@@ -267,11 +266,10 @@ let line;
 function bar(){
  let host=document.querySelector('.announcement__inner');
  if(!host){host=document.createElement('div');host.className='announcement';document.body.prepend(host)}
- const a=document.createElement('p'),b=document.createElement('p'),change=document.createElement('button');
+ const a=document.createElement('p'),b=document.createElement('p');
  a.textContent='Wholesale only: minimum 12 pieces per order.';
  b.className='sf-region';line=document.createElement('span');
- change.type='button';change.textContent='Change country';change.onclick=()=>region.change();
- b.append(line,' ',change);host.replaceChildren(a,b);label()
+ b.append(line);host.replaceChildren(a,b);label()
 }
 const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate?' Delivery '+say([[DELIVERY,1]])+' per suit.':'')};
 
