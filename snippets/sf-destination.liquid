@@ -31,7 +31,7 @@ html[data-sf-wait] body{visibility:hidden}
    if(c==='PK'){root.removeAttribute('data-sf-wait');return}
    root.setAttribute('data-sf-wait','');load()
  }
- /* The country comes only from the visitor's connection. By the owner's decision nobody can pick another country or currency. */
+ /* The country comes only from the visitor's connection and the device's clock. By the owner's decision nobody can pick another country or currency. */
  function decide(c){root.removeAttribute('data-sf-fail');confirm(c==='PK');show(c)}
  /* Shopify's edge names the visitor's country in the Server-Timing header of every response. It is there as soon as the page arrives and
     is right for addresses that the suggestions endpoint misplaces. Browsers or responses without it fall back to the endpoint. */
@@ -53,7 +53,9 @@ html[data-sf-wait] body{visibility:hidden}
  }
  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
  if(/[?&]view=international(&|$)/.test(location.search))try{const u=new URL(location.href);u.searchParams.delete('view');history.replaceState(null,'',u)}catch{}
- const seen=pageCountry();
+ /* A device on Pakistan's clock is in Pakistan, whatever a VPN says. A Pakistan connection also counts, even when the clock is wrong. */
+ function homeClock(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Karachi'}catch{return false}}
+ const seen=homeClock()?'PK':pageCountry();
  if(seen){decide(seen);return}
  if(confirmed()){
   api.code='PK';
