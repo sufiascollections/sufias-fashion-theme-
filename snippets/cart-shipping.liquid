@@ -1,6 +1,5 @@
 {%- comment -%}
-  Delivery details in the cart. The slabs below must match Shopify admin:
-  Markets > Pakistan > Shipping (weight-based PostEx rates) and local delivery (54xxx free).
+  Delivery details in the cart. The PostEx charges come from snippets/postex-slabs.liquid.
 {%- endcomment -%}
 {%- liquid
   assign pieces = 0
@@ -12,21 +11,19 @@
   endfor
   assign weight = cart.total_weight
   assign weight_kg = weight | divided_by: 1000.0 | round: 1
-  if weight < 1000
-    assign charge = 35000
-  elsif weight < 3000
-    assign charge = 90000
-  elsif weight < 6000
-    assign charge = 180000
-  elsif weight < 10000
-    assign charge = 280000
-  elsif weight < 20000
-    assign charge = 520000
-  elsif weight < 40000
-    assign charge = 1000000
-  else
-    assign charge = 1400000
-  endif
+  capture slabs
+    render 'postex-slabs'
+  endcapture
+  assign slabs = slabs | strip | split: ','
+  assign charge = 0
+  for slab in slabs
+    assign parts = slab | split: ':'
+    assign limit = parts[0] | plus: 0
+    if limit == 0 or weight < limit
+      assign charge = parts[1] | times: 100
+      break
+    endif
+  endfor
 -%}
 <div class="cart-ship">
   <h2 class="cart-ship__title">{% render 'icon', name: 'truck' %} {{ 'cart.ship_title' | t }}</h2>

@@ -51,8 +51,15 @@
         ]
       },
       whatsapp: {{ settings.whatsapp | json }},
+      {%- capture slabs %}{% render 'postex-slabs' %}{% endcapture %}
+      postexSlabs: {{ slabs | strip | json }},
       strings: {
         added: {{ 'cart.added' | t | json }},
+        toastAdded: {{ 'cart.toast_added' | t | json }},
+        toastPieces: {{ 'cart.toast_pieces' | t | json }},
+        toastDelivery: {{ 'cart.toast_delivery' | t | json }},
+        toastView: {{ 'cart.toast_view' | t | json }},
+        close: {{ 'cart.toast_close' | t | json }},
         error: {{ 'cart.error' | t | json }},
         pieces: {{ 'wholesale.pieces' | t | json }},
         moqLeft: {{ 'wholesale.moq_left' | t | json }},
