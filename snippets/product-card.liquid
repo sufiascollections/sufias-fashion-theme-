@@ -9,10 +9,16 @@
   endfor
   assign card_fp = fetch_priority | default: 'auto'
   assign colours = 0
+  assign size_text = ''
   for option in card_product.options_with_values
     assign oname = option.name | downcase
     if oname == 'color' or oname == 'colour'
       assign colours = option.values.size
+    elsif oname == 'size'
+      assign first_size = option.values.first | downcase
+      unless first_size contains 'free'
+        assign size_text = option.values | join: ', '
+      endunless
     endif
   endfor
   assign more_photos = ''
@@ -51,7 +57,7 @@
     {%- if settings.show_design_code and code != '' -%}<p class="card__code">{{ 'wholesale.design' | t }} {{ code }}</p>{%- endif -%}
     <h3 class="card__title"><a href="{{ card_product.url }}">{{ card_product.title | escape }}</a></h3>
     {% render 'price', target: card_product %}
-    {%- if colours > 0 -%}<p class="card__meta">{{ colours }} {{ 'wholesale.colours' | t }} · {{ 'wholesale.free_size' | t }}</p>{%- endif -%}
+    {%- if colours > 0 -%}<p class="card__meta">{{ colours }} {{ 'wholesale.colours' | t }} · {% if size_text != '' %}{{ size_text }}{% else %}{{ 'wholesale.free_size' | t }}{% endif %}</p>{%- endif -%}
     <a class="btn btn--small btn--outline" href="{{ card_product.url }}#order-grid">{{ 'wholesale.order_now' | t }}</a>
   </div>
 </article>
