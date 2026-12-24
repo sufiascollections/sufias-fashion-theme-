@@ -36,7 +36,7 @@
           "type": "step",
           "settings": {
             "title": "Checkout or WhatsApp",
-            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, full advance payment by bank transfer. Prefer WhatsApp? Send your list from the cart.</p>"
+            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Prefer WhatsApp? Send your list from the cart.</p>"
           }
         },
         "h4": {

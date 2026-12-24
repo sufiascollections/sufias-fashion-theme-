@@ -5,7 +5,7 @@
       "type": "faq",
       "blocks": {
         "q1": { "type": "qa", "settings": { "question": "What is the minimum wholesale order?", "answer": "<p>12 pieces per order, any mix of designs and colours.</p>" } },
-        "q2": { "type": "qa", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, full advance payment by bank transfer.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery.</p>" } },
         "q3": { "type": "qa", "settings": { "question": "How much is delivery?", "answer": "<p>Free in Lahore. For other cities PostEx delivery is charged by weight and shown at checkout before you pay.</p>" } },
         "q4": { "type": "qa", "settings": { "question": "How long does dispatch take?", "answer": "<p>Ready stock in 24 to 48 hours. Booking designs in 7 to 10 days.</p>" } },
         "q5": { "type": "qa", "settings": { "question": "What does booking mean?", "answer": "<p>Booking designs are made to order after you confirm. They ship in 7 to 10 days.</p>" } },
