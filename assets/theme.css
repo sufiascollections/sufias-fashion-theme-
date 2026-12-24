@@ -405,3 +405,6 @@ details[open]>summary svg{transform:rotate(180deg)}
 
 /* Product card photos that slide by themselves */
 .card__media img.card__photo{position:absolute;inset:0;opacity:0}
+
+/* Phones: long colour names (Turquoise / M) must not touch the price */
+@media (max-width:480px){.order-grid__table tbody th,.order-grid__table tbody td{font-size:.8rem}.order-grid__label{gap:.35rem}.order-grid__thumb{width:30px;height:38px}}
