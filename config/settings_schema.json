@@ -338,7 +338,7 @@
         "type": "text",
         "id": "dispatch_note",
         "label": "Dispatch note",
-        "default": "Ready stock ships in 24 to 48 hours. Booking designs ship in 7 to 10 days."
+        "default": "Ready stock ships in 24 to 48 hours."
       },
       {
         "type": "checkbox",

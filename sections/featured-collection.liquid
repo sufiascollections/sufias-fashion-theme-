@@ -22,6 +22,7 @@
         {%- for p in c.products -%}
           {%- assign id_key = '|' | append: p.id | append: '|' -%}
           {%- if extra_ids contains id_key -%}{%- continue -%}{%- endif -%}
+          {%- unless p.available -%}{%- continue -%}{%- endunless -%}
           {%- if shown >= coll_limit -%}{%- break -%}{%- endif -%}
           {%- assign shown = shown | plus: 1 -%}
           {%- if is_slider -%}<div class="pslider__slide">{%- endif -%}

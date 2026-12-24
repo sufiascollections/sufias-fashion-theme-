@@ -430,3 +430,16 @@ details[open]>summary svg{transform:rotate(180deg)}
 .cart-toast .cart-toast__moq{color:var(--accent);font-weight:600}
 .cart-toast .btn{margin-top:.35rem}
 .cart-toast__close{position:absolute;top:.25rem;right:.25rem;width:44px;height:44px;border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer}
+.cart__item .cart__variant{font-weight:700;font-size:.95rem}
+@media (max-width:600px){
+  .cart__table,.cart__table tbody{display:block}
+  .cart__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cart__table tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--border)}
+  .cart__table th,.cart__table td{border:0;padding:0}
+  .cart__table .cart__item{grid-column:1/-1}
+  .cart__table td{display:flex;align-items:center;gap:.75rem}
+  .cart__table td:last-child{font-weight:600}
+}
+/* Keep the WhatsApp button clear of the AI chat button on phones */
+@media (max-width:749px){#carthike-chat-button-container{bottom:96px!important}}
+.trust__reviews{margin:1rem auto 0;text-align:center;font-size:.95rem;font-weight:600}

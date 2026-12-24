@@ -75,7 +75,7 @@
           "type": "qa",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Ready-stock suits can be returned within 3 days if unused with tags. Booking and custom orders are final.</p>"
+            "answer": "<p>Ready-stock suits can be returned within 3 days of delivery if unworn, unwashed and in the original packing. Custom orders are final.</p>"
           }
         }
       },

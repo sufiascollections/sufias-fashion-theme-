@@ -7,6 +7,7 @@
       </div>
     {%- endfor -%}
   </div>
+  {%- if settings.maps_url != blank -%}<p class="container trust__reviews"><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ 'general.google_reviews' | t }} &rarr;</a></p>{%- endif -%}
 </section>
 {% schema %}
 {

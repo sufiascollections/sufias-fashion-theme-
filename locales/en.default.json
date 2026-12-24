@@ -9,6 +9,7 @@
  */
 {
   "general": {
+    "google_reviews": "Read our buyer reviews on Google",
     "skip": "Skip to content",
     "announcement": "Announcement",
     "breadcrumbs": "Breadcrumbs",
@@ -38,8 +39,8 @@
     "wholesale_price": "Wholesale price",
     "rrp": "Retail",
     "design": "Design",
-    "booking": "Booking",
-    "booking_note": "Booking design: made after you confirm, ships in 7 to 10 days.",
+    "booking": "Made to order",
+    "booking_note": "Made to order: we make it after you confirm, ships in 7 to 10 days.",
     "colours": "colours",
     "free_size": "free size",
     "order_now": "Order in bulk",
@@ -73,7 +74,7 @@
     "sold_out": "Sold out",
     "details": "Fabric and details",
     "returns": "Delivery and returns",
-    "returns_text": "Ready-stock suits can be returned within 3 days, unused and with tags. Booking and custom orders are final.",
+    "returns_text": "Ready-stock suits can be returned within 3 days of delivery if unworn, unwashed and in the original packing. Custom orders are final.",
     "view_image": "View image {{ n }}",
     "ready_stock": "Ready stock",
     "per_suit": "per 3-piece suit",
@@ -122,6 +123,7 @@
     "ship_other": "All other cities",
     "ship_other_note": "PostEx courier, for this order of about {{ weight }} kg",
     "ship_free": "FREE",
+    "photo_note": "Photo shows the design. You will get: {{ colour }}.",
     "ship_time": "Outside Lahore, PostEx takes 3 to 5 working days after dispatch.",
     "ship_tracking": "You get the PostEx tracking number on WhatsApp when the parcel is booked.",
     "toast_added": "[n] added to your order",

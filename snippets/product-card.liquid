@@ -50,7 +50,7 @@
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
     {%- endif -%}
-    {%- if card_product.tags contains 'booking' -%}<span class="badge badge--gold">{{ 'wholesale.booking' | t }}</span>{%- elsif card_product.tags contains 'new-arrival' -%}<span class="badge">{{ 'products.new' | t }}</span>{%- endif -%}
+    {%- if card_product.available -%}<span class="badge badge--gold">{% if card_product.tags contains 'made-to-order' %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</span>{%- endif -%}
     {%- unless card_product.available -%}<span class="badge badge--muted">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
   </a>
   <div class="card__body">

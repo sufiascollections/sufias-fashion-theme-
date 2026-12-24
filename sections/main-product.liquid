@@ -7,7 +7,7 @@
     endif
   endfor
   assign is_booking = false
-  if product.tags contains 'booking'
+  if product.tags contains 'made-to-order'
     assign is_booking = true
   endif
   assign fee_product = settings.custom_fee_product
@@ -55,7 +55,7 @@
   </div>
 
   <div class="product__info">
-    <p class="eyebrow">{% if code != '' %}{{ 'wholesale.design' | t }} {{ code }} · {% endif %}{% if is_booking %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</p>
+    <p class="eyebrow">{% if code != '' %}{{ 'wholesale.design' | t }} {{ code }} · {% endif %}{% if product.available == false %}{{ 'products.sold_out' | t }}{% elsif is_booking %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</p>
     <h1 class="product__title">{{ product.title }}</h1>
     <div class="product__pricing">
       {% render 'price', target: product %}
@@ -70,8 +70,9 @@
     </ul>
 
     <ul class="product__assure">
-      <li>{% render 'icon', name: 'truck' %}<span>{% if is_booking %}{{ 'wholesale.booking_note' | t }}{% else %}{{ settings.dispatch_note }}{% endif %}</span></li>
+      {%- if product.available -%}<li>{% render 'icon', name: 'truck' %}<span>{% if is_booking %}{{ 'wholesale.booking_note' | t }}{% else %}{{ settings.dispatch_note }}{% endif %}</span></li>{%- endif -%}
       <li>{% render 'icon', name: 'tag' %}<span>{{ settings.shipping_note }}</span></li>
+      {%- if settings.maps_url != blank -%}<li>{% render 'icon', name: 'check' %}<span><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ 'general.google_reviews' | t }}</a></span></li>{%- endif -%}
     </ul>
 
     <div class="order-modes" data-tabs>
