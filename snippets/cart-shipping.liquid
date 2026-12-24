@@ -3,6 +3,13 @@
   Markets > Pakistan > Shipping (weight-based PostEx rates) and local delivery (54xxx free).
 {%- endcomment -%}
 {%- liquid
+  assign pieces = 0
+  assign fee_handle = settings.custom_fee_product.handle | default: 'no-fee-product'
+  for item in cart.items
+    if item.product.handle != fee_handle
+      assign pieces = pieces | plus: item.quantity
+    endif
+  endfor
   assign weight = cart.total_weight
   assign weight_kg = weight | divided_by: 1000.0 | round: 1
   if weight < 1000
@@ -28,6 +35,7 @@
     <div><dt>{{ 'cart.ship_other' | t }}<small>{{ 'cart.ship_other_note' | t: weight: weight_kg }}</small></dt><dd>{{ charge | money_without_trailing_zeros }}</dd></div>
   </dl>
   <ul class="cart-ship__info">
+    <li><strong>{% if pieces > 25 %}{{ 'cart.pay_advance' | t }}{% else %}{{ 'cart.pay_cod' | t }}{% endif %}</strong></li>
     <li>{{ settings.dispatch_note }}</li>
     <li>{{ 'cart.ship_time' | t }}</li>
     <li>{{ 'cart.ship_tracking' | t }}</li>

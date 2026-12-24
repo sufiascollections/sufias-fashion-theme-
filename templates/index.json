@@ -226,7 +226,7 @@
           "type": "step",
           "settings": {
             "title": "Checkout or WhatsApp",
-            "text": "<p>Pay in full by bank transfer or card, or send your list on WhatsApp and we confirm stock first.</p>"
+            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, full advance payment by bank transfer. You can also send your list on WhatsApp and we confirm stock first.</p>"
           }
         },
         "h4": {
@@ -276,7 +276,7 @@
           "type": "qa",
           "settings": {
             "question": "How do I pay?",
-            "answer": "<p>Full advance payment by bank transfer or card before dispatch. We do not offer cash on delivery on wholesale orders.</p>"
+            "answer": "<p>Cash on delivery is available on orders of 12 to 25 pieces. Above 25 pieces, we need full advance payment by bank transfer before dispatch.</p>"
           }
         },
         "q3": {
@@ -332,7 +332,7 @@
       "type": "rich-text",
       "settings": {
         "heading": "Wholesale ladies suits manufacturer in Lahore",
-        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 12 pieces per order, paid in advance and shipped across Pakistan.</p>"
+        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 12 pieces per order, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
       }
     },
     "outfits": {

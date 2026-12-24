@@ -332,7 +332,7 @@
         "type": "text",
         "id": "shipping_note",
         "label": "Shipping note",
-        "default": "Full advance payment by bank transfer or card. Free delivery in Lahore. Other cities by PostEx, charged by weight at checkout."
+        "default": "Cash on delivery for 12 to 25 pieces. Above 25 pieces, full advance payment by bank transfer. Free delivery in Lahore. Other cities by PostEx, charged by weight at checkout."
       },
       {
         "type": "text",
