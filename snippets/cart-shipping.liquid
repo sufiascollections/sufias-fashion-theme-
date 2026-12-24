@@ -1,0 +1,36 @@
+{%- comment -%}
+  Delivery details in the cart. The slabs below must match Shopify admin:
+  Markets > Pakistan > Shipping (weight-based PostEx rates) and local delivery (54xxx free).
+{%- endcomment -%}
+{%- liquid
+  assign weight = cart.total_weight
+  assign weight_kg = weight | divided_by: 1000.0 | round: 1
+  if weight < 1000
+    assign charge = 35000
+  elsif weight < 3000
+    assign charge = 90000
+  elsif weight < 6000
+    assign charge = 180000
+  elsif weight < 10000
+    assign charge = 280000
+  elsif weight < 20000
+    assign charge = 520000
+  elsif weight < 40000
+    assign charge = 1000000
+  else
+    assign charge = 1400000
+  endif
+-%}
+<div class="cart-ship">
+  <h2 class="cart-ship__title">{% render 'icon', name: 'truck' %} {{ 'cart.ship_title' | t }}</h2>
+  <dl class="cart-ship__rates">
+    <div><dt>{{ 'cart.ship_lahore' | t }}<small>{{ 'cart.ship_lahore_note' | t }}</small></dt><dd>{{ 'cart.ship_free' | t }}</dd></div>
+    <div><dt>{{ 'cart.ship_other' | t }}<small>{{ 'cart.ship_other_note' | t: weight: weight_kg }}</small></dt><dd>{{ charge | money_without_trailing_zeros }}</dd></div>
+  </dl>
+  <ul class="cart-ship__info">
+    <li>{{ settings.dispatch_note }}</li>
+    <li>{{ 'cart.ship_time' | t }}</li>
+    <li>{{ 'cart.ship_tracking' | t }}</li>
+  </ul>
+  <a class="small" href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">{{ 'cart.ship_policy' | t }}</a>
+</div>

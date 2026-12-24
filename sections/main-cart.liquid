@@ -85,6 +85,7 @@
         <div class="cart__grand"><dt>{{ 'cart.total' | t }}</dt><dd>{{ cart.total_price | money }}</dd></div>
       </dl>
       <p class="text-muted small">{{ 'cart.discount_note' | t }}</p>
+      {% render 'cart-shipping' %}
       <p class="cart__moq" data-cart-moq></p>
       <button type="submit" form="CartForm" name="checkout" class="btn btn--block" data-checkout
         {% if lock %}disabled{% endif %}>{{ 'cart.checkout' | t }}</button>
