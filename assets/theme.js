@@ -391,6 +391,18 @@
     so.observe(modes);
   }
 
+  /* Phones: hide the AI chat bubble (Microsoft Clarity) from the order box downwards.
+     The large top margin keeps the box "in view" after it scrolls past, so the sticky buy bar stays clear too. */
+  const orderAreas = [...document.querySelectorAll('[data-tabs], .quick-order')];
+  if (orderAreas.length && 'IntersectionObserver' in window) {
+    const inView = new Set();
+    const ao = new IntersectionObserver((entries) => {
+      entries.forEach((en) => inView[en.isIntersecting ? 'add' : 'delete'](en.target));
+      document.body.classList.toggle('ordering', inView.size > 0);
+    }, { rootMargin: '100000px 0px 0px 0px' });
+    orderAreas.forEach((el) => ao.observe(el));
+  }
+
   /* Collection: grid / quick-order view toggle, filters autosubmit */
   const facets = document.querySelector('[data-facets]');
   if (facets) {

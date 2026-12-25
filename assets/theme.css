@@ -443,6 +443,8 @@ details[open]>summary svg{transform:rotate(180deg)}
   .cart__table td{display:flex;align-items:center;gap:.75rem}
   .cart__table td:last-child{font-weight:600}
 }
+/* Phones: hide the AI chat bubble over quantity and order buttons, and on the cart page */
+@media (max-width:989px){.ordering #ads-agent-host,.template-cart #ads-agent-host{display:none!important}}
 /* Keep the WhatsApp button clear of the AI chat button on phones */
 @media (max-width:749px){#carthike-chat-button-container{bottom:96px!important}}
 .trust__reviews{margin:1rem auto 0;text-align:center;font-size:.95rem;font-weight:600}
