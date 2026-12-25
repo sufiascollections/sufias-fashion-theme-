@@ -87,6 +87,7 @@
       {%- comment -%} 1. As shown: colour × quantity grid {%- endcomment -%}
       <div class="order-modes__panel" role="tabpanel" id="panel-shown" aria-labelledby="tab-shown">
         <p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>
+        {% render 'sample-order', product: product %}
         <form id="order-grid" class="order-grid" data-order-grid action="{{ routes.cart_add_url }}" method="post" novalidate>
           <div class="order-grid__head">
             <h2 class="h4">{{ 'wholesale.grid_title' | t }}</h2>

@@ -33,7 +33,12 @@
     "send_list": "Send list on WhatsApp",
     "send_cart": "Send order on WhatsApp",
     "cart_intro": "Assalam o Alaikum, I want to place this wholesale order:",
-    "reorder": "Assalam o Alaikum, I want to reorder {{ order }}."
+    "reorder": "Assalam o Alaikum, I want to reorder {{ order }}.",
+    "sample_ask": "Ask on WhatsApp",
+    "sample_message": "Assalam o Alaikum, I want to ask about a sample order.",
+    "sample_design": "Assalam o Alaikum, I want a sample of this design:",
+    "small_intro": "Assalam o Alaikum, I want a sample or small order:",
+    "send_small": "Send this small order on WhatsApp"
   },
   "wholesale": {
     "wholesale_price": "Wholesale price",
@@ -52,7 +57,7 @@
     "base": "Base",
     "tier_note": "Discount is calculated on total pieces in one order, any designs, and applied at checkout.",
     "pieces": "pieces",
-    "moq_line": "Minimum {{ order }} pieces per order. Mix designs and colours freely.",
+    "moq_line": "Website orders: minimum {{ order }} pieces. Mix designs and colours freely.",
     "moq_short": "Minimum {{ n }} pieces per order",
     "grid_title": "Enter quantity per colour",
     "add_set": "+1 of every colour",
@@ -63,6 +68,7 @@
     "increase": "Increase",
     "add_to_order": "Add to wholesale order",
     "add_all": "Add all to order",
+    "sample_note": "Need a sample or fewer than {{ order }} pieces? We take those orders on WhatsApp only.",
     "moq_left": "Add [n] more pieces to reach the minimum order.",
     "next_tier": "Add [n] more pieces to unlock [tier] ([pct]% off).",
     "top_tier": "You are at the best wholesale tier.",

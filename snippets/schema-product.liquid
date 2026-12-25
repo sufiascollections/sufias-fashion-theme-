@@ -49,7 +49,7 @@
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
         "seller": { "@id": {{ shop.url | append: '/#organization' | json }} },
-        "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_design | default: 1 }}, "unitCode": "C62" },
+        "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_order | default: 12 }}, "unitCode": "C62" },
         "shippingDetails": [{
           "@type": "OfferShippingDetails",
           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK", "postalCodeRange": { "@type": "PostalCodeRangeSpecification", "postalCodeBegin": "54000", "postalCodeEnd": "54999" } },

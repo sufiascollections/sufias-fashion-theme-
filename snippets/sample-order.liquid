@@ -1,0 +1,10 @@
+{%- comment -%} Website orders start at the minimum. Samples and smaller orders are taken on WhatsApp only. Pass `product` to name the design in the message. {%- endcomment -%}
+{%- if settings.whatsapp != blank -%}
+  {%- if product != blank -%}
+    {%- assign product_link = shop.url | append: product.url -%}
+    {%- capture msg -%}{{ 'whatsapp.sample_design' | t }} {{ product.title }} {{ product_link }}{%- endcapture -%}
+  {%- else -%}
+    {%- capture msg -%}{{ 'whatsapp.sample_message' | t }}{%- endcapture -%}
+  {%- endif -%}
+  <p class="sample-order">{{ 'wholesale.sample_note' | t: order: settings.moq_order }} <a href="https://wa.me/{{ settings.whatsapp }}?text={{ msg | strip | url_encode }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'whatsapp.sample_ask' | t }}</a></p>
+{%- endif -%}

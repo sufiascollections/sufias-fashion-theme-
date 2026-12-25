@@ -54,7 +54,7 @@
               </div>
             </th>
             <td>
-              <input class="qty__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line-qty="{{ forloop.index }}" aria-label="{{ 'wholesale.qty' | t }} {{ item.title | escape }}">
+              <input class="qty__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line-qty="{{ forloop.index }}"{% if item.properties['Order type'] != 'Custom' and item.product.handle != fee_handle %} data-counts{% endif %} aria-label="{{ 'wholesale.qty' | t }} {{ item.title | escape }}">
               <a class="link-btn" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
             </td>
             <td>{{ item.final_line_price | money }}</td>
@@ -93,15 +93,16 @@
       <p class="text-muted small">{{ 'cart.discount_note' | t }}</p>
       {% render 'cart-shipping' %}
       <p class="cart__moq" data-cart-moq></p>
+      {%- if lock -%}<p class="sample-order">{{ 'wholesale.sample_note' | t: order: settings.moq_order }}</p>{%- endif -%}
       <button type="submit" form="CartForm" name="checkout" class="btn btn--block" data-checkout
         {% if lock %}disabled{% endif %}>{{ 'cart.checkout' | t }}</button>
       {%- if settings.whatsapp != blank -%}
-        {%- capture wa -%}{{ 'whatsapp.cart_intro' | t }}
+        {%- capture wa -%}{% if lock %}{{ 'whatsapp.small_intro' | t }}{% else %}{{ 'whatsapp.cart_intro' | t }}{% endif %}
 {% for item in cart.items %}- {{ item.product.title }} / {{ item.variant.title }} x {{ item.quantity }}{% for prop in item.properties %}{% if prop.last != blank %}{% assign f = prop.first | slice: 0 %}{% unless f == '_' %} | {{ prop.first }}: {{ prop.last }}{% endunless %}{% endif %}{% endfor %}
 {% endfor %}{{ 'cart.pieces' | t }}: {{ cart.item_count }}
 {{ 'cart.total' | t }}: {{ cart.total_price | money_without_trailing_zeros | strip_html }}
 {%- endcapture -%}
-        <a class="btn btn--wa btn--block" href="https://wa.me/{{ settings.whatsapp }}?text={{ wa | url_encode }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'whatsapp.send_cart' | t }}</a>
+        <a class="btn btn--wa btn--block" href="https://wa.me/{{ settings.whatsapp }}?text={{ wa | url_encode }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {% if lock %}{{ 'whatsapp.send_small' | t }}{% else %}{{ 'whatsapp.send_cart' | t }}{% endif %}</a>
       {%- endif -%}
       <p class="small">{{ settings.shipping_note }}</p>
     </aside>

@@ -29,7 +29,7 @@
           "type": "step",
           "settings": {
             "title": "Enter quantities",
-            "text": "<p>Minimum 12 pieces per order. Mix designs and colours freely.</p>"
+            "text": "<p>Minimum 12 pieces per website order. Mix designs and colours freely. Samples and smaller orders are on WhatsApp only.</p>"
           }
         },
         "h3": {
@@ -61,7 +61,7 @@
           "type": "qa",
           "settings": {
             "question": "Is there a minimum per design?",
-            "answer": "<p>No. The minimum is 12 pieces per order in total.</p>"
+            "answer": "<p>No. The minimum is 12 pieces per website order in total. For a sample or fewer than 12 pieces, message us on WhatsApp. We take those orders there only.</p>"
           }
         },
         "q2": {

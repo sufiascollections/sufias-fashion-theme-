@@ -422,6 +422,15 @@
   const cartForm = document.getElementById('CartForm');
   if (cartForm) {
     let timer;
+    /* A quantity typed just before Checkout is pressed must not slip under the minimum. */
+    cartForm.addEventListener('submit', (e) => {
+      const counted = [...cartForm.querySelectorAll('[data-counts]')].reduce((sum, i) => sum + Math.max(0, parseInt(i.value, 10) || 0), 0);
+      if (e.submitter?.name === 'checkout' && W.enabled && W.blockCheckout && counted > 0 && counted < W.moqOrder) {
+        e.preventDefault();
+        const moqEl = document.querySelector('[data-cart-moq]');
+        if (moqEl) moqEl.textContent = t(S.strings.moqLeft, { n: W.moqOrder - counted });
+      }
+    });
     cartForm.addEventListener('change', (e) => {
       if (!e.target.matches('[data-line-qty]')) {
         if (e.target.name && (e.target.name.startsWith('attributes') || e.target.name === 'note')) {

@@ -201,6 +201,9 @@ details[open]>summary svg{transform:rotate(180deg)}
 .gallery__thumbs button[aria-current]{border-color:var(--accent)}
 .product__title{font-size:clamp(1.5rem,3vw,2.1rem)}
 .product__moq{font-size:.9rem;background:#f3e9da;border-radius:6px;padding:.5rem .75rem;margin:.75rem 0}
+.sample-order{font-size:.9rem;margin:.5rem 0}
+.sample-order a{display:inline-flex;align-items:center;gap:.35rem;min-height:32px;font-weight:600;text-decoration:underline}
+.sample-order svg{width:16px;height:16px}
 .order-grid{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin:1rem 0}
 .order-grid__head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .order-grid__head .h4{margin:0}
