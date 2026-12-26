@@ -19,6 +19,7 @@
   {% render 'css-variables' %}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {% render 'chat-name-refresh' %}
   {{ content_for_header }}
   {% render 'schema-site' %}
 </head>

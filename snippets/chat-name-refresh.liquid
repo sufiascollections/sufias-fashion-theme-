@@ -1,0 +1,23 @@
+{%- comment -%}
+  The AI chat (Microsoft Clarity Brand agents) keeps its name in the visitor's browser,
+  so people who opened it before 26 Dec 2026 still see the old automatic name.
+  This swaps the old name for the new one in that saved copy, before the chat loads.
+  The name itself is set in the Clarity app: Settings > Brand agents > Chat widget.
+{%- endcomment -%}
+<script>
+  (function () {
+    var swaps = [
+      ['Welcome to 3Ijcqy Jf', "Hi, I'm Sophia's fashion assistant"],
+      ['3Ijcqy Jf AI', 'Sophias fashion assistant'],
+      ['3Ijcqy Jf', 'Sufias Fashion']
+    ];
+    try {
+      ['ads', 'wms', 'chs'].forEach(function (key) {
+        var saved = localStorage.getItem(key);
+        if (!saved || saved.indexOf('3Ijcqy Jf') === -1) return;
+        swaps.forEach(function (swap) { saved = saved.split(swap[0]).join(swap[1]); });
+        localStorage.setItem(key, saved);
+      });
+    } catch (e) {}
+  })();
+</script>
