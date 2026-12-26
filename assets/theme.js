@@ -125,16 +125,20 @@
     return slab ? slab[1] * 100 : null;
   };
   let toastTimer;
+  /* A package is one cart line; its SKU (PKG-12) says how many suits are in it */
+  const packOf = (item) => Number((/^PKG-(\d+)$/.exec(item.sku || '') || [])[1]) || 0;
+  const piecesIn = (cart) => cart.items.reduce((a, x) => a + x.quantity * (packOf(x) || 1), 0);
+  const looseIn = (cart) => cart.items.reduce((a, x) => a + (packOf(x) ? 0 : x.quantity), 0);
   const showToast = (cart, added, src) => {
     document.querySelector('.cart-toast')?.remove();
     const box = document.createElement('div');
     box.className = 'cart-toast'; box.setAttribute('role', 'status');
     const line = (cls, text) => { const p = document.createElement('p'); p.className = cls; p.textContent = text; return p; };
     const body = document.createElement('div');
-    body.append(line('cart-toast__title', t(S.strings.toastAdded, { n: added })), line('', t(S.strings.toastPieces, { n: cart.item_count, total: money(cart.total_price) })));
+    body.append(line('cart-toast__title', t(S.strings.toastAdded, { n: added })), line('', t(S.strings.toastPieces, { n: piecesIn(cart), total: money(cart.total_price) })));
     const charge = deliveryCharge(cart.total_weight);
     if (charge !== null) body.append(line('', t(S.strings.toastDelivery, { charge: money(charge) })));
-    if (W.enabled && cart.item_count < W.moqOrder) body.append(line('cart-toast__moq', t(S.strings.moqLeft, { n: W.moqOrder - cart.item_count })));
+    if (W.enabled && looseIn(cart) > 0 && looseIn(cart) < W.moqOrder) body.append(line('cart-toast__moq', t(S.strings.moqLeft, { n: W.moqOrder - looseIn(cart) })));
     const link = document.createElement('a'); link.className = 'btn btn--small'; link.href = S.routes.cart; link.textContent = S.strings.toastView;
     body.append(link);
     const close = document.createElement('button'); close.type = 'button'; close.className = 'cart-toast__close'; close.setAttribute('aria-label', S.strings.close); close.textContent = '×';
@@ -201,6 +205,7 @@
       if (totalEl) totalEl.textContent = money(total);
       if (submit) submit.disabled = pieces === 0;
       if (wa) wa.disabled = pieces === 0;
+      if (form.pkg) { form.pkg.refresh(pieces); return; }
       if (msgEl && W.enabled) {
         const nt = nextTier(pieces);
         msgEl.textContent = pieces === 0 ? '' : (nt ? t(S.strings.nextTier, { n: nt.qty - pieces, tier: nt.label, pct: nt.pct }) : t(S.strings.topTier, {}));
@@ -232,7 +237,7 @@
       try {
         const res = await fetch(S.routes.cartAdd + '.js', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: items.map((x) => ({ id: x.id, quantity: x.qty })) })
+          body: JSON.stringify({ items: form.pkg ? form.pkg.items(items) : items.map((x) => ({ id: x.id, quantity: x.qty })) })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.description || data.message || S.strings.error);
@@ -240,17 +245,17 @@
         const first = inputs.find((i) => Number(i.dataset.variantId) === items[0].id);
         const photo = first && (first.closest('tr').querySelector('img') || first.closest('tbody').querySelector('img'));
         cartAdded(cart, items.reduce((a, x) => a + x.qty, 0), photo || mainImg);
-        inputs.forEach((i) => { i.value = 0; });
+        if (!form.pkg) inputs.forEach((i) => { i.value = 0; });
         refresh();
         if (msgEl) {
           msgEl.innerHTML = '';
           const a = document.createElement('a');
-          a.href = S.routes.cart; a.textContent = t(S.strings.added, { n: cart.item_count });
+          a.href = S.routes.cart; a.textContent = t(S.strings.added, { n: piecesIn(cart) });
           msgEl.appendChild(a);
         }
       } catch (err) {
         if (msgEl) msgEl.textContent = err.message || S.strings.error;
-      } finally { submit.disabled = read().length === 0; }
+      } finally { if (form.pkg) submit.disabled = false; else submit.disabled = read().length === 0; }
     });
 
     if (wa) wa.addEventListener('click', () => {
@@ -259,7 +264,7 @@
       const head = root ? root.dataset.productTitle + '\n' + root.dataset.productUrl + '\n' : '';
       const lines = items.map((x) => `- ${x.title} x ${x.qty}`).join('\n');
       const pieces = items.reduce((a, x) => a + x.qty, 0);
-      const text = `Assalam o Alaikum, I want to order:\n${head}${lines}\nTotal: ${pieces} ${S.strings.pieces}`;
+      const text = `Assalam o Alaikum, I want to order:\n${head}${lines}\nTotal: ${pieces} ${S.strings.pieces}${form.pkg ? '\n' + form.pkg.text(pieces) : ''}`;
       window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
     refresh();
@@ -267,23 +272,28 @@
   document.querySelectorAll('[data-order-grid], [data-quick-order]').forEach(initGrid);
 
 
-  /* Product: quantity pack buttons. packages open WhatsApp, or fill the order grid when they carry the cart price */
+  /* Product: package buttons. "package" adds the package itself to the cart with the design and colours written on it,
+     "cart" fills the order grid at the suit's own price, "wa" opens WhatsApp. */
   const packs = document.querySelector('[data-packs]');
   const packGrid = document.querySelector('[data-order-grid]');
-  if (packs && packGrid) {
+  const startPacks = () => {
     const P = S.packs || {};
     const root = packs.closest('[data-product]');
+    const $ = (sel) => packs.querySelector(sel);
     const btns = [...packs.querySelectorAll('[data-pack]')];
-    const pick = packs.querySelector('[data-pack-pick]');
-    const sum = packs.querySelector('[data-pack-sum]');
-    const note = packs.querySelector('[data-pack-note]');
-    const add = packs.querySelector('[data-pack-add]');
-    const wa = packs.querySelector('[data-pack-wa]');
+    const pick = $('[data-pack-pick]'); const sum = $('[data-pack-sum]'); const note = $('[data-pack-note]');
+    const add = $('[data-pack-add]'); const wa = $('[data-pack-wa]'); const any = $('[data-pack-any]'); const anyQty = $('[data-any-qty]');
     const cells = [...packGrid.querySelectorAll('input[data-variant-id]')].filter((i) => !i.disabled);
+    const submit = packGrid.querySelector('[data-grid-submit]');
+    const gridMsg = packGrid.querySelector('[data-grid-msg]');
+    const gridTotal = packGrid.querySelector('[data-grid-total]');
     const short = (cents) => money(cents).replace(/\.00$/, '');
     const count = () => cells.reduce((a, i) => a + (parseInt(i.value, 10) || 0), 0);
-    let filling = false;
+    const online = btns.some((b) => b.dataset.mode === 'package');
+    let filling = false; let now = null;
 
+    const line = (n, each, total) => t(n === 1 ? P.sumOne : P.sum, { n, each: short(each), total: short(total) });
+    const changed = () => { filling = true; packGrid.dispatchEvent(new Event('input')); filling = false; };
     const setGrid = (want) => {
       let left = want; let moved = true;
       cells.forEach((i) => { i.value = 0; });
@@ -294,56 +304,89 @@
           if (left > 0 && Number(i.value) < max) { i.value = Number(i.value) + 1; left -= 1; moved = true; }
         });
       }
-      filling = true; packGrid.dispatchEvent(new Event('input')); filling = false;
+      changed();
     };
-    const mark = (btn) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const mark = (btn) => { now = btn; btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn))); };
+    const sampleQty = () => Math.max(1, parseInt(anyQty.value, 10) || 1);
 
-    const any = packs.querySelector('[data-pack-any]');
-    const anyQty = packs.querySelector('[data-any-qty]');
+    if (online) {
+      packGrid.classList.add('is-package');
+      submit.textContent = P.add; add.textContent = P.add;
+      packGrid.pkg = {
+        refresh: (pieces) => {
+          const free = now.hasAttribute('data-any');
+          if (free && pieces > 0 && !filling) anyQty.value = pieces;
+          const want = free ? Math.max(1, pieces) : Number(now.dataset.pack); const each = Number(now.dataset.each); const label = now.dataset.label;
+          const ok = pieces === want;
+          submit.disabled = !ok; add.disabled = !ok;
+          gridTotal.textContent = money(each * want);
+          sum.textContent = line(want, each, each * want);
+          gridMsg.textContent = ok ? t(P.ready, { label }) : t(pieces < want ? P.needMore : P.needLess, { label, n: Math.abs(want - pieces) });
+          if (!ok && !filling) note.textContent = gridMsg.textContent;
+          else if (ok) note.textContent = P.noteCart;
+        },
+        items: (rows) => {
+          const free = now.hasAttribute('data-any');
+          return [{
+            id: Number(now.dataset.id), quantity: free ? rows.reduce((a, x) => a + x.qty, 0) : 1,
+            properties: {
+              Design: root.dataset.productTitle,
+              Colours: rows.map((x) => `${x.title.replace(/ \/ Free Size|Free Size \/ /, '')} x ${x.qty}`).join(', '),
+              _url: new URL(root.dataset.productUrl).pathname,
+              _photo: mainImg ? (mainImg.currentSrc || mainImg.src).replace(/([?&]width=)\d+/, '$1160') : ''
+            }
+          }];
+        },
+        text: (pieces) => `${t(P.waPack, { label: now.dataset.label, n: pieces })}\n${t(P.waPrice, { each: short(Number(now.dataset.each)), total: short(Number(now.dataset.each) * pieces) })}`
+      };
+      packGrid.querySelectorAll('input[data-variant-id]').forEach((i) => { i.closest('tr').children[1].dataset.packPrice = ''; });
+    }
+
     const choose = (b) => {
-      const free = b.hasAttribute('data-any');
-      any.hidden = !free;
-      const want = free ? Math.max(1, parseInt(anyQty.value, 10) || 1) : Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
-      const small = b.hasAttribute('data-wa');
-      mark(b); pick.hidden = false; wa.hidden = !small; add.hidden = small;
-      if (!small) setGrid(want);
-      const have = small ? want : count();
-      let total = each * want;
-      if (!small) {
-        total = cells.reduce((a, i) => a + (Number(i.value) || 0) * Number(i.dataset.price), 0);
-        if (b.dataset.pct && have >= want) total = Math.round(total * (100 - Number(b.dataset.pct)) / 100);
-      }
-      if (small && !each) sum.textContent = t(P.sumAsk, { label });
-      else sum.textContent = t(have === 1 ? P.sumOne : P.sum, { n: have, each: short(small || have >= want ? each : total / (have || 1)), total: short(total) });
-      if (small) {
-        note.textContent = P.noteWa;
+      const mode = b.dataset.mode; const free = b.hasAttribute('data-any');
+      const want = free ? sampleQty() : Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
+      mark(b); pick.hidden = false; any.hidden = !free; wa.hidden = mode !== 'wa'; add.hidden = mode === 'wa';
+      if (mode === 'wa') {
+        sum.textContent = t(P.sumAsk, { label }); note.textContent = P.noteWa;
         const lines = [P.waText, root.dataset.productTitle, root.dataset.productUrl, t(P.waPack, { label, n: want })];
-        if (each) lines.push(t(P.waPrice, { each: short(each), total: short(total) }));
         wa.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
-      } else {
-        document.getElementById('tab-shown')?.click();
-        note.textContent = have < want ? t(P.noteShort, { n: have, want })
-          : (b.dataset.pct ? t(P.notePlus, { n: b.dataset.from }) + ' ' : '') + P.noteCart;
+        return;
       }
+      document.getElementById('tab-shown')?.click();
+      setGrid(want);
+      const have = count();
+      if (mode === 'package') {
+        packGrid.querySelectorAll('[data-pack-price]').forEach((td) => { td.textContent = short(each); });
+        if (have < want) note.textContent = t(P.noteStock, { n: have });
+        return;
+      }
+      let total = cells.reduce((a, i) => a + (Number(i.value) || 0) * Number(i.dataset.price), 0);
+      if (b.dataset.pct && have >= want) total = Math.round(total * (100 - Number(b.dataset.pct)) / 100);
+      sum.textContent = line(have, have >= want ? each : total / (have || 1), total);
+      note.textContent = have < want ? t(P.noteShort, { n: have, want })
+        : (b.dataset.pct ? t(P.notePlus, { n: b.dataset.from }) + ' ' : '') + P.noteCart;
     };
     btns.forEach((b) => b.addEventListener('click', () => choose(b)));
-    const sample = btns.find((b) => b.hasAttribute('data-any'));
-    if (sample) {
-      any.addEventListener('click', (e) => {
-        const step = e.target.closest('[data-any-step]');
-        if (!step) return;
-        anyQty.value = Math.max(1, (parseInt(anyQty.value, 10) || 1) + Number(step.dataset.anyStep));
-        choose(sample);
-      });
-      anyQty.addEventListener('input', () => choose(sample));
-      anyQty.addEventListener('blur', () => { anyQty.value = Math.max(1, parseInt(anyQty.value, 10) || 1); });
-    }
+    any.addEventListener('click', (e) => {
+      const step = e.target.closest('[data-any-step]');
+      if (!step) return;
+      anyQty.value = Math.max(1, sampleQty() + Number(step.dataset.anyStep));
+      choose(now);
+    });
+    anyQty.addEventListener('input', () => choose(now));
+    anyQty.addEventListener('blur', () => { anyQty.value = sampleQty(); });
     add.addEventListener('click', () => packGrid.requestSubmit());
-    /* Quantities changed by hand: the picked pack no longer describes the order */
+    if (online) { choose(btns.find((b) => Number(b.dataset.pack) === W.moqOrder) || btns[0]); return; }
+    /* Suit's own price: quantities changed by hand, so the picked package no longer describes the order */
     const release = () => { if (!filling && !pick.hidden) { mark(null); pick.hidden = true; } };
     packGrid.addEventListener('input', release);
     packGrid.addEventListener('click', (e) => { if (e.target.closest('[data-step], [data-fill-set]')) release(); });
     packGrid.addEventListener('submit', release);
+  };
+  if (packs && packGrid) {
+    /* Packages are for Pakistan. Visitors abroad keep the plain order grid (assets/sf-international.js). */
+    if (!window.sfRegion || window.sfRegion.code === 'PK') startPacks();
+    else document.addEventListener('sf:home', startPacks, { once: true });
   }
 
   /* Product: order-mode tabs */

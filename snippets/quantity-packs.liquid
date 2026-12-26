@@ -1,48 +1,48 @@
 {%- comment -%}
-  One button per package, each with the owner's own price per suit (Theme settings > Wholesale rules). Product prices are not touched.
-  Packages are ordered on WhatsApp, because the cart always charges the normal product price. The sample takes any number of pieces.
-  Suits and abayas that cost Rs pack_max or more do not get package prices: small packages say "Ask price",
-  packages from the website minimum up show the real cart price (less the tier 2 discount) and go to the cart.
+  One button per package. Name, pieces and price come from the variants of the package product (Theme settings > Wholesale rules),
+  SKU "PKG-<pieces>", price = the whole package. The cart is charged for that variant, so the button and the cart always agree and
+  no suit price is touched. The sample (PKG-1) takes any number of pieces.
+  Products that cost Rs pack_max or more do not get package prices: under the minimum they say "Ask price" and open WhatsApp,
+  from the minimum up they show the real cart price (less the tier 2 discount) and add the suits themselves.
 {%- endcomment -%}
-{%- if product.available and product != settings.custom_fee_product and settings.whatsapp != blank -%}
 {%- liquid
+  assign pkg = settings.pack_product
   assign max_cents = settings.pack_max | times: 100
   assign priced = false
   if product.price_max < max_cents
     assign priced = true
   endif
 -%}
+{%- if product.available and pkg != blank and product != pkg and product != settings.custom_fee_product -%}
 <div class="packs" data-packs>
   <h2 class="packs__title">{{ 'packs.title' | t }}</h2>
   <div class="packs__list" role="group" aria-label="{{ 'packs.title' | t }}">
-    {%- for i in (1..6) -%}
+    {%- for v in pkg.variants -%}
       {%- liquid
-        assign k_qty = 'pack' | append: i | append: '_qty'
-        assign k_label = 'pack' | append: i | append: '_label'
-        assign k_price = 'pack' | append: i | append: '_price'
-        assign qty = settings[k_qty]
-        assign label = settings[k_label]
+        assign qty = v.sku | split: '-' | last | plus: 0
+        assign label = v.title | split: ' (' | first
         assign pct = 0
-        assign to_cart = false
+        assign mode = 'wa'
+        assign cents = 0
+        if qty == 0
+          continue
+        endif
         if priced
-          assign cents = settings[k_price] | times: 100
+          assign mode = 'package'
+          assign cents = v.price | divided_by: qty
         elsif qty >= settings.moq_order
-          assign to_cart = true
+          assign mode = 'cart'
           if qty >= settings.tier2_qty
             assign pct = settings.tier2_pct
           endif
           assign cents = 100 | minus: pct | times: product.price_min | divided_by: 100.0 | round
-        else
-          assign cents = 0
         endif
       -%}
-      {%- if label != blank and qty > 0 -%}
-      <button type="button" class="pack" data-pack="{{ qty }}" data-label="{{ label | escape }}" data-each="{% if cents > 0 %}{{ cents }}{% endif %}"{% if to_cart %}{% if pct > 0 %} data-pct="{{ pct }}" data-from="{{ settings.tier2_qty }}"{% endif %}{% else %} data-wa{% endif %}{% if i == 1 %} data-any{% endif %} aria-pressed="false">
+      <button type="button" class="pack" data-pack="{{ qty }}" data-mode="{{ mode }}" data-id="{{ v.id }}" data-label="{{ label | escape }}" data-each="{% if cents > 0 %}{{ cents }}{% endif %}"{% if pct > 0 %} data-pct="{{ pct }}" data-from="{{ settings.tier2_qty }}"{% endif %}{% if qty == 1 %} data-any{% endif %} aria-pressed="false">
         <span class="pack__qty">{{ qty }} {% if qty == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}</span>
         <span class="pack__name">{{ label }}</span>
         <strong class="pack__price">{% if cents > 0 %}{{ cents | money_without_trailing_zeros }}{% else %}{{ 'packs.ask' | t }}{% endif %}</strong>
       </button>
-      {%- endif -%}
     {%- endfor -%}
   </div>
   <div class="packs__pick" data-pack-pick hidden>

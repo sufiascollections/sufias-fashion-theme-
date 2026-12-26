@@ -20,8 +20,8 @@
         "s4": {
           "type": "stat",
           "settings": {
-            "value": "12 pcs",
-            "label": "minimum order"
+            "value": "1 to 40",
+            "label": "pieces per package"
           }
         },
         "p1": {
@@ -269,7 +269,7 @@
           "type": "qa",
           "settings": {
             "question": "What is the minimum wholesale order?",
-            "answer": "<p>12 pieces per website order. Mix any designs and colours. For a sample or fewer than 12 pieces, message us on WhatsApp. We take those orders there only.</p>"
+            "answer": "<p>You order by package: a sample, 3, 6, 12, 24 or 40 pieces of a design, in any colours. To mix different designs in one order, the minimum is 12 pieces at the listed prices.</p>"
           }
         },
         "q2": {

@@ -4,8 +4,12 @@
 {%- liquid
   assign pieces = 0
   assign fee_handle = settings.custom_fee_product.handle | default: 'no-fee-product'
+  assign pack_handle = settings.pack_product.handle | default: 'no-package-product'
   for item in cart.items
-    if item.product.handle != fee_handle
+    if item.product.handle == pack_handle
+      assign pack_pieces = item.sku | split: '-' | last | times: item.quantity
+      assign pieces = pieces | plus: pack_pieces
+    elsif item.product.handle != fee_handle
       assign pieces = pieces | plus: item.quantity
     endif
   endfor

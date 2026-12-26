@@ -253,122 +253,16 @@
         "content": "Price tiers (pieces in cart)"
       },
       {
-        "type": "paragraph",
-        "content": "Packages on the product page (ordered on WhatsApp). Price is per suit in Rs. Product prices are not changed."
+        "type": "product",
+        "id": "pack_product",
+        "label": "Package product",
+        "info": "Its variants are the package buttons on every product page. SKU PKG-12 means 12 pieces, price is for the whole package. Change package prices on that product."
       },
       {
         "type": "number",
         "id": "pack_max",
         "label": "No package prices on products from Rs",
         "default": 4000
-      },
-      {
-        "type": "text",
-        "id": "pack1_label",
-        "label": "Package 1 name",
-        "default": "Sample"
-      },
-      {
-        "type": "number",
-        "id": "pack1_qty",
-        "label": "Package 1 pieces",
-        "default": 1
-      },
-      {
-        "type": "number",
-        "id": "pack1_price",
-        "label": "Package 1 price per suit",
-        "default": 4500
-      },
-      {
-        "type": "text",
-        "id": "pack2_label",
-        "label": "Package 2 name",
-        "default": "Trial Pack"
-      },
-      {
-        "type": "number",
-        "id": "pack2_qty",
-        "label": "Package 2 pieces",
-        "default": 3
-      },
-      {
-        "type": "number",
-        "id": "pack2_price",
-        "label": "Package 2 price per suit",
-        "default": 3950
-      },
-      {
-        "type": "text",
-        "id": "pack3_label",
-        "label": "Package 3 name",
-        "default": "Starter Pack"
-      },
-      {
-        "type": "number",
-        "id": "pack3_qty",
-        "label": "Package 3 pieces",
-        "default": 6
-      },
-      {
-        "type": "number",
-        "id": "pack3_price",
-        "label": "Package 3 price per suit",
-        "default": 3900
-      },
-      {
-        "type": "text",
-        "id": "pack4_label",
-        "label": "Package 4 name",
-        "default": "Wholesale"
-      },
-      {
-        "type": "number",
-        "id": "pack4_qty",
-        "label": "Package 4 pieces",
-        "default": 12
-      },
-      {
-        "type": "number",
-        "id": "pack4_price",
-        "label": "Package 4 price per suit",
-        "default": 3700
-      },
-      {
-        "type": "text",
-        "id": "pack5_label",
-        "label": "Package 5 name",
-        "default": "Wholesale Plus"
-      },
-      {
-        "type": "number",
-        "id": "pack5_qty",
-        "label": "Package 5 pieces",
-        "default": 24
-      },
-      {
-        "type": "number",
-        "id": "pack5_price",
-        "label": "Package 5 price per suit",
-        "default": 3500
-      },
-      {
-        "type": "text",
-        "id": "pack6_label",
-        "label": "Package 6 name",
-        "default": "Wholesale Pro"
-      },
-      {
-        "type": "number",
-        "id": "pack6_qty",
-        "label": "Package 6 pieces",
-        "default": 40
-      },
-      {
-        "type": "number",
-        "id": "pack6_price",
-        "label": "Package 6 price per suit",
-        "default": 3500
       },
       {
         "type": "text",

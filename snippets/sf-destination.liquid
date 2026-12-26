@@ -28,7 +28,7 @@ html[data-sf-wait] body{visibility:hidden}
    if(api.code===c&&c!=='PK'){root.removeAttribute('data-sf-wait');return}
    if(api.code&&api.code!=='PK'){location.reload();return}
    api.code=c;
-   if(c==='PK'){root.removeAttribute('data-sf-wait');return}
+   if(c==='PK'){root.removeAttribute('data-sf-wait');document.dispatchEvent(new Event('sf:home'));return}
    root.setAttribute('data-sf-wait','');load()
  }
  /* The country comes only from the visitor's connection and the device's clock. By the owner's decision nobody can pick another country or currency. */

@@ -218,6 +218,7 @@ details[open]>summary svg{transform:rotate(180deg)}
 .packs__pick [data-pack-sum]{font-weight:700}
 .packs__pick .packs__note,.packs__foot{font-size:.85rem;color:var(--muted)}
 .packs__foot{margin:.5rem 0 0}
+.is-package [data-fill-set]{display:none}
 .packs [hidden]{display:none!important}
 .sample-order{font-size:.9rem;margin:.5rem 0}
 .sample-order a{display:inline-flex;align-items:center;gap:.35rem;min-height:32px;font-weight:600;text-decoration:underline}

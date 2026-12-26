@@ -26,6 +26,7 @@
   assign change_lines = section.settings.changes | newline_to_br | strip_newlines | split: '<br />'
   assign thread_list = section.settings.threads | split: ','
 -%}
+{%- if product == settings.pack_product -%}<script>if(!window.Shopify?.designMode)location.replace({{ routes.all_products_collection_url | json }})</script>{%- endif -%}
 {% render 'breadcrumbs' %}
 <section class="product container" data-product data-product-title="{{ product.title | escape }}" data-product-url="{{ shop.url }}{{ product.url }}">
   <div class="product__gallery">
@@ -87,8 +88,13 @@
 
       {%- comment -%} 1. As shown: colour × quantity grid {%- endcomment -%}
       <div class="order-modes__panel" role="tabpanel" id="panel-shown" aria-labelledby="tab-shown">
-        <p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>
-        {% render 'sample-order', product: product %}
+        {%- assign pack_cents = settings.pack_max | times: 100 -%}
+        {%- if settings.pack_product != blank and product.price_max < pack_cents -%}
+          <p class="product__moq">{{ 'packs.order_line' | t }}</p>
+        {%- else -%}
+          <p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>
+          {% render 'sample-order', product: product %}
+        {%- endif -%}
         <form id="order-grid" class="order-grid" data-order-grid action="{{ routes.cart_add_url }}" method="post" novalidate>
           <div class="order-grid__head">
             <h2 class="h4">{{ 'wholesale.grid_title' | t }}</h2>
