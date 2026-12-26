@@ -1,21 +1,51 @@
 {%- comment -%}
-  Sends page views to the store owner's own Google Analytics (G-DRZ9VT2NFJ).
-  It reuses the Google tag that the Google & YouTube app already loads, so the
-  visitor's consent choice applies here too. It does nothing if the app starts
-  sending to this same ID itself. To switch off: remove the render line in layout/theme.liquid.
+  Google Analytics for the store owner's own property (G-DRZ9VT2NFJ).
+  Works on its own; does not need the Google & YouTube app.
+  Starts only when Shopify's customer privacy settings allow analytics for the visitor.
+  Does nothing if the app is later connected to this same ID, so views are not counted twice.
+  To switch off: remove the render line in layout/theme.liquid.
 {%- endcomment -%}
 <script>
   (function () {
-    var id = 'G-DRZ9VT2NFJ', tries = 0;
-    var timer = setInterval(function () {
-      var layer = window.dataLayer || [];
-      var configs = layer.filter(function (x) { return x && x[0] === 'config'; });
-      if (typeof window.gtag === 'function' && configs.length) {
-        clearInterval(timer);
-        if (!configs.some(function (x) { return x[1] === id; })) window.gtag('config', id);
-      } else if (++tries > 60) {
-        clearInterval(timer);
-      }
-    }, 500);
+    var id = 'G-DRZ9VT2NFJ';
+    var self = document.currentScript;
+    var started = false;
+
+    function usedByApp() {
+      return Array.prototype.some.call(document.scripts, function (s) {
+        return s !== self && s.textContent.indexOf(id) > -1;
+      });
+    }
+
+    function start() {
+      if (started || usedByApp()) return;
+      started = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      var ads = window.Shopify.customerPrivacy.marketingAllowed() ? 'granted' : 'denied';
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(tag);
+    }
+
+    function check() {
+      if (window.Shopify.customerPrivacy.analyticsProcessingAllowed()) start();
+    }
+
+    document.addEventListener('visitorConsentCollected', check);
+    if (window.Shopify && window.Shopify.loadFeatures) {
+      window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (error) {
+        if (!error) check();
+      });
+    }
   })();
 </script>
