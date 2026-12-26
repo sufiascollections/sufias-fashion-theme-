@@ -38,14 +38,21 @@
     }
 
     function check() {
-      if (window.Shopify.customerPrivacy.analyticsProcessingAllowed()) start();
+      var privacy = window.Shopify && window.Shopify.customerPrivacy;
+      if (!privacy || !privacy.analyticsProcessingAllowed) return false;
+      if (privacy.analyticsProcessingAllowed()) start();
+      return true;
     }
 
     document.addEventListener('visitorConsentCollected', check);
+    if (check()) return;
+    // An app may already have loaded this feature in another version, which reports an error here, so wait for the object itself.
     if (window.Shopify && window.Shopify.loadFeatures) {
-      window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (error) {
-        if (!error) check();
-      });
+      window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function () {});
     }
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (check() || ++tries > 60) clearInterval(timer);
+    }, 250);
   })();
 </script>
