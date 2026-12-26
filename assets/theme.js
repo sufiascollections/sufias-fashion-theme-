@@ -267,7 +267,7 @@
   document.querySelectorAll('[data-order-grid], [data-quick-order]').forEach(initGrid);
 
 
-  /* Product: quantity pack buttons. 12 and 24 fill the order grid, smaller packs open WhatsApp */
+  /* Product: quantity pack buttons. packages open WhatsApp, or fill the order grid when they carry the cart price */
   const packs = document.querySelector('[data-packs]');
   const packGrid = document.querySelector('[data-order-grid]');
   if (packs && packGrid) {
@@ -306,7 +306,7 @@
       const want = free ? Math.max(1, parseInt(anyQty.value, 10) || 1) : Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
       const small = b.hasAttribute('data-wa');
       mark(b); pick.hidden = false; wa.hidden = !small; add.hidden = small;
-      setGrid(small ? 0 : want);
+      if (!small) setGrid(want);
       const have = small ? want : count();
       let total = each * want;
       if (!small) {

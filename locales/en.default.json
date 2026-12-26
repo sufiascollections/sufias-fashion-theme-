@@ -75,15 +75,13 @@
     "see_tiers": "See bulk price tiers"
   },
   "packs": {
-    "title": "Choose your quantity",
+    "title": "Choose your package",
     "piece": "piece",
-    "wholesale": "Wholesale",
-    "plus": "Wholesale Plus",
-    "pro": "Wholesale Pro",
     "how_many": "How many sample pieces?",
     "ask": "Ask price",
-    "per_suit": "Prices are per suit. 1, 3 and 6 piece packs are ordered on WhatsApp.",
-    "wa": "Order this pack on WhatsApp",
+    "per_suit": "Package prices are per suit and are ordered on WhatsApp. To order in the cart, enter quantities below at the listed price.",
+    "per_suit_cart": "Prices are per suit. Packages under 12 pieces are ordered on WhatsApp.",
+    "wa": "Order this package on WhatsApp",
     "sum": "[n] pieces × [each] = [total]",
     "sum_one": "[n] piece: [each]",
     "sum_ask": "[label]: we send you the price on WhatsApp.",
@@ -92,7 +90,7 @@
     "note_plus": "The lower price for [n]+ pieces is applied in the cart.",
     "note_short": "Only [n] pieces of this design are in stock. Mix in other designs to reach [want].",
     "wa_text": "Assalam o Alaikum, I want to order:",
-    "wa_pack": "Pack: [label], [n] pcs",
+    "wa_pack": "Package: [label], [n] pcs",
     "wa_price": "Price: [each] per suit, total [total] + delivery"
   },
   "products": {

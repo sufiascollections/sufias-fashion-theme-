@@ -1,54 +1,49 @@
 {%- comment -%}
-  One button per quantity pack, each with its price per suit.
-  12, 24 and 40: the price is always the one the cart charges (variant price, less the 24+ automatic discount, plus_pct).
-  The sample takes any number of pieces at the sample price.
-  1, 3 and 6: below the website minimum, so they open WhatsApp. Prices come from Theme settings > Wholesale rules.
-  A suit that costs more than the 6 piece price at 12 pieces shows "Ask on WhatsApp" for the small packs, so a small pack is never cheaper than wholesale.
+  One button per package, each with the owner's own price per suit (Theme settings > Wholesale rules). Product prices are not touched.
+  Packages are ordered on WhatsApp, because the cart always charges the normal product price. The sample takes any number of pieces.
+  Suits and abayas that cost Rs pack_max or more do not get package prices: small packages say "Ask price",
+  packages from the website minimum up show the real cart price (less the tier 2 discount) and go to the cart.
 {%- endcomment -%}
-{%- if product.available and product != settings.custom_fee_product -%}
+{%- if product.available and product != settings.custom_fee_product and settings.whatsapp != blank -%}
 {%- liquid
-  assign starter_cents = settings.pack3_price | times: 100
-  assign small_priced = false
-  if product.price_max <= starter_cents
-    assign small_priced = true
+  assign max_cents = settings.pack_max | times: 100
+  assign priced = false
+  if product.price_max < max_cents
+    assign priced = true
   endif
-  assign plus_price = 100 | minus: settings.plus_pct | times: product.price_min | divided_by: 10000.0 | round | times: 100
 -%}
 <div class="packs" data-packs>
   <h2 class="packs__title">{{ 'packs.title' | t }}</h2>
   <div class="packs__list" role="group" aria-label="{{ 'packs.title' | t }}">
-    {%- for i in (1..3) -%}
+    {%- for i in (1..6) -%}
       {%- liquid
         assign k_qty = 'pack' | append: i | append: '_qty'
         assign k_label = 'pack' | append: i | append: '_label'
         assign k_price = 'pack' | append: i | append: '_price'
-        assign cents = settings[k_price] | times: 100
+        assign qty = settings[k_qty]
+        assign label = settings[k_label]
+        assign pct = 0
+        assign to_cart = false
+        if priced
+          assign cents = settings[k_price] | times: 100
+        elsif qty >= settings.moq_order
+          assign to_cart = true
+          if qty >= settings.tier2_qty
+            assign pct = settings.tier2_pct
+          endif
+          assign cents = 100 | minus: pct | times: product.price_min | divided_by: 100.0 | round
+        else
+          assign cents = 0
+        endif
       -%}
-      {%- if settings[k_label] != blank and settings[k_qty] > 0 and settings.whatsapp != blank -%}
-      <button type="button" class="pack" data-pack="{{ settings[k_qty] }}" data-label="{{ settings[k_label] | escape }}" data-each="{% if small_priced %}{{ cents }}{% endif %}" data-wa{% if i == 1 %} data-any{% endif %} aria-pressed="false">
-        <span class="pack__qty">{{ settings[k_qty] }} {% if settings[k_qty] == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}</span>
-        <span class="pack__name">{{ settings[k_label] }}</span>
-        <strong class="pack__price">{% if small_priced %}{{ cents | money_without_trailing_zeros }}{% else %}{{ 'packs.ask' | t }}{% endif %}</strong>
+      {%- if label != blank and qty > 0 -%}
+      <button type="button" class="pack" data-pack="{{ qty }}" data-label="{{ label | escape }}" data-each="{% if cents > 0 %}{{ cents }}{% endif %}"{% if to_cart %}{% if pct > 0 %} data-pct="{{ pct }}" data-from="{{ settings.tier2_qty }}"{% endif %}{% else %} data-wa{% endif %}{% if i == 1 %} data-any{% endif %} aria-pressed="false">
+        <span class="pack__qty">{{ qty }} {% if qty == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}</span>
+        <span class="pack__name">{{ label }}</span>
+        <strong class="pack__price">{% if cents > 0 %}{{ cents | money_without_trailing_zeros }}{% else %}{{ 'packs.ask' | t }}{% endif %}</strong>
       </button>
       {%- endif -%}
     {%- endfor -%}
-    <button type="button" class="pack" data-pack="{{ settings.tier1_qty }}" data-label="{{ 'packs.wholesale' | t | escape }}" data-each="{{ product.price_min }}" aria-pressed="false">
-      <span class="pack__qty">{{ settings.tier1_qty }} {{ 'wholesale.pieces' | t }}</span>
-      <span class="pack__name">{{ 'packs.wholesale' | t }}</span>
-      <strong class="pack__price">{{ product.price_min | money_without_trailing_zeros }}</strong>
-    </button>
-    <button type="button" class="pack" data-pack="{{ settings.tier2_qty }}" data-label="{{ 'packs.plus' | t | escape }}" data-each="{{ plus_price }}" data-pct="{{ settings.plus_pct }}" data-from="{{ settings.tier2_qty }}" aria-pressed="false">
-      <span class="pack__qty">{{ settings.tier2_qty }} {{ 'wholesale.pieces' | t }}</span>
-      <span class="pack__name">{{ 'packs.plus' | t }}</span>
-      <strong class="pack__price">{{ plus_price | money_without_trailing_zeros }}</strong>
-    </button>
-    {%- if settings.pro_qty > settings.tier2_qty -%}
-    <button type="button" class="pack" data-pack="{{ settings.pro_qty }}" data-label="{{ 'packs.pro' | t | escape }}" data-each="{{ plus_price }}" data-pct="{{ settings.plus_pct }}" data-from="{{ settings.tier2_qty }}" aria-pressed="false">
-      <span class="pack__qty">{{ settings.pro_qty }} {{ 'wholesale.pieces' | t }}</span>
-      <span class="pack__name">{{ 'packs.pro' | t }}</span>
-      <strong class="pack__price">{{ plus_price | money_without_trailing_zeros }}</strong>
-    </button>
-    {%- endif -%}
   </div>
   <div class="packs__pick" data-pack-pick hidden>
     <div class="packs__any" data-pack-any hidden>
@@ -64,6 +59,6 @@
     <button type="button" class="btn btn--block" data-pack-add hidden>{{ 'wholesale.add_to_order' | t }}</button>
     <a class="btn btn--wa btn--block" data-pack-wa href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" hidden>{% render 'icon', name: 'whatsapp' %} {{ 'packs.wa' | t }}</a>
   </div>
-  <p class="packs__foot">{{ 'packs.per_suit' | t }}</p>
+  <p class="packs__foot">{% if priced %}{{ 'packs.per_suit' | t }}{% else %}{{ 'packs.per_suit_cart' | t }}{% endif %}</p>
 </div>
 {%- endif -%}
