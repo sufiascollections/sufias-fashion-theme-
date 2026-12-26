@@ -4,7 +4,7 @@
   1, 3 and 6: below the website minimum, so they open WhatsApp. Prices come from Theme settings > Wholesale rules.
   A suit that costs more than the 6 piece price at 12 pieces shows "Ask on WhatsApp" for the small packs, so a small pack is never cheaper than wholesale.
 {%- endcomment -%}
-{%- if product.available -%}
+{%- if product.available and product != settings.custom_fee_product -%}
 {%- liquid
   assign starter_cents = settings.pack3_price | times: 100
   assign small_priced = false
