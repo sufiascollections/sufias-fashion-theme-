@@ -79,7 +79,7 @@
               {%- else -%}
               <input class="qty__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line-qty="{{ forloop.index }}"{% if item.properties['Order type'] != 'Custom' and item.product.handle != fee_handle %} data-counts{% endif %} aria-label="{{ 'wholesale.qty' | t }} {{ item.title | escape }}">
               {%- endif -%}
-              <a class="link-btn" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              &nbsp; <a class="link-btn" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
             </td>
             <td>{{ item.final_line_price | money }}</td>
           </tr>
@@ -116,7 +116,7 @@
         {%- if cart.total_discount > 0 -%}<div class="text-success"><dt>{{ 'cart.savings' | t }}</dt><dd>−{{ cart.total_discount | money }}</dd></div>{%- endif -%}
         <div class="cart__grand"><dt>{{ 'cart.total' | t }}</dt><dd>{{ cart.total_price | money }}</dd></div>
       </dl>
-      <p class="text-muted small">{{ 'cart.discount_note' | t }}</p>
+      {%- if ws_count > 0 -%}<p class="text-muted small">{{ 'cart.discount_note' | t }}</p>{%- endif -%}
       {% render 'cart-shipping' %}
       <p class="cart__moq" data-cart-moq></p>
       {%- if lock -%}<p class="sample-order">{{ 'wholesale.sample_note' | t: order: settings.moq_order }}</p>{%- endif -%}
