@@ -61,6 +61,7 @@
       {% render 'price', target: product %}
       <span class="product__perpiece">{{ 'products.per_suit' | t }}</span>
     </div>
+    {% render 'quantity-packs', product: product %}
 
     <ul class="specs" aria-label="{{ 'products.whats_included' | t }}">
       <li><span>{{ 'products.shirt' | t }}</span>{{ shirt_fabric | default: product.type }}</li>

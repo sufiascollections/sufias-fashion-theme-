@@ -253,6 +253,64 @@
         "content": "Price tiers (pieces in cart)"
       },
       {
+        "type": "paragraph",
+        "content": "Small packs on the product page (ordered on WhatsApp). Price is per suit in Rs."
+      },
+      {
+        "type": "text",
+        "id": "pack1_label",
+        "label": "Pack 1 name",
+        "default": "Sample"
+      },
+      {
+        "type": "number",
+        "id": "pack1_qty",
+        "label": "Pack 1 pieces",
+        "default": 1
+      },
+      {
+        "type": "number",
+        "id": "pack1_price",
+        "label": "Pack 1 price per suit",
+        "default": 4500
+      },
+      {
+        "type": "text",
+        "id": "pack2_label",
+        "label": "Pack 2 name",
+        "default": "Trial Pack"
+      },
+      {
+        "type": "number",
+        "id": "pack2_qty",
+        "label": "Pack 2 pieces",
+        "default": 3
+      },
+      {
+        "type": "number",
+        "id": "pack2_price",
+        "label": "Pack 2 price per suit",
+        "default": 3950
+      },
+      {
+        "type": "text",
+        "id": "pack3_label",
+        "label": "Pack 3 name",
+        "default": "Starter Pack"
+      },
+      {
+        "type": "number",
+        "id": "pack3_qty",
+        "label": "Pack 3 pieces",
+        "default": 6
+      },
+      {
+        "type": "number",
+        "id": "pack3_price",
+        "label": "Pack 3 price per suit",
+        "default": 3900
+      },
+      {
         "type": "text",
         "id": "tier1_label",
         "label": "Tier 1 name",

@@ -23,7 +23,7 @@ const name=named(code);
    and the shopping assistant app, which answers with Pakistan prices. */
 const css=document.createElement('style');
 css.textContent=`
-.tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
+.packs,.tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
 .custom-summary > .text-muted,[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
 .fabric-prices th:nth-child(3),.fabric-prices td:nth-child(3),.facet:has(input[name*="price"]),#ads-agent-host{display:none!important}
 .sf-closed{margin:0;padding:12px 14px;border:1px solid currentColor;border-radius:6px;text-align:center}

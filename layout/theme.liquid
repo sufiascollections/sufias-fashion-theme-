@@ -51,6 +51,20 @@
         ]
       },
       whatsapp: {{ settings.whatsapp | json }},
+      {%- if template.name == 'product' %}
+      packs: {
+        sum: {{ 'packs.sum' | t | json }},
+        sumOne: {{ 'packs.sum_one' | t | json }},
+        sumAsk: {{ 'packs.sum_ask' | t | json }},
+        noteWa: {{ 'packs.note_wa' | t | json }},
+        noteCart: {{ 'packs.note_cart' | t | json }},
+        notePlus: {{ 'packs.note_plus' | t | json }},
+        noteShort: {{ 'packs.note_short' | t | json }},
+        waText: {{ 'packs.wa_text' | t | json }},
+        waPack: {{ 'packs.wa_pack' | t | json }},
+        waPrice: {{ 'packs.wa_price' | t | json }}
+      },
+      {%- endif %}
       {%- capture slabs %}{% render 'postex-slabs' %}{% endcapture %}
       postexSlabs: {{ slabs | strip | json }},
       strings: {

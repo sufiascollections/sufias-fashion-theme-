@@ -267,6 +267,69 @@
   document.querySelectorAll('[data-order-grid], [data-quick-order]').forEach(initGrid);
 
 
+  /* Product: quantity pack buttons. 12 and 24 fill the order grid, smaller packs open WhatsApp */
+  const packs = document.querySelector('[data-packs]');
+  const packGrid = document.querySelector('[data-order-grid]');
+  if (packs && packGrid) {
+    const P = S.packs || {};
+    const root = packs.closest('[data-product]');
+    const btns = [...packs.querySelectorAll('[data-pack]')];
+    const pick = packs.querySelector('[data-pack-pick]');
+    const sum = packs.querySelector('[data-pack-sum]');
+    const note = packs.querySelector('[data-pack-note]');
+    const add = packs.querySelector('[data-pack-add]');
+    const wa = packs.querySelector('[data-pack-wa]');
+    const cells = [...packGrid.querySelectorAll('input[data-variant-id]')].filter((i) => !i.disabled);
+    const short = (cents) => money(cents).replace(/\.00$/, '');
+    const count = () => cells.reduce((a, i) => a + (parseInt(i.value, 10) || 0), 0);
+    let filling = false;
+
+    const setGrid = (want) => {
+      let left = want; let moved = true;
+      cells.forEach((i) => { i.value = 0; });
+      while (left > 0 && moved) {
+        moved = false;
+        cells.forEach((i) => {
+          const max = i.max ? Number(i.max) : Infinity;
+          if (left > 0 && Number(i.value) < max) { i.value = Number(i.value) + 1; left -= 1; moved = true; }
+        });
+      }
+      filling = true; packGrid.dispatchEvent(new Event('input')); filling = false;
+    };
+    const mark = (btn) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const want = Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
+      const small = b.hasAttribute('data-wa');
+      mark(b); pick.hidden = false; wa.hidden = !small; add.hidden = small;
+      setGrid(small ? 0 : want);
+      const have = small ? want : count();
+      let total = each * want;
+      if (!small) {
+        total = cells.reduce((a, i) => a + (Number(i.value) || 0) * Number(i.dataset.price), 0);
+        if (b.dataset.pct && have >= want) total = Math.round(total * (100 - Number(b.dataset.pct)) / 100);
+      }
+      if (small && !each) sum.textContent = t(P.sumAsk, { label });
+      else sum.textContent = t(have === 1 ? P.sumOne : P.sum, { n: have, each: short(small || have >= want ? each : total / (have || 1)), total: short(total) });
+      if (small) {
+        note.textContent = P.noteWa;
+        const lines = [P.waText, root.dataset.productTitle, root.dataset.productUrl, t(P.waPack, { label, n: want })];
+        if (each) lines.push(t(P.waPrice, { each: short(each), total: short(total) }));
+        wa.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+      } else {
+        document.getElementById('tab-shown')?.click();
+        note.textContent = have < want ? t(P.noteShort, { n: have, want })
+          : (b.dataset.pct ? t(P.notePlus, { pct: b.dataset.pct, n: want }) + ' ' : '') + P.noteCart;
+      }
+    }));
+    add.addEventListener('click', () => packGrid.requestSubmit());
+    /* Quantities changed by hand: the picked pack no longer describes the order */
+    const release = () => { if (!filling && !pick.hidden) { mark(null); pick.hidden = true; } };
+    packGrid.addEventListener('input', release);
+    packGrid.addEventListener('click', (e) => { if (e.target.closest('[data-step], [data-fill-set]')) release(); });
+    packGrid.addEventListener('submit', release);
+  }
+
   /* Product: order-mode tabs */
   document.querySelectorAll('[data-tabs]').forEach((wrap) => {
     const tabs = [...wrap.querySelectorAll('[data-tab]')];
@@ -393,7 +456,7 @@
 
   /* Phones: hide the AI chat bubble (Microsoft Clarity) from the order box downwards.
      The large top margin keeps the box "in view" after it scrolls past, so the sticky buy bar stays clear too. */
-  const orderAreas = [...document.querySelectorAll('[data-tabs], .quick-order')];
+  const orderAreas = [...document.querySelectorAll('.packs, [data-tabs], .quick-order')];
   if (orderAreas.length && 'IntersectionObserver' in window) {
     const inView = new Set();
     const ao = new IntersectionObserver((entries) => {
