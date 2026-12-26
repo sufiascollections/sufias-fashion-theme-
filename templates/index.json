@@ -256,7 +256,11 @@
     },
     "private": {
       "type": "image-with-text",
-      "settings": {}
+      "settings": {
+        "machine_photo": true,
+        "text": "<p>Bring your design or pick from ours. We embroider, stitch the label and pack under your brand.</p><p><strong>1 design, 1 colour, 24 pieces.</strong></p>",
+        "wa_message": "Hello Sufias Fashion, I would like a private label quote.\n\nBrand name: \nDesign (photo or code): \nColour: \nQuantity: 24 pieces (1 design, 1 colour)"
+      }
     },
     "reseller": {
       "type": "cta-banner",

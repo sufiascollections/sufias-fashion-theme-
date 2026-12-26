@@ -3,13 +3,17 @@
     <div class="iwt__media">
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt }}
+      {%- elsif section.settings.machine_photo -%}
+        <img src="{{ 'private-label-machine-1500.webp' | asset_url }}" srcset="{{ 'private-label-machine-800.webp' | asset_url }} 800w, {{ 'private-label-machine-1500.webp' | asset_url }} 1500w" sizes="(min-width: 750px) 50vw, 100vw" width="1500" height="1000" loading="lazy" alt="Multi-head computerised embroidery machine for private label suits">
       {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
     </div>
     <div class="iwt__body">
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
       <h2>{{ section.settings.heading }}</h2>
       <div class="rte">{{ section.settings.text }}</div>
-      {%- if section.settings.btn_label != blank -%}<a class="btn" href="{{ section.settings.btn_link | default: '/pages/custom-design' }}">{{ section.settings.btn_label }}</a>{%- endif -%}
+      {%- if section.settings.btn_label != blank and section.settings.wa_message != blank and settings.whatsapp != blank -%}
+        <a class="btn" href="https://wa.me/{{ settings.whatsapp }}?text={{ section.settings.wa_message | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ section.settings.btn_label }}</a>
+      {%- elsif section.settings.btn_label != blank -%}<a class="btn" href="{{ section.settings.btn_link | default: '/pages/custom-design' }}">{{ section.settings.btn_label }}</a>{%- endif -%}
     </div>
   </div>
 </section>
@@ -19,12 +23,14 @@
   "class": "section-iwt",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "machine_photo", "label": "Show embroidery machine photo when no image is chosen", "default": false },
     { "type": "checkbox", "id": "reverse", "label": "Image on right", "default": false },
     { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Private label" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your brand, our embroidery unit" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Bring your design or pick from ours. We embroider, stitch the label and pack under your brand from 24 pieces per design.</p>" },
     { "type": "text", "id": "btn_label", "label": "Button label", "default": "Request a quote" },
-    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Empty = /pages/custom-design" }
+    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Empty = /pages/custom-design" },
+    { "type": "textarea", "id": "wa_message", "label": "WhatsApp message", "info": "When filled, the button opens WhatsApp with this message ready to send." }
   ],
   "presets": [{ "name": "Image with text" }]
 }
