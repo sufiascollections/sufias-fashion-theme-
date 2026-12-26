@@ -311,6 +311,20 @@
         "default": 3900
       },
       {
+        "type": "number",
+        "id": "plus_pct",
+        "label": "Exact discount % from 24 pieces (product page buttons)",
+        "info": "Must equal the 24+ automatic discount in Shopify. 5.4054054% brings Rs 3,700 to Rs 3,500.",
+        "default": 5.4054054
+      },
+      {
+        "type": "number",
+        "id": "pro_qty",
+        "label": "Wholesale Pro button (pieces)",
+        "info": "Same price as Tier 2.",
+        "default": 40
+      },
+      {
         "type": "text",
         "id": "tier1_label",
         "label": "Tier 1 name",

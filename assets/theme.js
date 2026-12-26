@@ -298,8 +298,12 @@
     };
     const mark = (btn) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 
-    btns.forEach((b) => b.addEventListener('click', () => {
-      const want = Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
+    const any = packs.querySelector('[data-pack-any]');
+    const anyQty = packs.querySelector('[data-any-qty]');
+    const choose = (b) => {
+      const free = b.hasAttribute('data-any');
+      any.hidden = !free;
+      const want = free ? Math.max(1, parseInt(anyQty.value, 10) || 1) : Number(b.dataset.pack); const each = Number(b.dataset.each); const label = b.dataset.label;
       const small = b.hasAttribute('data-wa');
       mark(b); pick.hidden = false; wa.hidden = !small; add.hidden = small;
       setGrid(small ? 0 : want);
@@ -319,9 +323,21 @@
       } else {
         document.getElementById('tab-shown')?.click();
         note.textContent = have < want ? t(P.noteShort, { n: have, want })
-          : (b.dataset.pct ? t(P.notePlus, { pct: b.dataset.pct, n: want }) + ' ' : '') + P.noteCart;
+          : (b.dataset.pct ? t(P.notePlus, { n: b.dataset.from }) + ' ' : '') + P.noteCart;
       }
-    }));
+    };
+    btns.forEach((b) => b.addEventListener('click', () => choose(b)));
+    const sample = btns.find((b) => b.hasAttribute('data-any'));
+    if (sample) {
+      any.addEventListener('click', (e) => {
+        const step = e.target.closest('[data-any-step]');
+        if (!step) return;
+        anyQty.value = Math.max(1, (parseInt(anyQty.value, 10) || 1) + Number(step.dataset.anyStep));
+        choose(sample);
+      });
+      anyQty.addEventListener('input', () => choose(sample));
+      anyQty.addEventListener('blur', () => { anyQty.value = Math.max(1, parseInt(anyQty.value, 10) || 1); });
+    }
     add.addEventListener('click', () => packGrid.requestSubmit());
     /* Quantities changed by hand: the picked pack no longer describes the order */
     const release = () => { if (!filling && !pick.hidden) { mark(null); pick.hidden = true; } };
