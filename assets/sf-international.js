@@ -118,7 +118,7 @@ function abroad(){
  document.querySelectorAll('[data-own-price]').forEach(el=>{el.textContent=el.dataset.ownPrice});
  document.querySelectorAll('.product__moq').forEach(el=>{el.textContent=least});
  for(const el of document.querySelectorAll('.collection__count'))el.textContent=el.textContent.replace(/Order from 1 sample[^·]*/,'Minimum '+MIN+' pieces per order');
- for(const el of document.querySelectorAll('main summary'))if(/order only a sample/i.test(el.textContent))el.closest('details').remove();
+ for(const el of document.querySelectorAll('main summary'))if(/order only a sample|bigger orders get a better price/i.test(el.textContent))el.closest('details').remove();
  for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length&&el.textContent.trim()==='1 to 40+')el.textContent=MIN+'+';
  for(const el of document.querySelectorAll('main :is(p,li,h2,h3,h4)')){
   if(el.closest('.packs,form'))continue;
@@ -126,7 +126,7 @@ function abroad(){
   if(!/1 sample|\bpackages?\b/i.test(el.textContent))continue;
   if(/^(?:No\. )?(?:You can order|Order|Choose) (?:from )?1 sample/.test(el.textContent.trim())||/price per suit depends on the package|bigger packages cost less per suit\. see/i.test(el.textContent)){el.textContent=least;continue}
   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/from 1 sample piece to 40 pieces or more/g,'from '+MIN+' pieces').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
+  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/from 1 sample piece to 40 pieces or more/g,'from '+MIN+' pieces').replace(/choose your package and set/g,'set').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
  }
 }
 function reword(){
