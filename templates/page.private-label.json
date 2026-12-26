@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Your brand, our embroidery unit"
+      }
+    },
+    "photo": {
+      "type": "image-with-text",
+      "settings": {
+        "machine_photo": true,
+        "eyebrow": "Private label",
+        "heading": "1 design, 1 colour, 24 pieces",
+        "text": "<p>Bring your design or pick from ours. We embroider, stitch the label and pack under your brand.</p><p>Send us your brand name, design and colour on WhatsApp and we reply with a price.</p>",
+        "btn_label": "Request a quote",
+        "wa_message": "Hello Sufias Fashion, I would like a private label quote.\n\nBrand name: \nDesign (photo or code): \nColour: \nQuantity: 24 pieces (1 design, 1 colour)"
+      }
+    },
+    "content": {
+      "type": "page-seo-content",
+      "settings": {}
+    },
+    "how": {
+      "type": "how-it-works",
+      "blocks": {
+        "h1": {
+          "type": "step",
+          "settings": {
+            "title": "Send your design",
+            "text": "<p>Message us your brand name, design photo or code, and colour on WhatsApp.</p>"
+          }
+        },
+        "h2": {
+          "type": "step",
+          "settings": {
+            "title": "Get your price",
+            "text": "<p>We check the embroidery and fabric, then confirm the price and delivery date with you.</p>"
+          }
+        },
+        "h3": {
+          "type": "step",
+          "settings": {
+            "title": "We make 24 pieces",
+            "text": "<p>Your design is embroidered in one run, with your label stitched in.</p>"
+          }
+        },
+        "h4": {
+          "type": "step",
+          "settings": {
+            "title": "Packed under your brand",
+            "text": "<p>We pack the suits under your brand and send them to you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "settings": {
+        "heading": "How private label works"
+      }
+    },
+    "faq": {
+      "type": "landing-faq",
+      "settings": {
+        "heading": "Private label questions"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "heading": "Start your own label",
+        "text": "<p>1 design, 1 colour, 24 pieces. Send your design and we reply with a price.</p>",
+        "btn_label": "See ready designs",
+        "btn_link": "/collections/all",
+        "show_wa": true,
+        "wa_message": "Hello Sufias Fashion, I would like a private label quote.\n\nBrand name: \nDesign (photo or code): \nColour: \nQuantity: 24 pieces (1 design, 1 colour)"
+      }
+    }
+  },
+  "order": [
+    "head",
+    "photo",
+    "content",
+    "how",
+    "faq",
+    "cta"
+  ]
+}
