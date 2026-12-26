@@ -61,6 +61,20 @@ p.badge{position:static;display:inline-block}
 .announcement__inner{display:flex;justify-content:center;gap:2rem;padding:.5rem 1.25rem}
 .announcement p,.announcement a{margin:0;text-decoration:none;color:inherit}
 .announcement__secondary{display:none}
+.announcement__slides{text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .announcement__slides--auto{display:grid;align-items:center;overflow:hidden;flex:1 1 auto;min-width:0}
+  .announcement__slides--auto>*{grid-area:1/1;animation:announcement-slide 12s ease-in-out infinite}
+  .announcement__slides--auto>:last-child{animation-delay:-6s}
+}
+@media (hover:hover){.announcement__slides--auto:hover>*{animation-play-state:paused}}
+.announcement__slides--auto:focus-within>*{animation-play-state:paused}
+@keyframes announcement-slide{
+  0%,45%{transform:none;opacity:1;visibility:visible}
+  50%{transform:translateX(-100%);opacity:0;visibility:hidden}
+  50.01%,95%{transform:translateX(100%);opacity:0;visibility:hidden}
+  100%{transform:none;opacity:1;visibility:visible}
+}
 .header{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
 .header__inner{display:flex;align-items:center;gap:1rem;min-height:68px}
 .header__logo{margin:0;flex:0 0 auto}
@@ -85,6 +99,7 @@ body.nav-open{overflow:hidden}
 @media (min-width:990px){
   .announcement__inner{justify-content:space-between}
   .announcement__secondary{display:block}
+  .announcement__slides{text-align:left}
   .header__toggle,.header__close{display:none}
   .header__nav{display:flex!important;position:static!important;padding:0!important;background:none!important;align-items:center;gap:1.5rem;margin-left:2rem}
   .nav{display:flex;gap:1.6rem}
