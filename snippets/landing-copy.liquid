@@ -10,8 +10,20 @@
   <li><strong>Dupatta.</strong> Embroidered and cutwork dupattas add to the price compared with a printed one.</li>
   <li><strong>Order size.</strong> The more pieces in one order, the lower the price of each suit.</li>
 </ul>
-<h2>Price example for a boutique order</h2>
-<p>Take a suit with a listed price of Rs 3,650. In an order of 12 pieces you pay Rs 3,650 each. At 24 pieces the 5% discount brings it to about Rs 3,468. At 60 pieces, 10% off makes it Rs 3,285, and at 150 pieces, 13% off makes it about Rs 3,176. The discount counts all pieces in the order, so you can mix designs and still reach the next level. It comes off by itself at checkout.</p>
+<div class="pk-only">
+<h2>Price per suit by package</h2>
+{%- liquid
+  assign max_txt = settings.pack_max | times: 100 | money_without_trailing_zeros
+-%}
+<p>For designs under {{ max_txt }}, the price per suit is:</p>
+<ul>
+{%- for v in settings.pack_product.variants -%}
+  {%- assign n = v.sku | split: '-' | last | plus: 0 -%}
+  {%- if n > 0 %}<li>{{ v.title | split: ' (' | first }}, {{ n }} {% if n == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}: {{ v.price | divided_by: n | money_without_trailing_zeros }}</li>{% endif -%}
+{%- endfor -%}
+</ul>
+<p>You can put packages of different designs in one order. Dearer designs and abayas show their own price on the design page.</p>
+</div>
 <h2>Which 3 piece suits to stock first</h2>
 <p>For a first order, many small shops do better with 4 to 6 designs in 2 or 3 colours each than with 12 pieces of one design. Start with <a href="/collections/winter-collection">winter cotton suits</a> for daily wear customers, add 2 or 3 <a href="/collections/silk-collection">silk suits</a> for weddings, and keep <a href="/collections/lawn-3-piece">wholesale lawn suits</a> for the summer season. Post every colour on WhatsApp status and re-order the ones people ask for.</p>
 <h2>Read more before you order</h2>
@@ -23,7 +35,7 @@
 <p>Many shop owners start in a ladies suit wholesale market such as Azam Cloth Market. Markets are good for touching fabric and comparing many sellers in one day. Ordering from us works differently:</p>
 <ul>
   <li>Prices are written on every design, so there is no bargaining.</li>
-  <li>You can mix designs and colours to make up 12 pieces. You do not have to take a full set of one design.</li>
+  <li>You can order from 1 sample piece to 40 pieces or more. Each package comes in any colours of the design you choose.</li>
   <li>Each design has a code, so a repeat order takes a few minutes.</li>
   <li>Your order comes to your shop, so you do not lose a working day.</li>
 </ul>
@@ -56,7 +68,7 @@
   <li><a href="/collections/2-piece">Stitched chiffon frocks and maxis</a>: sizes M and L, for weddings and dawats.</li>
   <li><a href="/collections/winter-collection">Winter cotton 3 piece suits</a>: free size.</li>
 </ul>
-<p>The size is written on every design. Send your customer the <a href="/pages/size-guide">size guide</a> before you confirm an order. All of these count together toward the 12 piece minimum.</p>
+<p>The size is written on every design. Send your customer the <a href="/pages/size-guide">size guide</a> before you confirm an order.</p>
 <h2>Lawn suits and other fabrics for Karachi shops</h2>
 <p>Karachi winters are short and mild, so choose stock for the weather there:</p>
 <ul>
@@ -68,7 +80,7 @@
 <h2>Check the suits before you sell them</h2>
 <p>Open the parcel on the day it arrives and count the pieces against your order. If something is wrong, message us within 3 days. Suits must be unworn and undamaged for a return.</p>
 <h2>First order from Karachi</h2>
-<p>Start with 12 pieces in mixed designs and see what your customers like. Then re-order the same design codes. If you do not want to keep stock at all, look at our <a href="/pages/reseller">reseller program</a>: we send the suit to your customer under your name. Our <a href="/blogs/news/buy-wholesale-ladies-suits-online-pakistan">step by step guide to buying wholesale suits online</a> shows the full process.</p>
+<p>Start with a few samples or small packages and see what your customers like. Then re-order the same design codes. If you do not want to keep stock at all, look at our <a href="/pages/reseller">reseller program</a>: we send the suit to your customer under your name. Our <a href="/blogs/news/buy-wholesale-ladies-suits-online-pakistan">step by step guide to buying wholesale suits online</a> shows the full process.</p>
 {%- when 'wholesale-ladies-suits-rawalpindi-islamabad' -%}
 <h2>Wholesale suits for the twin cities</h2>
 <p>Sufias Fashion sends ladies suits from Lahore to boutiques, shops and home sellers in Rawalpindi and Islamabad. You choose designs and colours online and PostEx brings the parcel to your address. Cash on delivery is available for 12 to 25 pieces, and bigger orders need full or 30% advance payment. Ready stock leaves Lahore in 24 to 48 hours, and delivery to other cities usually takes 3 to 5 working days.</p>
@@ -107,5 +119,5 @@
 <h2>Your own embroidery design in bulk</h2>
 <p>Brands and boutiques can order their own design. The minimum is 24 suits in one design and one colour, because that is one full run of the machine. Send a photo or a sketch from the <a href="/pages/custom-design">custom design page</a> and we reply with a price.</p>
 <h2>Who buys embroidered suits from us</h2>
-<p>Boutique owners, shopkeepers, Instagram and WhatsApp sellers, and distributors across Pakistan. The minimum order for ready designs is 12 pieces and you can mix them freely. For help with choosing, read <a href="/blogs/news/how-to-choose-winter-embroidered-3-piece-suit">how to choose a winter embroidered 3 piece suit</a>.</p>
+<p>Boutique owners, shopkeepers, Instagram and WhatsApp sellers, and distributors across Pakistan. You can order ready designs from 1 sample piece to 40 pieces or more. For help with choosing, read <a href="/blogs/news/how-to-choose-winter-embroidered-3-piece-suit">how to choose a winter embroidered 3 piece suit</a>.</p>
 {%- endcase -%}

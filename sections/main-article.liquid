@@ -7,7 +7,7 @@
   {%- if article.image -%}
     <div class="article__image">{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 800px, 100vw', alt: article.image.alt | default: article.title }}</div>
   {%- endif -%}
-  <div class="rte">{{ article.content }}</div>
+  <div class="rte">{% render 'order-rule', text: article.content %}</div>
   {%- if section.settings.cta_heading != blank -%}
   <aside class="article__cta">
     <p class="h4">{{ section.settings.cta_heading }}</p>
@@ -40,7 +40,7 @@
   "class": "section-main-article",
   "settings": [
     { "type": "text", "id": "cta_heading", "label": "End-of-article CTA heading", "default": "Ready to stock up?" },
-    { "type": "text", "id": "cta_text", "label": "CTA text", "default": "Order from 12 pieces, mix colours, delivered across Pakistan." },
+    { "type": "text", "id": "cta_text", "label": "CTA text", "default": "Order from 1 sample piece to 40 pieces or more, delivered across Pakistan." },
     { "type": "text", "id": "cta_label", "label": "CTA button", "default": "Shop wholesale" },
     { "type": "url", "id": "cta_link", "label": "CTA link", "default": "/collections/all" }
   ]

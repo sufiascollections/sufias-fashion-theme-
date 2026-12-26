@@ -1,21 +1,54 @@
 {%- comment -%} Live wholesale price list by fabric. Prices are read from in-stock products, so they never go out of date. {%- endcomment -%}
 {%- assign handles = 'winter-collection,silk-collection,shafoon,lawn-3-piece,abaya-collections' | split: ',' -%}
 {%- assign names = 'Winter cotton 3 piece suits,Silk and sheesha silk 3 piece suits,Chiffon (shafoon) 3 piece suits,Lawn 3 piece suits,Abayas' | split: ',' -%}
+{%- liquid
+  assign pack_cents = 0
+  assign pack_forty = 0
+  for v in settings.pack_product.variants
+    if v.sku == 'PKG-40'
+      assign pack_cents = settings.pack_max | times: 100
+      assign pack_forty = v.price | divided_by: 40
+    endif
+  endfor
+-%}
 <section class="section fabric-prices">
   <div class="container container--narrow rte">
     <h2>{{ section.settings.heading }}</h2>
     <table>
-      <thead><tr><th scope="col">Fabric</th><th scope="col">Price per piece</th><th scope="col">Price at {{ settings.tier4_qty }}+ pieces</th></tr></thead>
+      <thead><tr><th scope="col">Fabric</th><th scope="col">Price per piece at 12 pieces</th><th scope="col">Price at 40 pieces</th></tr></thead>
       <tbody>
         {%- for h in handles -%}
           {%- assign live = collections[h].products | where: 'available' | sort: 'price' -%}
           {%- if live.size > 0 -%}
-            {%- assign low = live.first.price -%}
-            {%- assign high = live.last.price -%}
-            {%- assign best = 100 | minus: settings.tier4_pct | times: low | divided_by: 10000.0 | round | times: 100 -%}
+            {%- liquid
+              assign low = 0
+              assign high = 0
+              assign best = 0
+              for p in live
+                capture one
+                  render 'shown-price', target: p, cents: true
+                endcapture
+                assign one = one | strip | plus: 0
+                assign forty = 100 | minus: settings.tier2_pct | times: p.price_min | divided_by: 10000.0 | round | times: 100
+                if p.price_max < pack_cents
+                  assign forty = pack_forty
+                endif
+                if low == 0 or one < low
+                  assign low = one
+                endif
+                if one > high
+                  assign high = one
+                endif
+                if best == 0 or forty < best
+                  assign best = forty
+                endif
+              endfor
+              assign own_low = live.first.price | money_without_trailing_zeros
+              assign own_high = live.last.price | money_without_trailing_zeros
+            -%}
             <tr>
               <td><a href="{{ collections[h].url }}">{{ names[forloop.index0] }}</a></td>
-              <td>{{ low | money_without_trailing_zeros }}{% if high > low %} to {{ high | money_without_trailing_zeros }}{% endif %}</td>
+              <td><span data-own-price="{{ own_low }}{% if own_high != own_low %} to {{ own_high }}{% endif %}">{{ low | money_without_trailing_zeros }}{% if high > low %} to {{ high | money_without_trailing_zeros }}{% endif %}</span></td>
               <td>from {{ best | money_without_trailing_zeros }}</td>
             </tr>
           {%- endif -%}
@@ -31,7 +64,7 @@
   "class": "section-fabric-prices",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Wholesale price list by fabric" },
-    { "type": "text", "id": "note", "label": "Note", "default": "Live prices of designs in stock today. Minimum 12 pieces per order, any mix of designs." }
+    { "type": "text", "id": "note", "label": "Note", "default": "Live prices of designs in stock today. Order from 1 sample piece to 40 pieces or more." }
   ],
   "presets": [{ "name": "Price list by fabric" }]
 }

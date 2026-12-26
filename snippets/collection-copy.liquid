@@ -129,11 +129,19 @@
   assign hi = 0
   for p in collections[collection.handle].products limit: 50
     if p.available
-      if lo == 0 or p.price_min < lo
-        assign lo = p.price_min
+      capture one
+        render 'shown-price', target: p, cents: true
+      endcapture
+      assign one = one | strip | plus: 0
+      assign top = p.price_max
+      if one != p.price_min
+        assign top = one
       endif
-      if p.price_max > hi
-        assign hi = p.price_max
+      if lo == 0 or one < lo
+        assign lo = one
+      endif
+      if top > hi
+        assign hi = top
       endif
     endif
   endfor
@@ -141,10 +149,10 @@
 <h2>Questions from wholesale buyers</h2>
 {%- if lo > 0 and collection.products_count <= 50 -%}
 <h3>What is the wholesale price of a {{ item }}?</h3>
-<p>{% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece for designs in stock today. Orders of 24, 60 and 150 pieces cost less: see the <a href="/pages/wholesale">wholesale price list</a>.</p>
+<p>{% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece in the 12 piece package, for designs in stock today. Bigger packages cost less: see the <a href="/pages/wholesale">wholesale price list</a>.</p>
 {%- endif -%}
 <h3>What is the minimum order?</h3>
-<p>You order by package: a sample, 3, 6, 12, 24 or 40 pieces of a design, in any colours. Mixed designs start at {{ settings.moq_order }} pieces. If a design says Ask price, message us on <a href="https://wa.me/{{ settings.whatsapp }}" rel="noopener">WhatsApp</a>.</p>
+<p>You can order from 1 sample piece to 40 pieces or more: 1 sample, or a package of 3, 6, 12, 24 or 40 pieces of a design, in any colours. If a design says Ask price, message us on <a href="https://wa.me/{{ settings.whatsapp }}" rel="noopener">WhatsApp</a>.</p>
 <h3>Do you deliver outside Lahore?</h3>
 <p>Yes, PostEx delivers to every city, and the charge depends on weight. Delivery is free inside Lahore. See our pages for <a href="/pages/wholesale-ladies-suits-lahore">Lahore</a>, <a href="/pages/wholesale-ladies-suits-karachi">Karachi</a> and <a href="/pages/wholesale-ladies-suits-rawalpindi-islamabad">Rawalpindi and Islamabad</a>.</p>
 {%- endif -%}

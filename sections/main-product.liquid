@@ -92,8 +92,7 @@
         {%- if settings.pack_product != blank and product.price_max < pack_cents -%}
           <p class="product__moq">{{ 'packs.order_line' | t }}</p>
         {%- else -%}
-          <p class="product__moq">{{ 'wholesale.moq_line' | t: order: settings.moq_order }}</p>
-          {% render 'sample-order', product: product %}
+          <p class="product__moq">{{ 'wholesale.moq_line' | t }}</p>
         {%- endif -%}
         <form id="order-grid" class="order-grid" data-order-grid action="{{ routes.cart_add_url }}" method="post" novalidate>
           <div class="order-grid__head">
@@ -136,7 +135,7 @@
             {%- endif -%}
           </div>
         </form>
-        {%- if section.settings.show_tiers -%}
+        {%- if section.settings.show_tiers and settings.pack_product == blank or section.settings.show_tiers and product.price_max >= pack_cents -%}
           <details class="tier-details">
             <summary>{{ 'wholesale.see_tiers' | t }} {% render 'icon', name: 'chevron' %}</summary>
             {% render 'tier-table', base_price: product.price_min %}
@@ -324,7 +323,7 @@
 
 <div class="sticky-buy" data-sticky-buy hidden>
   <div class="container sticky-buy__inner">
-    <p><strong>{{ product.title | truncate: 42 }}</strong> <span>{{ product.price_min | money }}</span></p>
+    <p><strong>{{ product.title | truncate: 42 }}</strong> <span>{% render 'shown-price', target: product %}</span></p>
     <a class="btn btn--small" href="#tab-shown" data-sticky-go>{{ 'wholesale.order_now' | t }}</a>
   </div>
 </div>

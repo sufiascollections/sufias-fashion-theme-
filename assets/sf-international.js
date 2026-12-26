@@ -23,7 +23,7 @@ const name=named(code);
    and the shopping assistant app, which answers with Pakistan prices. */
 const css=document.createElement('style');
 css.textContent=`
-.packs,.tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
+.packs,.pk-only,.tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
 .custom-summary > .text-muted,[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
 .fabric-prices th:nth-child(3),.fabric-prices td:nth-child(3),.facet:has(input[name*="price"]),#ads-agent-host{display:none!important}
 .sf-closed{margin:0;padding:12px 14px;border:1px solid currentColor;border-radius:6px;text-align:center}
@@ -111,6 +111,23 @@ function cut(el){
   range.deleteContents()
  }
  if(!el.textContent.trim()&&!el.querySelector('img'))(el.closest('tr')||el.closest('details')||el).remove()
+}
+/* Packages and samples are for Pakistan. Abroad the design's own price counts and an order starts at the minimum. */
+function abroad(){
+ const least='Minimum '+MIN+' pieces per order. You can mix designs and colours.';
+ document.querySelectorAll('[data-own-price]').forEach(el=>{el.textContent=el.dataset.ownPrice});
+ document.querySelectorAll('.product__moq').forEach(el=>{el.textContent=least});
+ for(const el of document.querySelectorAll('.collection__count'))el.textContent=el.textContent.replace(/Order from 1 sample[^·]*/,'Minimum '+MIN+' pieces per order');
+ for(const el of document.querySelectorAll('main summary'))if(/order only a sample/i.test(el.textContent))el.closest('details').remove();
+ for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length&&el.textContent.trim()==='1 to 40+')el.textContent=MIN+'+';
+ for(const el of document.querySelectorAll('main :is(p,li,h2,h3,h4)')){
+  if(el.closest('.packs,form'))continue;
+  if(/^\s*Order 1 sample to 40 pieces or more\s*$/.test(el.textContent)){el.textContent='Reach '+MIN+' pieces or more';continue}
+  if(!/1 sample|\bpackages?\b/i.test(el.textContent))continue;
+  if(/^(?:No\. )?(?:You can order|Order|Choose) (?:from )?1 sample/.test(el.textContent.trim())||/price per suit depends on the package|bigger packages cost less per suit\. see/i.test(el.textContent)){el.textContent=least;continue}
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/from 1 sample piece to 40 pieces or more/g,'from '+MIN+' pieces').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
+ }
 }
 function reword(){
  const set=(el,text)=>{if(el)el.textContent=text};
@@ -318,7 +335,7 @@ const pending=saved?null:rates();
 
 function start(){
  try{
-  bar();reword();ordering();convert(document.body);
+  bar();abroad();reword();ordering();convert(document.body);
   new MutationObserver(list=>{for(const m of list){
    if(m.type==='characterData')convertText(m.target);
    else for(const n of m.addedNodes)if(n.isConnected)convert(n)

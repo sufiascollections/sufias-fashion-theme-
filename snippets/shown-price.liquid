@@ -1,0 +1,18 @@
+{%- comment -%}
+  The price a suit shows on the website: per suit in the 12 piece package. Designs without package prices (Rs pack_max or more)
+  show their own price, which is already their 12 piece price. Shopify prices are not touched.
+  target: product. cents: true gives the bare number for sums. For visitors abroad assets/sf-international.js puts data-own-price back,
+  because their order is counted from the design's own price.
+{%- endcomment -%}
+{%- liquid
+  assign shown = target.price_min
+  assign max_cents = settings.pack_max | times: 100
+  if settings.pack_product != blank and target.price_max < max_cents and target != settings.pack_product and target != settings.custom_fee_product
+    for v in settings.pack_product.variants
+      if v.sku == 'PKG-12'
+        assign shown = v.price | divided_by: 12
+      endif
+    endfor
+  endif
+-%}
+{%- if cents -%}{{ shown }}{%- elsif shown != target.price_min -%}<span data-own-price="{% if target.price_varies %}{{ 'products.from' | t }} {% endif %}{{ target.price_min | money }}">{{ shown | money }}</span>{%- else -%}{% if from and target.price_varies %}{{ 'products.from' | t }} {% endif %}{{ shown | money }}{%- endif -%}

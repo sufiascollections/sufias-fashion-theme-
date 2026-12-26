@@ -35,7 +35,7 @@
                 </div>
               </div>
               {%- if p != blank -%}
-                <p class="os__line"><span>Shirt, dupatta and trouser</span><strong>{{ p.price_min | money }}</strong></p>
+                <p class="os__line"><span>Shirt, dupatta and trouser</span><strong>{% render 'shown-price', target: p %}</strong></p>
                 {%- if p.available -%}
                   <a class="os__btn" href="{{ p.url }}#order-grid">Order this suit <span aria-hidden="true">&rarr;</span></a>
                 {%- else -%}

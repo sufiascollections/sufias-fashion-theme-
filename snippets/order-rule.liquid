@@ -1,0 +1,16 @@
+{%- comment -%} Blog posts written before the packages say "minimum 12 pieces". This shows the current order rule instead; the posts themselves are unchanged. {%- endcomment -%}
+{{ text
+  | replace: 'The minimum order is <strong>12 pieces</strong>, and you can <strong>mix any designs and colours</strong> to make up the 12.', 'You can order <strong>from 1 sample piece to 40 pieces or more</strong>, in packages of 1, 3, 6, 12, 24 and 40 pieces, and put packages of different designs in one order.'
+  | replace: 'At Sufias the minimum order is <strong>12 pieces</strong>, and you can mix any designs and colours.', 'At Sufias you can order <strong>from 1 sample piece to 40 pieces or more</strong>.'
+  | replace: 'Bigger orders get a lower price per suit: 5% off at 24+ pieces, 10% at 60+ and 13% at 150+.', 'Bigger packages cost less per suit.'
+  | replace: 'Mix any designs and colours, minimum 12 pieces per order.', 'Choose a package from 1 sample piece to 40 pieces or more.'
+  | replace: 'For example: 4 suits of one design, 5 of another and 3 of a third. You do not need many of the same design.', 'For example: 3 pieces of one design and 6 of another.'
+  | replace: 'you can buy them wholesale in mixed lots of 12 or more', 'you can buy them wholesale from 1 sample piece to 40 pieces or more'
+  | replace: 'A first order of 12 pieces across 4 to 6 designs shows you quickly what your customers like.', 'A first order of a few small packages shows you quickly what your customers like.'
+  | replace: 'choose colours and quantities (12 pieces or more in total), and check out', 'choose your package and colours, and check out'
+  | replace: 'order 12 pieces or more at wholesale price, mixing any designs, and sell from your own stock. Bigger orders get 5% off at 24+ pieces, 10% at 60+ and 13% at 150+.', 'order from 1 sample piece to 40 pieces or more at wholesale price, and sell from your own stock. Bigger packages cost less per suit.'
+  | replace: '<li>Order 12 pieces or more, mixing any designs.</li>', '<li>Order from 1 sample piece to 40 pieces or more.</li>'
+  | replace: '<strong>Is there a minimum order?</strong> Yes, 12 pieces per order, any mix of designs and colours.', '<strong>Is there a minimum order?</strong> No. You can order from 1 sample piece to 40 pieces or more.'
+  | replace: 'The minimum is 12 pieces, and you can mix designs.', 'You can order from 1 sample piece to 40 pieces or more.'
+  | replace: ' You still reach the minimum of 12.', ''
+}}

@@ -4,16 +4,14 @@
   if t.price_min
     assign p = t.price_min
     assign cap = t.compare_at_price_min
-    assign varies = t.price_varies
   else
     assign p = t.price
     assign cap = t.compare_at_price
-    assign varies = false
   endif
 -%}
 <div class="price">
   <span class="price__label">{{ 'wholesale.wholesale_price' | t }}</span>
-  <span class="price__value">{% if varies %}{{ 'products.from' | t }} {% endif %}{{ p | money }}</span>
+  <span class="price__value">{% if t.price_min %}{% render 'shown-price', target: t, from: true %}{% else %}{{ p | money }}{% endif %}</span>
   {%- if settings.show_compare_price and cap > p -%}
     <span class="price__rrp">{{ 'wholesale.rrp' | t }} <s>{{ cap | money }}</s></span>
   {%- endif -%}

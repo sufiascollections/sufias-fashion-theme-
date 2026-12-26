@@ -20,8 +20,8 @@
         "s4": {
           "type": "stat",
           "settings": {
-            "value": "1 to 40",
-            "label": "pieces per package"
+            "value": "1 to 40+",
+            "label": "pieces per order"
           }
         },
         "p1": {
@@ -104,7 +104,7 @@
           "type": "item",
           "settings": {
             "icon": "tag",
-            "title": "Published tier prices",
+            "title": "Published package prices",
             "text": "Discount grows with pieces"
           }
         },
@@ -212,14 +212,14 @@
           "type": "step",
           "settings": {
             "title": "Pick designs and colours",
-            "text": "<p>Enter quantities in the colour grid on any design, or use Quick Order to fill a whole list at once.</p>"
+            "text": "<p>Open any design, choose your package and set the colours you want.</p>"
           }
         },
         "h2": {
           "type": "step",
           "settings": {
-            "title": "Reach 12 pieces or more",
-            "text": "<p>Mix any designs. Your tier discount applies automatically at checkout.</p>"
+            "title": "Order 1 sample to 40 pieces or more",
+            "text": "<p>Choose 1 sample, or a package of 3, 6, 12, 24 or 40 pieces. For more than 40, add another package.</p>"
           }
         },
         "h3": {
@@ -269,7 +269,7 @@
           "type": "qa",
           "settings": {
             "question": "What is the minimum wholesale order?",
-            "answer": "<p>You order by package: a sample, 3, 6, 12, 24 or 40 pieces of a design, in any colours. To mix different designs in one order, the minimum is 12 pieces at the listed prices.</p>"
+            "answer": "<p>You can order from 1 sample piece to 40 pieces or more. The packages are 1 sample, 3, 6, 12, 24 and 40 pieces, in any colours of a design. For more designs, or more than 40 pieces, add another package to the same order.</p>"
           }
         },
         "q2": {
@@ -283,7 +283,7 @@
           "type": "qa",
           "settings": {
             "question": "How do wholesale discounts work?",
-            "answer": "<p>Your discount depends on total pieces in one order. See the price tiers above. It is applied automatically at checkout.</p>"
+            "answer": "<p>Bigger packages cost less per suit. See the package prices above.</p>"
           }
         },
         "q4": {
@@ -332,7 +332,7 @@
       "type": "rich-text",
       "settings": {
         "heading": "Wholesale ladies suits manufacturer in Lahore",
-        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 12 pieces per order, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
+        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 1 sample piece to 40 pieces or more, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
       }
     },
     "outfits": {

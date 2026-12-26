@@ -11,7 +11,7 @@
     "tiers": {
       "type": "tier-pricing",
       "settings": {
-        "heading": "Wholesale price tiers",
+        "heading": "Package prices",
         "btn_label": ""
       }
     },
@@ -29,7 +29,7 @@
           "type": "step",
           "settings": {
             "title": "Enter quantities",
-            "text": "<p>Order by package: a sample, 3, 6, 12, 24 or 40 pieces of a design, in any colours. Mixed designs start at 12 pieces.</p>"
+            "text": "<p>Order from 1 sample piece to 40 pieces or more: 1 sample, 3, 6, 12, 24 or 40 pieces of a design, in any colours.</p>"
           }
         },
         "h3": {
@@ -61,14 +61,14 @@
           "type": "qa",
           "settings": {
             "question": "Is there a minimum per design?",
-            "answer": "<p>You can order one sample of a design, or a package of 3, 6, 12, 24 or 40 pieces. If you mix different designs in one order, the minimum is 12 pieces in total.</p>"
+            "answer": "<p>No. You can order from 1 sample piece to 40 pieces or more. For more designs, add a package of each to the same order.</p>"
           }
         },
         "q2": {
           "type": "qa",
           "settings": {
             "question": "How are prices calculated?",
-            "answer": "<p>Each suit has a base wholesale price. Tier discounts apply on the total pieces in your order.</p>"
+            "answer": "<p>The price per suit depends on the package: the bigger the package, the lower the price. See the package prices above.</p>"
           }
         },
         "q3": {
