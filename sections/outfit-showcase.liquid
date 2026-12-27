@@ -35,7 +35,10 @@
                 </div>
               </div>
               {%- if p != blank -%}
-                <p class="os__line"><span>Shirt, dupatta and trouser</span><strong>{% render 'shown-price', target: p %}</strong></p>
+                {%- capture one -%}{% render 'single-price', target: p %}{%- endcapture -%}
+                {%- assign one = one | strip | plus: 0 -%}
+                {%- if one > 0 -%}<p class="os__line" data-pk-only><span>1 suit: shirt, dupatta and trouser</span><strong>{{ one | money_without_trailing_zeros }}</strong></p>{%- endif -%}
+                <p class="os__line"><span>{% if one > 0 %}Per suit for 12 pieces{% else %}Shirt, dupatta and trouser{% endif %}</span><strong>{% render 'shown-price', target: p %}</strong></p>
                 {%- if p.available -%}
                   <a class="os__btn" href="{{ p.url }}#order-grid">Order this suit <span aria-hidden="true">&rarr;</span></a>
                 {%- else -%}

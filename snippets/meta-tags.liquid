@@ -16,20 +16,62 @@
     assign seo_title = brand_name
   endif
 
-  assign seo_description = page_description | default: 'Sufias Fashion, Lahore: wholesale embroidered 3 piece ladies suits and abayas for boutiques and resellers. Order from 1 sample piece to 40 pieces or more.' | strip_html | strip_newlines | truncate: 300
-  if request.page_type == 'collection' and collection.handle == 'all'
-    assign seo_title = 'All Wholesale Ladies Suits & Abayas | Sufias Fashion'
-    if current_page != 1
-      assign seo_title = seo_title | append: ' – Page ' | append: current_page
+  assign seo_description = page_description | default: 'Sufias Fashion, Lahore: embroidered 3 piece ladies suits and abayas with price. Order 1 suit or more online, cash on delivery in Pakistan.' | strip_html | strip_newlines | truncate: 300
+  assign share_title = page_title
+  if request.page_type == 'collection'
+    capture retail_title
+      render 'retail-collection', handle: collection.handle, part: 'title'
+    endcapture
+    capture retail_desc
+      render 'retail-collection', handle: collection.handle, part: 'desc'
+    endcapture
+    assign retail_title = retail_title | strip
+    if retail_title != blank
+      assign share_title = retail_title
+      assign seo_title = retail_title
+      if current_tags
+        assign seo_title = seo_title | append: ' – ' | append: tags_str
+      endif
+      if current_page != 1
+        assign seo_title = seo_title | append: ' – Page ' | append: current_page
+      endif
+      assign seo_description = retail_desc | strip
     endif
-    assign seo_description = 'Every Sufias wholesale design in one place: embroidered winter cotton, silk and chiffon 3 piece suits and abayas from Lahore. Order from 1 sample piece to 40 pieces or more.'
+  endif
+  if request.page_type == 'product'
+    # Titles saved in Shopify end in "Wholesale | Sufias". Women who buy one suit search for the design and its price.
+    assign base = page_title | split: ' | ' | first | remove: ' Wholesale'
+    if base.size <= 42
+      assign base = base | append: ' Price in Pakistan'
+    endif
+    assign seo_title = base | append: ' | Sufias'
+    assign share_title = base
+    capture one_price
+      render 'single-price', target: product
+    endcapture
+    assign one_price = one_price | strip | plus: 0
+    if seo_description contains 'wholesale from Sufias' or seo_description contains 'boutiques and resellers'
+      capture seo_description
+        echo product.title
+        if one_price > 0
+          echo ', '
+          echo one_price | money_without_trailing_zeros | strip_html
+          echo ' for 1 suit.'
+        else
+          echo ' from Sufias Fashion.'
+        endif
+        echo ' Made in Lahore. Order online, cash on delivery in Pakistan, free delivery in Lahore, 3-day return.'
+      endcapture
+    endif
   endif
   if request.page_type == 'index'
-    assign seo_description = 'Wholesale ladies suits in Pakistan, direct from our Lahore workshop: embroidered 3 piece suits in winter cotton, sheesha silk, chiffon and lawn, plus abayas. Order from 1 sample piece to 40 pieces or more.'
+    assign seo_description = 'Sufias Fashion: embroidered 3 piece ladies suits in winter cotton, silk, chiffon and lawn, plus abayas. Made in Lahore. Order 1 suit or more, cash on delivery in Pakistan.'
+    assign seo_title = 'Sufias Fashion | Embroidered Ladies Suits Online in Pakistan'
+    assign share_title = seo_title
   endif
   if request.page_type == 'list-collections'
-    assign seo_title = 'Wholesale Suit Collections by Fabric | Sufias Fashion'
-    assign seo_description = 'Browse Sufias wholesale collections by fabric: winter cotton, sheesha silk, chiffon, lawn, party wear and abayas. Made in Lahore. Order from 1 sample piece to 40 pieces or more.'
+    assign seo_title = 'Ladies Suits by Fabric | Sufias Fashion'
+    assign seo_description = 'Browse Sufias ladies suits by fabric: winter cotton, sheesha silk, chiffon and lawn, plus abayas. Made in Lahore. Order online, cash on delivery in Pakistan.'
   endif
   assign noindex = false
   if request.page_type == 'search' or request.page_type == 'cart' or request.page_type contains 'customers/' or request.page_type == 'password'
@@ -76,7 +118,7 @@
 {%- if paginate.next %}<link rel="next" href="{{ shop.url }}{{ paginate.next.url }}">{% endif %}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ page_title | escape_once }}">
+<meta property="og:title" content="{{ share_title | escape_once }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:description" content="{{ seo_description | escape_once }}">
 <meta property="og:locale" content="en_PK">
@@ -88,9 +130,9 @@
 <meta property="og:image:alt" content="{{ og_image.alt | default: page_title | escape_once }}">
 {%- endif %}
 {%- if request.page_type == 'product' %}
-<meta property="product:price:amount" content="{{ product.price | money_without_currency | strip_html | remove: ',' }}">
+<meta property="product:price:amount" content="{% if one_price > 0 %}{{ one_price | money_without_currency | strip_html | remove: ',' }}{% else %}{{ product.price | money_without_currency | strip_html | remove: ',' }}{% endif %}">
 <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape_once }}">
+<meta name="twitter:title" content="{{ share_title | escape_once }}">
 <meta name="twitter:description" content="{{ seo_description | escape_once }}">

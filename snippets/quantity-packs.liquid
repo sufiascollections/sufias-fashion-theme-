@@ -9,6 +9,22 @@
   assign pkg = settings.pack_product
   assign max_cents = settings.pack_max | times: 100
   assign priced = false
+  assign pick_label = 'packs.colour' | t
+  assign has_colour = false
+  assign has_size = false
+  for o in product.options_with_values
+    assign oname = o.name | downcase
+    if oname == 'color' or oname == 'colour'
+      assign has_colour = true
+    elsif oname == 'size' and o.values.size > 1
+      assign has_size = true
+    endif
+  endfor
+  if has_size and has_colour
+    assign pick_label = 'packs.colour_size' | t
+  elsif has_size
+    assign pick_label = 'packs.size' | t
+  endif
   if product.price_max < max_cents
     assign priced = true
   endif
@@ -21,6 +37,9 @@
       {%- liquid
         assign qty = v.sku | split: '-' | last | plus: 0
         assign label = v.title | split: ' (' | first
+        if qty == 1
+          assign label = 'packs.single' | t
+        endif
         assign pct = 0
         assign mode = 'wa'
         assign cents = 0
@@ -54,6 +73,7 @@
         <button type="button" class="qty__btn" data-any-step="1" aria-label="{{ 'wholesale.increase' | t }}">+</button>
       </div>
     </div>
+    <div class="packs__colours" data-pack-colours role="group" aria-label="{{ pick_label }}" hidden><p>{{ pick_label }}</p></div>
     <p data-pack-sum aria-live="polite"></p>
     <p class="packs__note" data-pack-note></p>
     <button type="button" class="btn btn--block" data-pack-add hidden>{{ 'wholesale.add_to_order' | t }}</button>

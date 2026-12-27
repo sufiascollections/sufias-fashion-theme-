@@ -323,7 +323,8 @@
 
 <div class="sticky-buy" data-sticky-buy hidden>
   <div class="container sticky-buy__inner">
-    <p><strong>{{ product.title | truncate: 42 }}</strong> <span>{% render 'shown-price', target: product %}</span></p>
+    <p><strong>{{ product.title | truncate: 42 }}</strong> {%- capture one -%}{% render 'single-price', target: product %}{%- endcapture -%}{%- assign one = one | strip | plus: 0 -%}
+      {%- if one > 0 %} <span data-pk-only>{{ 'products.one_suit' | t }} {{ one | money_without_trailing_zeros }}</span>{% else %} <span>{% render 'shown-price', target: product %}</span>{% endif %}</p>
     <a class="btn btn--small" href="#tab-shown" data-sticky-go>{{ 'wholesale.order_now' | t }}</a>
   </div>
 </div>

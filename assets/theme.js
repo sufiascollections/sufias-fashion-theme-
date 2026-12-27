@@ -290,7 +290,8 @@
     const short = (cents) => money(cents).replace(/\.00$/, '');
     const count = () => cells.reduce((a, i) => a + (parseInt(i.value, 10) || 0), 0);
     const online = btns.some((b) => b.dataset.mode === 'package');
-    let filling = false; let now = null;
+    const chipBox = $('[data-pack-colours]');
+    let filling = false; let now = null; let picked = null;
 
     const line = (n, each, total) => t(n === 1 ? P.sumOne : P.sum, { n, each: short(each), total: short(total) });
     const changed = () => { filling = true; packGrid.dispatchEvent(new Event('input')); filling = false; };
@@ -306,6 +307,24 @@
       }
       changed();
     };
+    /* Single suits: all pieces in the colour the buyer tapped. The list below still takes a mix. */
+    const setOne = (want) => {
+      const cell = picked || cells[0];
+      cells.forEach((i) => { i.value = 0; });
+      if (cell) cell.value = Math.min(want, cell.max ? Number(cell.max) : Infinity);
+      changed();
+    };
+    const chips = online && chipBox && cells.length > 1 ? cells.map((cell) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'packs__chip';
+      b.textContent = cell.dataset.title.replace(/ \/ Free Size|Free Size \/ /, '');
+      b.addEventListener('click', () => {
+        picked = cell; choose(now);
+        showMedia(cell.closest('tr').querySelector('[data-show-media]')?.dataset.showMedia);
+      });
+      chipBox.append(b);
+      return b;
+    }) : [];
     const mark = (btn) => { now = btn; btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn))); };
     const sampleQty = () => Math.max(1, parseInt(anyQty.value, 10) || 1);
 
@@ -315,7 +334,8 @@
       packGrid.pkg = {
         refresh: (pieces) => {
           const free = now.hasAttribute('data-any');
-          if (free && pieces > 0 && !filling) anyQty.value = pieces;
+          if (free && pieces > 0) anyQty.value = pieces;
+          chips.forEach((b, i) => b.setAttribute('aria-pressed', String(Number(cells[i].value) > 0)));
           const want = free ? Math.max(1, pieces) : Number(now.dataset.pack); const each = Number(now.dataset.each); const label = now.dataset.label;
           const ok = pieces === want;
           submit.disabled = !ok; add.disabled = !ok;
@@ -323,7 +343,7 @@
           sum.textContent = line(want, each, each * want);
           gridMsg.textContent = ok ? t(P.ready, { label }) : t(pieces < want ? P.needMore : P.needLess, { label, n: Math.abs(want - pieces) });
           if (!ok && !filling) note.textContent = gridMsg.textContent;
-          else if (ok) note.textContent = P.noteCart;
+          else if (ok) note.textContent = free ? P.noteOne : P.noteCart;
         },
         items: (rows) => {
           const free = now.hasAttribute('data-any');
@@ -353,7 +373,8 @@
         return;
       }
       document.getElementById('tab-shown')?.click();
-      setGrid(want);
+      if (chipBox) chipBox.hidden = !free || !chips.length;
+      if (free) setOne(want); else setGrid(want);
       const have = count();
       if (mode === 'package') {
         packGrid.querySelectorAll('[data-pack-price]').forEach((td) => { td.textContent = short(each); });
@@ -376,7 +397,7 @@
     anyQty.addEventListener('input', () => choose(now));
     anyQty.addEventListener('blur', () => { anyQty.value = sampleQty(); });
     add.addEventListener('click', () => packGrid.requestSubmit());
-    if (online) { choose(btns.find((b) => Number(b.dataset.pack) === W.moqOrder) || btns[0]); return; }
+    if (online) { choose(btns.find((b) => b.hasAttribute('data-any')) || btns[0]); return; }
     /* Suit's own price: quantities changed by hand, so the picked package no longer describes the order */
     const release = () => { if (!filling && !pick.hidden) { mark(null); pick.hidden = true; } };
     packGrid.addEventListener('input', release);

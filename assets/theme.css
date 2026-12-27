@@ -152,6 +152,9 @@ body.nav-open{overflow:hidden}
 .card .btn{margin-top:auto;align-self:flex-start}
 .card--placeholder svg{width:100%;aspect-ratio:var(--card-ratio);background:#f1e8db}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem}
+.price__one{width:100%;color:var(--text)}
+.price__one strong{font-size:1.2rem;color:var(--accent)}
+.price__one~.price__value{font-size:.95rem}
 .price__label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);width:100%}
 .price__value{font-weight:700;font-size:1.05rem;color:var(--accent)}
 .price__rrp{font-size:.8rem;color:var(--muted)}
@@ -232,6 +235,11 @@ details[open]>summary svg{transform:rotate(180deg)}
 .pack__price{font-size:.98rem;color:var(--accent)}
 .pack[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .pack[aria-pressed=true] :is(.pack__name,.pack__price){color:inherit}
+.packs__colours{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+.packs__pick .packs__colours p{width:100%;margin:0;font-size:.92rem}
+.packs__chip{min-height:44px;padding:.4rem .8rem;border:1.5px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:.88rem;cursor:pointer}
+.packs__chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.packs__chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .packs__pick{margin-top:.75rem;padding:.9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 .packs__pick p{margin:0 0 .5rem}
 .packs__pick [data-pack-sum]{font-weight:700}

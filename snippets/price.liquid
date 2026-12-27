@@ -9,8 +9,13 @@
     assign cap = t.compare_at_price
   endif
 -%}
+{%- capture one -%}{% if t.price_min %}{% render 'single-price', target: t %}{% endif %}{%- endcapture -%}
+{%- assign one = one | strip | plus: 0 -%}
 <div class="price">
-  <span class="price__label">{{ 'wholesale.wholesale_price' | t }}</span>
+  {%- if one > 0 %}
+  <span class="price__one" data-pk-only><span>{{ 'products.one_suit' | t }}</span> <strong>{{ one | money_without_trailing_zeros }}</strong></span>
+  {%- endif %}
+  <span class="price__label">{% if one > 0 or t.price_min == nil %}{{ 'wholesale.wholesale_price' | t }}{% else %}{{ 'wholesale.price' | t }}{% endif %}</span>
   <span class="price__value">{% if t.price_min %}{% render 'shown-price', target: t, from: true %}{% else %}{{ p | money }}{% endif %}</span>
   {%- if settings.show_compare_price and cap > p -%}
     <span class="price__rrp">{{ 'wholesale.rrp' | t }} <s>{{ cap | money }}</s></span>
