@@ -127,7 +127,7 @@
 {%- assign one_price = one_price | strip | plus: 0 -%}
 <h2>Questions before you order</h2>
 {%- if lo > 0 and collection.products_count <= 50 -%}
-<h3>What is the price of a {{ item }} in Pakistan?</h3>
+<h3>What is the price of {% if item contains "abaya" %}an{% else %}a{% endif %} {{ item }} in Pakistan?</h3>
 <p>{% if one_price > 0 %}<span data-pk-only>One suit is {{ one_price | money_without_trailing_zeros }} here{% if hi >= 400000 %}, and a few higher priced designs show their own price{% endif %}. </span>{% endif %}In the 12 piece package the price is {% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece, for designs in stock today.</p>
 {%- endif -%}
 <h3>Can I order only one?</h3>
