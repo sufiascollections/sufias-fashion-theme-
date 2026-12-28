@@ -20,8 +20,8 @@
         "s4": {
           "type": "stat",
           "settings": {
-            "value": "Cash on delivery",
-            "label": "all over Pakistan"
+            "value": "1 to 40+",
+            "label": "pieces per order"
           }
         },
         "p1": {
@@ -84,14 +84,9 @@
       ],
       "settings": {
         "heading_tag": "h1",
-        "heading": "Embroidered ladies suits online in Pakistan, made in our own Lahore workshop",
+        "heading": "Wholesale ladies suits in Pakistan, embroidered in our own Lahore factory",
         "layout": "panels",
-        "autoplay_seconds": 4,
-        "text": "<p>3 piece suits in winter cotton, silk, chiffon and lawn. Order 1 suit or more, cash on delivery all over Pakistan and free delivery in Lahore.</p>",
-        "btn1_label": "Shop winter suits",
-        "btn1_link": "shopify://collections/winter-collection",
-        "btn2_label": "Best sellers",
-        "btn2_link": "shopify://collections/hot-collections"
+        "autoplay_seconds": 4
       }
     },
     "trust": {
@@ -101,24 +96,24 @@
           "type": "item",
           "settings": {
             "icon": "factory",
-            "title": "Made in our workshop",
-            "text": "24-head embroidery in Lahore"
+            "title": "Own embroidery unit",
+            "text": "24-head machine in Kot Lakhpat"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
             "icon": "tag",
-            "title": "Free delivery in Lahore",
-            "text": "Other cities by PostEx, tracked"
+            "title": "Published package prices",
+            "text": "Discount grows with pieces"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Cash on delivery in Pakistan",
-            "text": "For 1 to 25 pieces"
+            "title": "Ships across Pakistan",
+            "text": "PostEx to every city, tracked"
           }
         },
         "t4": {
@@ -185,17 +180,14 @@
         "c4"
       ],
       "settings": {
-        "heading": "Shop by fabric",
+        "heading": "Shop wholesale by fabric",
         "layout": "slider_3d",
         "autoplay_seconds": 3
       }
     },
     "tiers": {
       "type": "tier-pricing",
-      "settings": {
-        "heading": "One suit or many: see the price",
-        "text": "<p>Order 1 suit or more. The more suits you take, the less each one costs. Good for families, weddings and sharing with friends.</p>"
-      }
+      "settings": {}
     },
     "new": {
       "type": "featured-collection",
@@ -219,29 +211,29 @@
         "h1": {
           "type": "step",
           "settings": {
-            "title": "Pick your suit",
-            "text": "<p>Open any design and choose your colour.</p>"
+            "title": "Pick designs and colours",
+            "text": "<p>Open any design, choose your package and set the colours you want.</p>"
           }
         },
         "h2": {
           "type": "step",
           "settings": {
-            "title": "Choose how many",
-            "text": "<p>Order 1 suit or more. With 3, 6 or 12 pieces each suit costs less.</p>"
+            "title": "Order 1 sample to 40 pieces or more",
+            "text": "<p>Choose 1 sample, or a package of 3, 6, 12, 24 or 40 pieces. For more than 40, add another package.</p>"
           }
         },
         "h3": {
           "type": "step",
           "settings": {
-            "title": "Check out or WhatsApp",
-            "text": "<p>Check out online without an account, or message us on WhatsApp. Cash on delivery for 1 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer.</p>"
+            "title": "Checkout or WhatsApp",
+            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. You can also send your list on WhatsApp and we confirm stock first.</p>"
           }
         },
         "h4": {
           "type": "step",
           "settings": {
             "title": "Dispatch in 24 to 48 hours",
-            "text": "<p>Our designs are ready stock. Your parcel leaves Lahore within two days, and you get a tracking number on WhatsApp.</p>"
+            "text": "<p>Our designs are ready stock. Your parcel leaves Lahore within two days.</p>"
           }
         }
       },
@@ -250,15 +242,12 @@
         "h2",
         "h3",
         "h4"
-      ],
-      "settings": {
-        "heading": "How to order"
-      }
+      ]
     },
     "best": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Best selling suits",
+        "heading": "Best-selling wholesale designs",
         "collection": "hot-collections",
         "limit": 8,
         "slider": true,
@@ -277,8 +266,7 @@
     },
     "reseller": {
       "type": "cta-banner",
-      "settings": {},
-      "disabled": true
+      "settings": {}
     },
     "faq": {
       "type": "faq",
@@ -286,63 +274,71 @@
         "q1": {
           "type": "qa",
           "settings": {
-            "question": "Can I order only one suit?",
-            "answer": "<p>Yes. Open a design, choose Single suit, pick your colour and check out. No account is needed. A few higher priced designs and abayas say Ask price for one piece: message us on WhatsApp for those.</p>"
+            "question": "What is the minimum wholesale order?",
+            "answer": "<p>You can order from 1 sample piece to 40 pieces or more. The packages are 1 sample, 3, 6, 12, 24 and 40 pieces, in any colours of a design. For more designs, or more than 40 pieces, add another package to the same order.</p>"
           }
         },
         "q2": {
           "type": "qa",
           "settings": {
-            "question": "Do you offer cash on delivery?",
-            "answer": "<p>Yes, all over Pakistan, for 1 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery.</p>"
+            "question": "How do I pay?",
+            "answer": "<p>Cash on delivery is available on orders of 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery.</p>"
           }
         },
         "q3": {
           "type": "qa",
           "settings": {
-            "question": "How much is delivery and how long does it take?",
-            "answer": "<p>Delivery is free in Lahore. For other cities PostEx delivery is charged by weight and shown at checkout before you order. Parcels leave in 24 to 48 hours, and PostEx takes 3 to 5 working days outside Lahore.</p>"
+            "question": "How do wholesale discounts work?",
+            "answer": "<p>Bigger packages cost less per suit. See the package prices above.</p>"
           }
         },
         "q4": {
           "type": "qa",
           "settings": {
-            "question": "Can I return a suit?",
-            "answer": "<p>Yes, within 3 days of delivery, if it is unworn, unwashed and in the original packing. Custom orders are final.</p>"
-          }
-        },
-        "a1": {
-          "type": "qa",
-          "settings": {
-            "question": "Where can I buy embroidered ladies suits online in Pakistan?",
-            "answer": "<p>You can order here from the maker. Sufias Fashion embroiders 3 piece ladies suits in Kot Lakhpat, Lahore, and delivers to every city. See our <a href=\"/collections/winter-collection\">winter suits</a>, <a href=\"/collections/3-piece\">3 piece suits</a>, <a href=\"/collections/lawn-3-piece\">lawn suits</a> and <a href=\"/collections/abaya-collections\">abayas</a>.</p>"
+            "question": "Can I get suits under my own brand label?",
+            "answer": "<p>Yes. Private label and custom embroidery start from 24 pieces per design on our own machine.</p>"
           }
         },
         "q5": {
           "type": "qa",
           "settings": {
-            "question": "Do you also sell wholesale?",
-            "answer": "<p>Yes. The price per suit goes down with 3, 6, 12, 24 and 40 pieces. See the <a href=\"/pages/wholesale\">wholesale prices</a>.</p>"
+            "question": "Can I resell without buying stock?",
+            "answer": "<p>Yes. Join the reseller program, pay for each order in advance, and we ship directly to your customer under your name.</p>"
+          }
+        },
+        "a1": {
+          "type": "qa",
+          "settings": {
+            "question": "Where can I buy wholesale ladies suits in Pakistan?",
+            "answer": "<p>You can order from the maker here. Sufias Fashion embroiders 3 piece ladies suits in Kot Lakhpat, Lahore, and sells them online to boutiques, shops and resellers in every city. See our <a href=\"/collections/3-piece\">3 piece suits</a>, <a href=\"/collections/lawn-3-piece\">wholesale lawn suits</a> and <a href=\"/collections/abaya-collections\">abayas</a>.</p>"
+          }
+        },
+        "a2": {
+          "type": "qa",
+          "settings": {
+            "question": "What is the wholesale price of ladies suits in Pakistan?",
+            "answer": "<p>It depends on the fabric, the embroidery and how many pieces you buy. Our <a href=\"/pages/3-piece-wholesale-suits-pakistan\">3 piece suit wholesale price page</a> shows today's price per piece for each fabric.</p>"
           }
         }
       },
       "block_order": [
+        "a1",
+        "a2",
         "q1",
         "q2",
         "q3",
         "q4",
-        "a1",
         "q5"
       ],
       "settings": {
-        "heading": "Questions before you order"
+        "heading": "Wholesale questions"
       }
     },
     "about": {
       "type": "rich-text",
       "settings": {
-        "heading": "Ladies suits made in Lahore since 2009",
-        "text": "<p>Sufias Fashion designs and embroiders 3 piece ladies suits and abayas in its own workshop in Kot Lakhpat, Lahore. You buy straight from the maker: 1 suit for yourself, a few for the family, or <a href=\"/pages/wholesale\">wholesale</a> for your shop.</p>"
+        "heading": "Wholesale ladies suits manufacturer in Lahore",
+        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 1 sample piece to 40 pieces or more, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
       }
     },
     "outfits": {
@@ -439,15 +435,15 @@
   "order": [
     "hero",
     "trust",
-    "new",
     "outfits",
-    "best",
     "cats",
     "tiers",
+    "new",
     "how",
-    "faq",
-    "about",
+    "best",
     "private",
-    "reseller"
+    "reseller",
+    "faq",
+    "about"
   ]
 }

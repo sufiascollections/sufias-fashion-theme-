@@ -15,14 +15,14 @@
         "buy": {
           "type": "menu",
           "settings": {
-            "heading": "Orders and bulk",
+            "heading": "Buy wholesale",
             "menu": "footer-buy"
           }
         },
         "learn": {
           "type": "menu",
           "settings": {
-            "heading": "Guides",
+            "heading": "Wholesale guides",
             "menu": "footer-learn"
           }
         },

@@ -9,10 +9,6 @@
   capture product_text
     render 'product-text', product: product
   endcapture
-  capture one_price
-    render 'single-price', target: product
-  endcapture
-  assign one_price = one_price | strip | plus: 0
   assign price_valid = 'now' | date: '%s' | plus: 31536000 | date: '%Y-12-31'
 -%}
 <script type="application/ld+json">
@@ -48,12 +44,12 @@
         "@type": "Offer",
         "url": {{ shop.url | append: v.url | json }},
         "priceCurrency": {{ cart.currency.iso_code | json }},
-        "price": {% if one_price > 0 %}{{ one_price | divided_by: 100.0 | json }}{% else %}{{ v.price | divided_by: 100.0 | json }}{% endif %},
+        "price": {{ v.price | divided_by: 100.0 | json }},
         "priceValidUntil": {{ price_valid | json }},
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
         "seller": { "@id": {{ shop.url | append: '/#organization' | json }} },
-        "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {% if one_price > 0 %}1{% else %}{{ settings.moq_order | default: 12 }}{% endif %}, "unitCode": "C62" },
+        "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_order | default: 12 }}, "unitCode": "C62" },
         "shippingDetails": [{
           "@type": "OfferShippingDetails",
           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK", "postalCodeRange": { "@type": "PostalCodeRangeSpecification", "postalCodeBegin": "54000", "postalCodeEnd": "54999" } },

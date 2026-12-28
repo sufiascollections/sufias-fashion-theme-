@@ -115,20 +115,18 @@ function cut(el){
 /* Packages and samples are for Pakistan. Abroad the design's own price counts and an order starts at the minimum. */
 function abroad(){
  const least='Minimum '+MIN+' pieces per order. You can mix designs and colours.';
- document.querySelectorAll('[data-pk-only]').forEach(el=>el.remove());
- for(const el of document.querySelectorAll('.price__label'))el.textContent='Wholesale price';
  document.querySelectorAll('[data-own-price]').forEach(el=>{el.textContent=el.dataset.ownPrice});
  document.querySelectorAll('.product__moq').forEach(el=>{el.textContent=least});
  for(const el of document.querySelectorAll('.collection__count'))el.textContent=el.textContent.replace(/Order from 1 sample[^·]*/,'Minimum '+MIN+' pieces per order');
- for(const el of document.querySelectorAll('main summary'))if(/order only (?:a sample|one suit|1 suit)|cash on delivery|bigger orders get a better price/i.test(el.textContent))el.closest('details').remove();
- for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length){const s=el.textContent.trim();if(s==='Cash on delivery')el.textContent=MIN+'+';else if(s==='all over Pakistan')el.textContent='pieces per order'}
+ for(const el of document.querySelectorAll('main summary'))if(/order only a sample|bigger orders get a better price/i.test(el.textContent))el.closest('details').remove();
+ for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length&&el.textContent.trim()==='1 to 40+')el.textContent=MIN+'+';
  for(const el of document.querySelectorAll('main :is(p,li,h2,h3,h4)')){
   if(el.closest('.packs,form'))continue;
   if(/^\s*Order 1 sample to 40 pieces or more\s*$/.test(el.textContent)){el.textContent='Reach '+MIN+' pieces or more';continue}
-  if(!/1 sample|1 suit or more|\bpackages?\b/i.test(el.textContent))continue;
+  if(!/1 sample|\bpackages?\b/i.test(el.textContent))continue;
   if(/^(?:No\. )?(?:You can order|Order|Choose) (?:from )?1 sample/.test(el.textContent.trim())||/price per suit depends on the package|bigger packages cost less per suit\. see/i.test(el.textContent)){el.textContent=least;continue}
   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/\b1 suit or more\b/gi,MIN+' suits or more').replace(/from 1 sample piece to 40 pieces or more/g,'from '+MIN+' pieces').replace(/choose your package and set/g,'set').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
+  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/from 1 sample piece to 40 pieces or more/g,'from '+MIN+' pieces').replace(/choose your package and set/g,'set').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
  }
 }
 function reword(){

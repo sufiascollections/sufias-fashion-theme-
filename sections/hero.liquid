@@ -32,12 +32,7 @@
         {%- if block.settings.fabric != blank -%}<p class="hp__fabric">{{ block.settings.fabric }}</p>{%- endif -%}
         <h2 class="hp__name">{{ name }}</h2>
         {%- if block.settings.text != blank -%}<p class="hp__text">{{ block.settings.text }}</p>{%- endif -%}
-        {%- if p != blank -%}
-          {%- capture one -%}{% render 'single-price', target: p %}{%- endcapture -%}
-          {%- assign one = one | strip | plus: 0 -%}
-          {%- if one > 0 -%}<p class="hp__price" data-pk-only>{{ one | money_without_trailing_zeros }} <small>1 suit</small></p>{%- endif -%}
-          <p class="hp__price{% if one > 0 %} hp__price--pack{% endif %}">{% render 'shown-price', target: p %} <small>{% if one > 0 %}per suit for 12{% else %}per suit{% endif %}</small></p>
-        {%- endif -%}
+        {%- if p != blank -%}<p class="hp__price">{% render 'shown-price', target: p %} <small>per suit</small></p>{%- endif -%}
         <a class="hp__btn" href="{{ block.settings.link | default: p.url | default: routes.all_products_collection_url }}">{{ block.settings.button | default: 'Shop now' }} <span aria-hidden="true">&rarr;</span></a>
       </div>
       <button type="button" class="hp__tab" data-hp-tab aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
@@ -93,8 +88,6 @@
 .hp__fabric{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 .hp__name{font-size:clamp(1.7rem,3.2vw,2.9rem);line-height:1.1;margin:0 0 .7rem;text-transform:uppercase;letter-spacing:.03em}
 .hp__price{font-size:1.25rem;font-weight:700}
-.hp__body .hp__price:not(.hp__price--pack):has(+.hp__price--pack){margin-bottom:.1rem}
-.hp__price--pack{font-size:.95rem;font-weight:500}
 .hp__price small{font-size:.85rem;font-weight:400}
 .hp__btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:.5rem;padding:.8rem 1.6rem;min-height:46px;border-radius:999px;background:#1f1a1a;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .hp__btn:hover{background:var(--accent);color:#fff}
