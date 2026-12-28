@@ -117,7 +117,7 @@
     "trouser": "Trouser",
     "size": "Size",
     "size_guide": "Size guide (stitched)",
-    "size_intro": "Body measurements in inches. Unstitched suits have enough fabric for sizes up to XXL.",
+    "size_intro": "Body measurements in inches. Winter cotton suits are stitched in free size.",
     "size_note": "Between sizes? Choose \"My measurements\" in Customise and we stitch to fit."
   },
   "collection": {
@@ -240,7 +240,7 @@
     "describe": "Describe the change",
     "describe_ph": "e.g. V-neck instead of round, 3/4 sleeves, shirt 44 inches long",
     "unstitched": "Unstitched",
-    "unstitched_sub": "Fabric only, as usual",
+    "unstitched_sub": "Fabric only",
     "std_size": "Stitched, standard size",
     "my_measure": "Stitched to my measurements",
     "ask_price": "price on WhatsApp",
