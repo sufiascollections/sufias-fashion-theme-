@@ -3,7 +3,7 @@
   "name": "Header group",
   "sections": {
     "announcement": { "type": "announcement-bar", "settings": {} },
-    "header": { "type": "header", "settings": { "menu": "main-menu" } }
+    "header": { "type": "header", "settings": { "menu": "main-menu", "cta_label": "Buy in bulk", "cta_link": "/pages/wholesale" } }
   },
   "order": ["announcement", "header"]
 }

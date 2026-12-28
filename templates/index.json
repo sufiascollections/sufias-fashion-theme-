@@ -266,7 +266,14 @@
     },
     "reseller": {
       "type": "cta-banner",
-      "settings": {}
+      "settings": {
+        "heading": "Buying suits in bulk for your shop?",
+        "text": "<p>Order packages of 12, 24 or 40 pieces straight from our Lahore workshop. The more you take, the less each suit costs.</p>",
+        "btn_label": "See bulk prices",
+        "btn_link": "/pages/wholesale",
+        "show_wa": true,
+        "wa_message": "Hello Sufias Fashion, I want to buy suits in bulk.\n\nShop name and city: \nDesign codes: \nHow many pieces: "
+      }
     },
     "faq": {
       "type": "faq",
@@ -302,15 +309,15 @@
         "q5": {
           "type": "qa",
           "settings": {
-            "question": "Can I resell without buying stock?",
-            "answer": "<p>Yes. Join the reseller program, pay for each order in advance, and we ship directly to your customer under your name.</p>"
+            "question": "Can I order more than 40 pieces?",
+            "answer": "<p>Yes. Add more packages to the same order, or send us your list of design codes and quantities on WhatsApp and we check the stock for you.</p>"
           }
         },
         "a1": {
           "type": "qa",
           "settings": {
             "question": "Where can I buy wholesale ladies suits in Pakistan?",
-            "answer": "<p>You can order from the maker here. Sufias Fashion embroiders 3 piece ladies suits in Kot Lakhpat, Lahore, and sells them online to boutiques, shops and resellers in every city. See our <a href=\"/collections/3-piece\">3 piece suits</a>, <a href=\"/collections/lawn-3-piece\">wholesale lawn suits</a> and <a href=\"/collections/abaya-collections\">abayas</a>.</p>"
+            "answer": "<p>You can order from the maker here. Sufias Fashion embroiders 3 piece ladies suits in Kot Lakhpat, Lahore, and sells them online in bulk to boutiques, shops and wholesalers in every city. See our <a href=\"/collections/3-piece\">3 piece suits</a>, <a href=\"/collections/lawn-3-piece\">wholesale lawn suits</a> and <a href=\"/collections/abaya-collections\">abayas</a>.</p>"
           }
         },
         "a2": {
@@ -338,7 +345,7 @@
       "type": "rich-text",
       "settings": {
         "heading": "Wholesale ladies suits manufacturer in Lahore",
-        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, online resellers and distributors across Pakistan buy from us at factory prices, from 1 sample piece to 40 pieces or more, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
+        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops, wholesalers and distributors across Pakistan buy from us at factory prices, from 1 sample piece to 40 pieces or more, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
       }
     },
     "outfits": {
