@@ -10,7 +10,7 @@
       elsif product.collections.size > 0
         assign c = product.collections.first
         for pc in product.collections
-          unless pc.handle == 'new-arrivals' or pc.handle == 'hot-collections' or pc.handle == '3-piece' or pc.handle == '2-piece'
+          unless pc.handle == 'new-arrivals' or pc.handle == 'hot-collections' or pc.handle == '3-piece' or pc.handle == '2-piece' or pc.handle == 'stitched-3-piece-suits-wholesale'
             assign c = pc
             break
           endunless
