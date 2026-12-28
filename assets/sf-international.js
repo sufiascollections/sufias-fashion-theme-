@@ -114,6 +114,12 @@ function cut(el){
 }
 /* Packages and samples are for Pakistan. Abroad the design's own price counts and an order starts at the minimum. */
 function abroad(){
+ const texts=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(texts.nextNode()){
+  const n=texts.currentNode;if(!/\b12\b/.test(n.data)||n.parentElement.closest(SKIP))continue;
+  const now=n.data.replace(/12 piece price/gi,'Wholesale price').replace(/12([- ])piece minimum/gi,MIN+'$1piece minimum').replace(/order packages of 12, 24 or 40 pieces/gi,'Order '+MIN+' pieces or more').replace(/orders of 12 to 25 pieces/gi,'Orders of '+MIN+' to 25 pieces');
+  if(now!==n.data)n.data=now
+ }
  const least='Minimum '+MIN+' pieces per order. You can mix designs and colours.';
  document.querySelectorAll('[data-own-price]').forEach(el=>{el.textContent=el.dataset.ownPrice});
  document.querySelectorAll('.product__moq').forEach(el=>{el.textContent=least});
@@ -135,7 +141,7 @@ function reword(){
  for(const item of document.querySelectorAll('.trust__item')){
   const title=item.querySelector('.trust__title'),text=item.querySelector('.trust__text');
   if(/tier/i.test(title?.textContent)){set(title,'Wholesale prices');set(text,'Shown in your local currency')}
-  if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,'Order online from '+name)}
+  if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,CLOSED?NO_DELIVERY:'Order online from '+name)}
  }
  for(const step of document.querySelectorAll('.step__title'))if(/whatsapp/i.test(step.textContent)){
   const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. Delivery is charged per suit. We reply with how to pay.')
@@ -155,7 +161,7 @@ function reword(){
 
 /* Orders: kept in this browser at the Pakistan base price and shown at the international price. They never enter Shopify's own cart, whose
    checkout would charge the Pakistan price. The cart page sends the order with the buyer's details to the store email. */
-const ORDER='sf.order.1',MIN=Number(window.Sufias?.wholesale?.moqOrder)||12;
+const ORDER='sf.order.1',MIN=18,CLOSED=code==='IN',NO_DELIVERY='Sorry, we do not deliver to India.';
 const $=(sel,host=document)=>host.querySelector(sel);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
 function order(){
@@ -172,6 +178,7 @@ function save(list){
 }
 const count=()=>document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=pieces(order())});
 function addFrom(form){
+ if(CLOSED){let note=$('.sf-added',form);if(!note){note=make('p','','sf-added');note.setAttribute('role','status');form.append(note)}note.textContent=NO_DELIVERY;return}
  const page=form.closest('[data-product]'),list=order();let added=0;
  for(const input of form.querySelectorAll('input[data-variant-id]')){
   const qty=Math.max(0,parseInt(input.value,10)||0);if(!qty||input.disabled)continue;
@@ -219,7 +226,7 @@ function cartPage(){
  const good=()=>order().filter(x=>!gone.has(x.id));
  function facts(){
   const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]),ship=[[DELIVERY,n]],grand=[...sum,...ship];
-  const problem=!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
+  const problem=CLOSED?NO_DELIVERY:!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order. Add '+(MIN-n)+' more.':'';
   all('[data-sf-count]').forEach(el=>{el.textContent=n});for(const [sel,v] of [['sum',sum],['ship',ship],['each',[[DELIVERY,1]]],['grand',grand]])all('[data-sf-'+sel+']').forEach(el=>el.replaceChildren(priceNode(v)));
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
   mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[x.cents,x.qty]]));return li}));
@@ -297,11 +304,11 @@ function bar(){
  let host=document.querySelector('.announcement__inner');
  if(!host){host=document.createElement('div');host.className='announcement';document.body.prepend(host)}
  const a=document.createElement('p'),b=document.createElement('p');
- a.textContent='Wholesale only: minimum 12 pieces per order.';
+ a.textContent=CLOSED?NO_DELIVERY:'Wholesale only: minimum '+MIN+' pieces per order.';
  b.className='sf-region';line=document.createElement('span');
  b.append(line);host.replaceChildren(a,b);label()
 }
-const label=()=>{if(line)line.textContent=name+': '+(!settled||rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate?' Delivery '+say([[DELIVERY,1]])+' per suit.':'')};
+const label=()=>{if(line)line.textContent=name+': '+(!settled?'loading prices.':rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate?' Delivery '+say([[DELIVERY,1]])+' per suit.':'')};
 
 /* Exchange rates */
 const fresh=r=>r?.base_code==='PKR'&&r.rates?.PKR===1&&Math.abs(Date.now()/1000-r.time_last_update_unix)<172800;
@@ -319,7 +326,8 @@ function use(r){
  settled=true;rate=0;
  /* If Shopify itself already prices this page for another market, adding the markup here would count it twice. */
  if(r&&region.currency==='PKR'&&region.country==='PK'){
-  ccy=r.rates[codes[code]]>0?codes[code]:'USD';
+  /* A currency worth less than one rupee per unit is shown in US dollars. */
+  const own=r.rates[codes[code]];ccy=own>0&&own<=1?codes[code]:'USD';
   const v=r.rates[ccy],d=r.rates.USD;
   if(Number.isFinite(v)&&v>0&&d>0){
    rate=v;usd=d;format=new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'code'});
