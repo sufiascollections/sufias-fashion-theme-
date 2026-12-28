@@ -24,7 +24,7 @@ const name=named(code);
 const css=document.createElement('style');
 css.textContent=`
 .packs,.pk-only,.tier-pricing,.tier-details,.tier-table,.price__rrp,[data-tier-progress],[data-grid-msg],[data-custom-msg],
-.custom-summary > .text-muted,[data-custom-submit],[data-grid-wa],[data-custom-wa],.own-design .btn--wa,.os__btn[href*="wa.me"],.wa-float,
+.custom-summary > .text-muted,[data-custom-submit],[data-order-grid] [data-grid-wa],
 .fabric-prices th:nth-child(3),.fabric-prices td:nth-child(3),.facet:has(input[name*="price"]),#ads-agent-host{display:none!important}
 .sf-closed{margin:0;padding:12px 14px;border:1px solid currentColor;border-radius:6px;text-align:center}
 [data-sf-order] h2{margin:2rem 0 .75rem}[data-sf-order] aside h2{margin:0}
@@ -325,7 +325,7 @@ async function rates(){
 function use(r){
  settled=true;rate=0;
  /* If Shopify itself already prices this page for another market, adding the markup here would count it twice. */
- if(r&&region.currency==='PKR'&&region.country==='PK'){
+ if(r&&region.currency==='PKR'&&(region.country==='PK'||region.root)){
   /* A currency worth less than one rupee per unit is shown in US dollars. */
   const own=r.rates[codes[code]];ccy=own>0&&own<=1?codes[code]:'USD';
   const v=r.rates[ccy],d=r.rates.USD;
@@ -341,9 +341,22 @@ const saved=stored();
 if(saved)use(saved);
 const pending=saved?null:rates();
 
+/* WhatsApp for buyers abroad: a floating button on every page. The order button on a design page stays hidden, because its message
+   carries the Pakistan package price. */
+function whatsapp(){
+ const number=window.Sufias?.whatsapp;
+ if(CLOSED||!number||$('.wa-float'))return;
+ const a=make('a','','wa-float'),design=$('[data-product]')?.dataset.productTitle;
+ a.href='https://wa.me/'+number+'?text='+encodeURIComponent('Hello, I am writing from '+name+'. I want to ask about wholesale suits.'+(design?'\n'+design+'\n'+location.origin+location.pathname:''));
+ a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Chat on WhatsApp');
+ a.innerHTML='<svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.7-.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>';
+ document.body.append(a)
+}
+
 function start(){
  try{
-  bar();abroad();reword();ordering();convert(document.body);
+  if(region.root)for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.href,location.href),p=region.root.replace(/\/$/,'');if(p&&u.origin===location.origin&&!(u.pathname+'/').startsWith(p+'/')&&!u.pathname.startsWith('/cdn/'))a.href=p+u.pathname+u.search+u.hash}
+  bar();abroad();reword();ordering();whatsapp();convert(document.body);
   new MutationObserver(list=>{for(const m of list){
    if(m.type==='characterData')convertText(m.target);
    else for(const n of m.addedNodes)if(n.isConnected)convert(n)

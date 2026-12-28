@@ -1,0 +1,62 @@
+{%- comment -%}
+  Search title ||| description ||| hide, for the international address only (market handle international-sufias).
+  Nothing here is used on the Pakistan address. "hide" keeps pages about Pakistani cities out of international search.
+{%- endcomment -%}
+{%- liquid
+  assign seo_t = ''
+  assign seo_d = ''
+  assign hide = ''
+  case request.page_type
+    when 'index'
+      assign seo_t = 'Pakistani Suits Wholesale, International Orders | Sufias'
+      assign seo_d = 'Wholesale Pakistani suits and abayas from our Lahore workshop, for boutiques abroad. Minimum 18 pieces, mix any designs. Delivery USD 5 per piece.'
+    when 'list-collections'
+      assign seo_t = 'Wholesale Pakistani Clothing by Fabric | Sufias'
+      assign seo_d = 'Wholesale winter cotton, sheesha silk, chiffon and lawn suits, plus abayas. International orders from 18 pieces, delivery USD 5 per piece.'
+    when 'collection'
+      case collection.handle
+        when 'all'
+          assign seo_t = 'Pakistani Suits and Abayas Wholesale, All Designs | Sufias'
+          assign seo_d = 'Every Sufias design at wholesale prices in your currency. International orders from 18 pieces, any mix of designs and colours.'
+        when '3-piece'
+          assign seo_t = 'Pakistani 3 Piece Suits Wholesale, International | Sufias'
+          assign seo_d = 'Embroidered Pakistani 3 piece suits at wholesale prices: cotton, silk, lawn and chiffon. International orders from 18 pieces.'
+        when 'stitched-3-piece-suits-wholesale'
+          assign seo_t = 'Ready to Wear Pakistani Suits Wholesale | Sufias'
+          assign seo_d = 'Stitched Pakistani 3 piece suits, wholesale from our Lahore workshop. International orders from 18 pieces, mix any designs.'
+        when 'shafoon'
+          assign seo_t = 'Pakistani Chiffon Suits Wholesale, International | Sufias'
+          assign seo_d = 'Embroidered Pakistani chiffon suits for weddings, mehndi and Eid, at wholesale prices. International orders from 18 pieces.'
+        when 'party-wear'
+          assign seo_t = 'Pakistani Party Wear Wholesale, International | Sufias'
+          assign seo_d = 'Embroidered Pakistani party wear suits at wholesale prices for boutiques abroad. Minimum 18 pieces, mix any designs.'
+        when 'abaya-collections'
+          assign seo_t = 'Abaya Wholesale Supplier, International Orders | Sufias'
+          assign seo_d = 'Flared, pleated and embroidered abayas at wholesale prices, mostly free size. International orders from 18 pieces.'
+        when 'lawn-3-piece'
+          assign seo_t = 'Pakistani Lawn Suits Wholesale, International | Sufias'
+          assign seo_d = 'Printed and embroidered Pakistani lawn suits at wholesale prices. International orders from 18 pieces, delivery USD 5 per piece.'
+        when 'winter-collection'
+          assign seo_t = 'Pakistani Winter Suits Wholesale, International | Sufias'
+          assign seo_d = 'Embroidered winter cotton suits at wholesale prices. International orders from 18 pieces, delivery USD 5 per piece.'
+        when 'silk-collection'
+          assign seo_t = 'Pakistani Silk Suits Wholesale, International | Sufias'
+          assign seo_d = 'Sheesha silk and embroidered silk suits at wholesale prices for boutiques abroad. International orders from 18 pieces.'
+        else
+          assign seo_t = collection.title | append: ', International Wholesale | Sufias'
+          assign seo_d = 'Pakistani suits at wholesale prices in your currency. International orders from 18 pieces, delivery USD 5 per piece.'
+      endcase
+    when 'product'
+      assign seo_t = product.title | append: ' Wholesale | Sufias'
+      assign seo_d = product.title | append: ', wholesale from our Lahore workshop. International orders from 18 pieces, any mix of designs. Delivery USD 5 per piece.'
+    when 'page'
+      if page.handle == 'wholesale-embroidered-suits-pakistan'
+        assign seo_t = 'Pakistani Embroidered Suits Wholesale, International | Sufias'
+        assign seo_d = 'Embroidered Pakistani suits, wholesale from our own Lahore workshop. International orders from 18 pieces, delivery USD 5 per piece.'
+      endif
+      if page.handle contains 'lahore' or page.handle contains 'karachi' or page.handle contains 'rawalpindi' or page.handle == 'private-label' or page.handle == '3-piece-wholesale-suits-pakistan'
+        assign hide = 'hide'
+      endif
+  endcase
+-%}
+{{- seo_t }}|||{{ seo_d }}|||{{ hide -}}
