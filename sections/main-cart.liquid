@@ -1,5 +1,6 @@
 {%- liquid
   assign ws_count = 0
+  assign small_pack = false
   assign suit_count = 0
   assign fee_handle = settings.custom_fee_product.handle | default: 'no-fee-product'
   assign pack_handle = settings.pack_product.handle | default: 'no-package-product'
@@ -7,6 +8,10 @@
     if item.product.handle == pack_handle
       assign pack_pieces = item.sku | split: '-' | last | times: item.quantity
       assign suit_count = suit_count | plus: pack_pieces
+      assign pack_unit = item.sku | split: "-" | last | plus: 0
+      if pack_unit > 1 and pack_unit < settings.moq_order
+        assign small_pack = true
+      endif
       continue
     endif
     if item.product.handle != fee_handle
@@ -18,6 +23,9 @@
   endfor
   assign lock = false
   if settings.wholesale_enabled and settings.block_checkout_below_moq and ws_count > 0 and ws_count < settings.moq_order
+    assign lock = true
+  endif
+  if settings.wholesale_enabled and settings.block_checkout_below_moq and small_pack
     assign lock = true
   endif
 -%}
@@ -119,7 +127,7 @@
       {%- if ws_count > 0 -%}<p class="text-muted small">{{ 'cart.discount_note' | t }}</p>{%- endif -%}
       {% render 'cart-shipping' %}
       <p class="cart__moq" data-cart-moq></p>
-      {%- if lock -%}<p class="sample-order">{{ 'wholesale.sample_note' | t: order: settings.moq_order }}</p>{%- endif -%}
+      {%- if small_pack -%}<p class="sample-order">{{ 'wholesale.small_pack_note' | t }}</p>{%- elsif lock -%}<p class="sample-order">{{ 'wholesale.sample_note' | t: order: settings.moq_order }}</p>{%- endif -%}
       <button type="submit" form="CartForm" name="checkout" class="btn btn--block" data-checkout
         {% if lock %}disabled{% endif %}>{{ 'cart.checkout' | t }}</button>
       {%- if settings.whatsapp != blank -%}

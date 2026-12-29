@@ -21,7 +21,7 @@
 <ul>
 {%- for v in settings.pack_product.variants -%}
   {%- assign n = v.sku | split: '-' | last | plus: 0 -%}
-  {%- if n > 0 %}<li>{{ v.title | split: ' (' | first }}, {{ n }} {% if n == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}: {{ v.price | divided_by: n | money_without_trailing_zeros }}</li>{% endif -%}
+  {%- if n == 1 or n >= settings.moq_order %}<li>{{ v.title | split: ' (' | first }}, {{ n }} {% if n == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}: {{ v.price | divided_by: n | money_without_trailing_zeros }}</li>{% endif -%}
 {%- endfor -%}
 </ul>
 <p>You can put packages of different designs in one order. Higher priced designs and abayas show their own price on the design page.</p>
@@ -37,7 +37,7 @@
 <p>Many shop owners start in a ladies suit wholesale market such as Azam Cloth Market. Markets are good for touching fabric and comparing many sellers in one day. Ordering from us works differently:</p>
 <ul>
   <li>Prices are written on every design, so there is no bargaining.</li>
-  <li>You can order from 1 sample piece to 40 pieces or more. Each package comes in any colours of the design you choose.</li>
+  <li>You can order 1 sample piece, or 12 pieces or more. Each package comes in any colours of the design you choose.</li>
   <li>Each design has a code, so a repeat order takes a few minutes.</li>
   <li>Your order comes to your shop, so you do not lose a working day.</li>
 </ul>
@@ -123,7 +123,7 @@
 <h2>Your own embroidery design in bulk</h2>
 <p>Brands and boutiques can order their own design. The minimum is 24 suits in one design and one colour, because that is one full run of the machine. Send a photo or a sketch from the <a href="/pages/custom-design">custom design page</a> and we reply with a price.</p>
 <h2>Who buys embroidered suits from us</h2>
-<p>Boutique owners, shopkeepers, Instagram and WhatsApp sellers, and distributors across Pakistan. You can order ready designs from 1 sample piece to 40 pieces or more. For help with choosing, read <a href="/blogs/news/how-to-choose-winter-embroidered-3-piece-suit">how to choose a winter embroidered 3 piece suit</a>.</p>
+<p>Boutique owners, shopkeepers, Instagram and WhatsApp sellers, and distributors across Pakistan. You can order ready designs with a 12 piece minimum, or 1 sample piece. For help with choosing, read <a href="/blogs/news/how-to-choose-winter-embroidered-3-piece-suit">how to choose a winter embroidered 3 piece suit</a>.</p>
 {%- when 'private-label' -%}
 <h2>What private label means</h2>
 <p>Private label means the suit is made in our workshop and sold under your name. Your customer sees your brand on the label, not ours. You choose the design and the colour. We do the embroidery, stitch your label and pack the suits for you.</p>

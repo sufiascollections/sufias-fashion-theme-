@@ -1,7 +1,7 @@
 {%- comment -%}
   One button per package. Name, pieces and price come from the variants of the package product (Theme settings > Wholesale rules),
   SKU "PKG-<pieces>", price = the whole package. The cart is charged for that variant, so the button and the cart always agree and
-  no suit price is touched. The sample (PKG-1) takes any number of pieces.
+  no suit price is touched. The sample is one piece of a design. Packages between the sample and the minimum order are not shown.
   Products that cost Rs pack_max or more do not get package prices: under the minimum they say "Ask price" and open WhatsApp,
   from the minimum up they show the real cart price (less the tier 2 discount) and add the suits themselves.
 {%- endcomment -%}
@@ -24,7 +24,7 @@
         assign pct = 0
         assign mode = 'wa'
         assign cents = 0
-        if qty == 0
+        if qty == 0 or qty > 1 and qty < settings.moq_order
           continue
         endif
         if priced
@@ -38,7 +38,7 @@
           assign cents = 100 | minus: pct | times: product.price_min | divided_by: 100.0 | round
         endif
       -%}
-      <button type="button" class="pack" data-pack="{{ qty }}" data-mode="{{ mode }}" data-id="{{ v.id }}" data-label="{{ label | escape }}" data-each="{% if cents > 0 %}{{ cents }}{% endif %}"{% if pct > 0 %} data-pct="{{ pct }}" data-from="{{ settings.tier2_qty }}"{% endif %}{% if qty == 1 %} data-any{% endif %} aria-pressed="false">
+      <button type="button" class="pack" data-pack="{{ qty }}" data-mode="{{ mode }}" data-id="{{ v.id }}" data-label="{{ label | escape }}" data-each="{% if cents > 0 %}{{ cents }}{% endif %}"{% if pct > 0 %} data-pct="{{ pct }}" data-from="{{ settings.tier2_qty }}"{% endif %} aria-pressed="false">
         <span class="pack__qty">{{ qty }} {% if qty == 1 %}{{ 'packs.piece' | t }}{% else %}{{ 'wholesale.pieces' | t }}{% endif %}</span>
         <span class="pack__name">{{ label }}</span>
         <strong class="pack__price">{% if cents > 0 %}{{ cents | money_without_trailing_zeros }}{% else %}{{ 'packs.ask' | t }}{% endif %}</strong>
