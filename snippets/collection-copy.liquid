@@ -170,7 +170,7 @@
 <h2>Questions from wholesale buyers</h2>
 {%- if lo > 0 and collection.products_count <= 50 -%}
 <h3>What is the wholesale price of a {{ item }}?</h3>
-<p>{% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece in the 12 piece package, for designs in stock today. Bigger packages cost less: see the <a href="/pages/wholesale">wholesale price list</a>.</p>
+<p>{% if lo == hi %}{{ lo | money_without_trailing_zeros }}{% else %}{{ lo | money_without_trailing_zeros }} to {{ hi | money_without_trailing_zeros }}{% endif %} per piece in the 12 piece package, for designs in stock today. Bigger packages cost less: see the <a href="/pages/wholesale">wholesale price list</a>.{% if collection.handle != "abaya-collections" and collection.handle != "3-piece" %} To compare fabrics, open <a href="/pages/3-piece-wholesale-suits-pakistan">3 piece suit wholesale price in Pakistan</a>.{% endif %}</p>
 {%- endif -%}
 <h3>What is the minimum order?</h3>
 <p>You can order 1 sample piece, or 12 pieces or more. Packages are 12, 24 or 40 pieces of a design, in any colours. If a design says Ask price, message us on <a href="https://wa.me/{{ settings.whatsapp }}" rel="noopener">WhatsApp</a>.</p>

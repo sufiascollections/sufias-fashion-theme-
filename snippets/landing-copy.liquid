@@ -25,7 +25,43 @@
 {%- endfor -%}
 </ul>
 <p>You can put packages of different designs in one order. Higher priced designs and abayas show their own price on the design page.</p>
+<h2>Total cost of a wholesale order, with delivery</h2>
+<p>The price per suit is only part of the cost. This table adds PostEx delivery outside Lahore, for suits of about 0.7 kg each. Inside Lahore delivery is free.</p>
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Suits</th><th scope="col">Delivery</th><th scope="col">Total per suit</th></tr></thead>
+<tbody>
+{%- capture slab_text -%}{%- render 'postex-slabs' -%}{%- endcapture -%}
+{%- assign slabs = slab_text | strip | split: ',' -%}
+{%- for v in settings.pack_product.variants -%}
+  {%- liquid
+    assign n = v.sku | split: '-' | last | plus: 0
+    assign grams = n | times: 700
+    assign fee = 0
+    for s in slabs
+      assign parts = s | split: ':'
+      assign top = parts[0] | plus: 0
+      if grams <= top or top == 0
+        assign fee = parts[1] | times: 100
+        break
+      endif
+    endfor
+  -%}
+  {%- if n >= 12 -%}
+<tr><td>{{ n }} suits</td><td>{{ v.price | money_without_trailing_zeros }}</td><td>{{ fee | money_without_trailing_zeros }}</td><td>{{ v.price | plus: fee | divided_by: n | money_without_trailing_zeros }}</td></tr>
+  {%- endif -%}
+{%- endfor -%}
+</tbody>
+</table>
+<p>Cash on delivery is available for 12 to 25 pieces. Orders above 25 pieces need the full amount or 30% in advance.</p>
 </div>
+<h2>How to compare 3 piece suit wholesale rates</h2>
+<p>Two suppliers can quote the same rate for very different suits. Before you decide, ask each one these questions:</p>
+<ul>
+  <li>Is the suit stitched or unstitched? Stitching is an extra cost if you buy cloth.</li>
+  <li>Is the embroidery on the shirt only, or on the sleeves and dupatta too?</li>
+  <li>Is delivery included, or added later?</li>
+  <li>Can you order 1 piece first to check the fabric, before you pay for a full package?</li>
+</ul>
 <h2>Which 3 piece suits to stock first</h2>
 <p>For a first order, many small shops do better with 4 to 6 designs in 2 or 3 colours each than with 12 pieces of one design. Start with <a href="/collections/winter-collection">winter cotton suits</a> for daily wear customers, add 2 or 3 <a href="/collections/silk-collection">silk suits</a> for weddings, and keep <a href="/collections/lawn-3-piece">wholesale lawn suits</a> for the summer season. Post every colour on WhatsApp status and re-order the ones people ask for.</p>
 <h2>Read more before you order</h2>
