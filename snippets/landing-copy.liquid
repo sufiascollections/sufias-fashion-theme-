@@ -47,7 +47,7 @@
     endfor
   -%}
   {%- if n >= 12 -%}
-<tr><td>{{ n }} suits</td><td>{{ v.price | money_without_trailing_zeros }}</td><td>{{ fee | money_without_trailing_zeros }}</td><td>{{ v.price | plus: fee | divided_by: n | money_without_trailing_zeros }}</td></tr>
+<tr><td>{{ n }} suits</td><td>{{ v.price | money_without_trailing_zeros }}</td><td>{{ fee | money_without_trailing_zeros }}</td><td>{{ v.price | plus: fee | divided_by: n | divided_by: 100.0 | round | times: 100 | money_without_trailing_zeros }}</td></tr>
   {%- endif -%}
 {%- endfor -%}
 </tbody>
