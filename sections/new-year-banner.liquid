@@ -1,0 +1,229 @@
+{%- liquid
+  assign show = true
+  if section.settings.hide_after != blank
+    assign today = 'now' | date: '%Y%m%d' | plus: 0
+    assign last_day = section.settings.hide_after | date: '%Y%m%d' | plus: 0
+    if today > last_day
+      assign show = false
+    endif
+  endif
+  if section.settings.limit_pages
+    unless template.name == 'index' or template.name == 'page'
+      assign show = false
+    endunless
+  endif
+-%}
+{%- if show and section.settings.heading != blank -%}
+<div class="ny-banner is-paused" data-brand="{{ section.settings.brand | escape }}" id="ny-{{ section.id }}" role="region" aria-label="{{ section.settings.heading | escape }} {{ section.settings.year | escape }}">
+  <canvas class="ny-banner__canvas" aria-hidden="true"></canvas>
+  {%- if section.settings.logo != blank -%}
+    {%- if section.settings.logo.src contains 'Sufias-Logo.' -%}
+      {%- assign logo_url = section.settings.logo | image_url: crop: 'region', crop_left: 5, crop_top: 34, crop_width: 140, crop_height: 82 -%}
+    {%- else -%}
+      {%- assign logo_url = section.settings.logo | image_url: width: 500 -%}
+    {%- endif -%}
+    <img class="ny-banner__logo" src="{{ logo_url }}" alt="" crossorigin="anonymous">
+  {%- endif -%}
+  <svg class="ny-banner__skyline" width="100%" height="38" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="ny-sky-{{ section.id }}" width="200" height="38" viewBox="0 0 400 76" patternUnits="userSpaceOnUse">
+        <path fill="#17060F" d="M0 60h400v16H0zM0 50h28v12H0zM42 46h30v16H42zM330 47h28v14h-28zM370 51h30v11h-30zM168 62V46c-9-13 9-21 32-34 23 13 41 21 32 34v16zM199 4h2v10h-2zM120 62V52c-6-9 6-14 20-23 14 9 26 14 20 23v10zM240 62V52c-6-9 6-14 20-23 14 9 26 14 20 23v10zM96 18h8v44h-8zM93 28h14v3H93zM94 18l6-12 6 12zM296 18h8v44h-8zM293 28h14v3h-14zM294 18l6-12 6 12z"/>
+        <path fill="{{ section.settings.gold }}" d="M196 62v-8a4 4 0 0 1 8 0v8zM180 62v-6a3 3 0 0 1 6 0v6zM214 62v-6a3 3 0 0 1 6 0v6zM137 62v-5a3 3 0 0 1 6 0v5zM257 62v-5a3 3 0 0 1 6 0v5zM50 52h3v4h-3zM60 52h3v4h-3zM338 53h3v4h-3zM10 55h3v4h-3zM382 56h3v4h-3z"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="38" fill="url(#ny-sky-{{ section.id }})"/>
+  </svg>
+  <div class="container ny-banner__inner">
+    <p class="ny-banner__heading">{{ section.settings.heading | escape }}</p>
+    {%- if section.settings.year != blank -%}<p class="ny-banner__year">{{ section.settings.year | escape }}</p>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="ny-banner__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    {%- if section.settings.btn_label != blank and section.settings.btn_link != blank -%}
+      <a class="ny-banner__btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  <button type="button" class="ny-banner__pause" hidden data-pause="{{ section.settings.pause_label | escape }}" data-play="{{ section.settings.play_label | escape }}" aria-label="{{ section.settings.pause_label | escape }}">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="ny-i-pause" d="M4 3h3.5v12H4zM10.500 3H14v12h-3.500z"/><path class="ny-i-play" d="M5 3l10 6-10 6z"/></svg>
+  </button>
+</div>
+<style>
+  .ny-banner{position:relative;overflow:hidden;color:{{ section.settings.fg }};background:linear-gradient(100deg,{{ section.settings.bg }} 0%,{{ section.settings.mid }} 55%,{{ section.settings.glow }} 100%);border-bottom:1px solid {{ section.settings.gold }}}
+  .ny-banner__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .ny-banner__skyline{position:absolute;left:0;bottom:-1px;display:block;height:38px;opacity:.55;pointer-events:none}
+  .ny-banner__inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1rem;padding-top:1rem;padding-bottom:1.5rem}
+  .ny-banner p{margin:0;grid-column:1;transition:opacity .4s cubic-bezier(.16,1,.3,1)}
+  .ny-banner.is-logo p{opacity:0}
+  .ny-banner__logo{position:absolute;opacity:0;background:#FFFDF8;border-radius:3px;box-shadow:0 0 0 9px #FFFDF8;pointer-events:none;max-width:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+  .ny-banner.is-logo-in .ny-banner__logo{opacity:1}
+  .ny-banner__skyline{transition:opacity .4s cubic-bezier(.16,1,.3,1)}
+  .ny-banner.is-logo .ny-banner__skyline{opacity:0}
+  .ny-banner__heading{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:1.3rem;line-height:1.2}
+  .ny-banner .ny-banner__year{font-family:var(--font-heading);font-weight:700;font-size:3.7rem;line-height:1;font-variant-numeric:lining-nums;color:{{ section.settings.gold }}}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .ny-banner .ny-banner__year{justify-self:start;background:linear-gradient(105deg,{{ section.settings.gold }} 0 40%,#FFFBEA 50%,{{ section.settings.gold }} 60% 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  }
+  .ny-banner .ny-banner__text{font-size:.86rem;line-height:1.4;margin-top:.35rem;max-width:15rem;text-shadow:0 0 8px {{ section.settings.bg }}}
+  .ny-banner__btn{grid-column:2;grid-row:1/4;display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;border-radius:999px;background:{{ section.settings.gold }};color:{{ section.settings.bg }};font-weight:700;font-size:.9rem;white-space:nowrap;text-decoration:none;transition:background-color .15s cubic-bezier(.16,1,.3,1),transform .12s cubic-bezier(.16,1,.3,1)}
+  .ny-banner__btn:hover{background:#FFF1C9}
+  .ny-banner__btn:focus-visible,.ny-banner__pause:focus-visible{outline:2px solid {{ section.settings.fg }};outline-offset:-3px}
+  .ny-banner__pause{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;opacity:.75;cursor:pointer}
+  .ny-banner__pause svg{display:block;margin:auto;width:13px;height:13px}
+  .ny-banner .ny-i-play,.ny-banner.is-paused .ny-i-pause{display:none}
+  .ny-banner.is-paused .ny-i-play{display:inline}
+  @media (min-width:750px){
+    .ny-banner__inner{display:flex;justify-content:center;gap:1.8rem;padding-top:1.1rem;padding-bottom:1.7rem}
+    .ny-banner__heading{font-size:1.9rem}
+    .ny-banner .ny-banner__year{font-size:5rem}
+    .ny-banner .ny-banner__text{font-size:.95rem;margin-top:0}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .ny-banner__btn:active{transform:scale(.97)}
+    .ny-banner .ny-banner__year{animation:ny-shine 4.5s ease-in-out infinite}
+  }
+  .ny-banner.is-paused .ny-banner__year{animation-play-state:paused}
+  @keyframes ny-shine{0%,30%{background-position:100% 0}80%,100%{background-position:0 0}}
+</style>
+<script>
+(function(){
+  var r=document.getElementById({{ 'ny-' | append: section.id | json }});
+  if(!r)return;
+  var c=r.querySelector('canvas'),x=c.getContext('2d'),b=r.querySelector('.ny-banner__pause');
+  if(!x)return;
+  var W,H,P=[],R=[],next=0,last=0,raf=0,wanted=true,seen=true;
+  var C=['#E9C46A','#FFE9B0','#F2A7A0','#FFF8EE'];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var d=Math.min(window.devicePixelRatio,2);W=r.clientWidth;H=r.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  var F=[],lg=null,lt=195;
+  function boom(X,Y,k){
+    var small=W<700,willow=Math.random()<.35,N=small?80:120,S=(small?1.9:2.5)*(.75+Math.random()*.45);
+    if(willow)k='#F0B95A';
+    F.push({x:X,y:Y,l:1,r:S*32});
+    for(var i=0;i<N;i++){
+      var a=Math.random()*6.283,z=Math.random()*2-1,m=Math.sqrt(1-z*z)*S*(.92+Math.random()*.16);
+      P.push({x:X,y:Y,u:Math.cos(a)*m,v:Math.sin(a)*m-.15,l:1,d:(willow?.0085:.013)*(.8+Math.random()*.5),g:willow?.026:.018,k:k});
+    }
+  }
+  function step(t){
+    P=P.filter(function(p){p.px=p.x;p.py=p.y;p.x+=p.u*t;p.y+=p.v*t;var f=Math.pow(.96,t);p.u*=f;p.v=p.v*f+p.g*t;p.l-=p.d*t;return p.l>0});
+    F=F.filter(function(f){f.l-=.09*t;return f.l>0});
+    R=R.filter(function(q){q.py=q.y;q.px=q.x;q.y-=q.s*t;q.x+=q.w*t;if(q.y<=q.e){boom(q.x,q.y,q.k);return false}if(Math.random()<.5)P.push({x:q.x,y:q.y,u:(Math.random()-.5)*.3,v:.2,l:.5,d:.03,g:.01,k:'#FFB764'});return true});
+  }
+  function line(p,w,al,k){x.globalAlpha=al;x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke()}
+  function draw(){
+    x.lineCap='round';
+    F.forEach(function(f){var g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);g.addColorStop(0,'rgba(255,240,205,.28)');g.addColorStop(1,'rgba(255,200,120,0)');x.globalAlpha=f.l;x.fillStyle=g;x.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2)});
+    P.forEach(function(p){
+      if(p.px===undefined||(p.l<.4&&Math.random()<.45))return;
+      var al=Math.min(1,p.l*1.5);
+      line(p,3,al*.07,p.k);
+      line(p,p.l>.45?1.2:.8,al,p.l>.82?'#FFFFFF':p.k);
+    });
+    R.forEach(function(q){line({px:q.px,py:q.py+5,x:q.x,y:q.y},1.5,.95,'#FFE2A6')});
+    x.globalAlpha=1;
+  }
+  var im=r.querySelector('.ny-banner__logo'),bad=false;
+  if(im)im.addEventListener('error',function(){bad=true});
+  function sample(q,cx,mid,mw,g,lum){
+    var D=q.getImageData(0,0,q.canvas.width,q.canvas.height).data,w=q.canvas.width,k=w/W,pts=[];
+    for(var yy=0;yy<q.canvas.height;yy+=g)for(var xx=0;xx<w;xx+=g){
+      var i=(yy*w+xx)*4;
+      var sat=Math.max(D[i],D[i+1],D[i+2])-Math.min(D[i],D[i+1],D[i+2]);if(D[i+3]>110&&(lum<0?sat>70:D[i]>lum)){var a=Math.random()*6.283,s=Math.random()*mw*.5;pts.push({x:xx/k,y:yy/k,sx:cx+Math.cos(a)*s,sy:mid+Math.sin(a)*s*.5,d:Math.random()*18,vx:(Math.random()-.5)*.8,vy:Math.random()*.5,k:Math.random()<.18?'#FFFBEA':lum<0?'rgb('+D[i]+','+Math.min(255,D[i+1]+25)+','+D[i+2]+')':'#F0C869'})}
+    }
+    return pts;
+  }
+  function logoStart(){
+    var name=r.dataset.brand,h=r.querySelector('.ny-banner__heading'),btn=r.querySelector('.ny-banner__btn');
+    if(im&&!bad&&!(im.complete&&im.naturalWidth))return;
+    if((!im||bad)&&!name)return;
+    var L=r.getBoundingClientRect().left,x0=h.getBoundingClientRect().left-L,x1=btn?btn.getBoundingClientRect().left-L-14:W-x0,w=x1-x0;
+    var o=document.createElement('canvas'),q,pts=[],cx,mid,mw;
+    if(im&&!bad){
+      var ar=im.naturalWidth/im.naturalHeight,lh=H-32;mw=lh*ar;w=Math.min(w,x1-x0);
+      if(mw>Math.min(w-18,175)){mw=Math.min(w-18,175);lh=mw/ar}
+      cx=x0+w/2;mid=H/2;
+      var X0=cx-mw/2,Y0=mid-lh/2;
+      im.style.left=X0+'px';im.style.top=Y0+'px';im.style.width=mw+'px';im.style.height=lh+'px';
+      o.width=W*2;o.height=H*2;q=o.getContext('2d',{willReadFrequently:true});
+      q.drawImage(im,X0*2,Y0*2,mw*2,lh*2);
+      try{pts=sample(q,cx,mid,mw,3,-1)}catch(e){bad=true;return}
+    }else{
+      name=name.replace(/f(?=[il])/g,'f\u200c');
+      var one=w>420,i=name.indexOf(' '),T=one||i<0?[name]:[name.slice(0,i),name.slice(i+1)];
+      o.width=W;o.height=H;q=o.getContext('2d',{willReadFrequently:true});
+      var fam=getComputedStyle(h).fontFamily,fs=T.length>1?Math.min(50,(H-36)/2):Math.min(78,H*.56);
+      var font=function(){q.font='700 '+fs+'px '+fam};
+      font();
+      mw=Math.max.apply(null,T.map(function(s){return q.measureText(s).width}));
+      if(mw>w){fs*=w/mw;mw=w;font()}
+      q.fillStyle='#fff';q.textBaseline='middle';
+      var X=one?x0+(w-mw)/2:x0;mid=(H-14)/2;cx=X+mw/2;
+      T.forEach(function(s,n){q.fillText(s,X,mid+(n-(T.length-1)/2)*fs*.98)});
+      pts=sample(q,cx,mid,mw,2,95);
+    }
+    if(!pts.length){bad=true;return}
+    F.push({x:cx,y:mid,l:1,r:Math.max(70,mw*.45)});
+    lg={t:0,p:pts,im:!!im&&!bad};r.classList.add('is-logo');
+  }
+  function logoEnd(){lg=null;lt=0;r.classList.remove('is-logo','is-logo-in')}
+  function logoDraw(t){
+    if(!lg){lt+=t;if(lt>270&&!R.length)logoStart();return}
+    lg.t+=t;var n=lg.t,out=n-340,dim=1;
+    if(lg.im&&n>62&&out<=0){r.classList.add('is-logo-in');dim=Math.max(0,1-(n-62)/40)}
+    if(out>0)r.classList.remove('is-logo','is-logo-in');
+    if(out>60){lg=null;lt=-330;return}
+    lg.p.forEach(function(p){
+      var u=Math.max(0,Math.min(1,(n-p.d)/44));if(!u)return;
+      var e=1-Math.pow(1-u,3),px=p.sx+(p.x-p.sx)*e,py=p.sy+(p.y-p.sy)*e,al=(.55+Math.random()*.45)*dim;
+      if(out>0){px+=p.vx*out;py+=p.vy*out+.012*out*out;al*=1-out/60}
+      x.globalAlpha=al;x.fillStyle=p.k;x.fillRect(px-.6,py-.6,1.3,1.3);
+    });
+    x.globalAlpha=1;
+  }
+  function launch(){var l=Math.random()<.5,s=W<700;R.push({x:W*(s?.42+Math.random()*.53:l?.05+Math.random()*.2:.76+Math.random()*.2),y:H-20,w:(Math.random()-.5)*.3,e:H*(.18+Math.random()*.3),s:2.8,k:C[Math.floor(Math.random()*C.length)]})}
+  function still(){boom(W*(W<700?.58:.15),H*.4,C[0]);boom(W*.86,H*.36,C[2]);F=[];for(var i=0;i<34;i++){step(1);draw()}}
+  function loop(now){
+    var t=Math.max(.2,Math.min((now-last)/16.7,3));last=now;
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,'+(1-Math.pow(lg?.7:.92,t))+')';x.fillRect(0,0,W,H);
+    x.globalCompositeOperation='source-over';
+    if(!lg&&lt<230&&P.length<190&&now>next){launch();next=now+(Math.random()<.25?220:800+Math.random()*600)}
+    step(t);draw();logoDraw(t);raf=requestAnimationFrame(loop);
+  }
+  function sync(){
+    var run=wanted&&seen;
+    r.classList.toggle('is-paused',!wanted);if(!wanted)logoEnd();
+    b.setAttribute('aria-label',wanted?b.dataset.pause:b.dataset.play);
+    if(run&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}
+    if(!run&&raf){cancelAnimationFrame(raf);raf=0}
+  }
+  size();still();
+  if(reduce)return;
+  b.hidden=false;
+  window.addEventListener('resize',function(){if(r.clientWidth!==W){logoEnd();size()}});
+  b.addEventListener('click',function(){wanted=!wanted;sync()});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(r);
+  sync();
+})();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "New Year banner",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo drawn by fireworks", "info": "Shown on a white plate. A transparent PNG works best." },
+    { "type": "text", "id": "brand", "label": "Name written in fireworks", "info": "Leave empty to turn this off.", "default": "Sufias Fashion" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Happy New Year" },
+    { "type": "text", "id": "year", "label": "Year", "default": "2027" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Wishing our customers and sellers a prosperous year." },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "text", "id": "hide_after", "label": "Last day to show", "info": "Year-month-day, e.g. 2027-01-07. Leave empty to always show.", "default": "2027-01-07" },
+    { "type": "checkbox", "id": "limit_pages", "label": "Show only on the home page and info pages", "default": true },
+    { "type": "color", "id": "bg", "label": "Background top", "default": "#2A0815" },
+    { "type": "color", "id": "mid", "label": "Background middle", "default": "#4A1027" },
+    { "type": "text", "id": "pause_label", "label": "Pause button name", "info": "Read by screen readers.", "default": "Pause animation" },
+    { "type": "text", "id": "play_label", "label": "Play button name", "info": "Read by screen readers.", "default": "Play animation" },
+    { "type": "color", "id": "glow", "label": "Background bottom", "default": "#701B38" },
+    { "type": "color", "id": "fg", "label": "Text color", "default": "#FFF8EE" },
+    { "type": "color", "id": "gold", "label": "Gold", "default": "#E3BC6A" }
+  ]
+}
+{% endschema %}
