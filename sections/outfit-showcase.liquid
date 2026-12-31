@@ -36,7 +36,7 @@
               </div>
               {%- if p != blank -%}
                 <p class="os__line"><span>Shirt, dupatta and trouser</span><strong>{% render 'shown-price', target: p %}</strong></p>
-                {%- if p.available -%}
+                {%- capture stock -%}{% render 'sf-in-stock', item: p %}{%- endcapture -%}{%- if stock contains 'yes' -%}
                   <a class="os__btn" href="{{ p.url }}#order-grid">Order this suit <span aria-hidden="true">&rarr;</span></a>
                 {%- else -%}
                   <p class="os__sold">{{ 'products.sold_out' | t }}</p>

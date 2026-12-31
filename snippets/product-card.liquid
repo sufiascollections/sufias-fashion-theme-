@@ -50,8 +50,8 @@
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
     {%- endif -%}
-    {%- if card_product.available -%}<span class="badge badge--gold">{% if card_product.tags contains 'made-to-order' %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</span>{%- endif -%}
-    {%- unless card_product.available -%}<span class="badge badge--muted">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+    {%- capture stock -%}{% render 'sf-in-stock', item: card_product %}{%- endcapture -%}{%- if stock contains 'yes' -%}<span class="badge badge--gold">{% if card_product.tags contains 'made-to-order' %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</span>{%- endif -%}
+    {%- unless stock contains 'yes' -%}<span class="badge badge--muted">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
   </a>
   <div class="card__body">
     {%- if settings.show_design_code and code != '' -%}<p class="card__code">{{ 'wholesale.design' | t }} {{ code }}</p>{%- endif -%}

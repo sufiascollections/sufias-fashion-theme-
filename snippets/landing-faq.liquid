@@ -3,7 +3,10 @@
   assign lo = 0
   assign hi = 0
   for p in collections['3-piece'].products limit: 50
-    if p.available
+    capture stock
+      render 'sf-in-stock', item: p
+    endcapture
+    if stock contains 'yes'
       capture one
         render 'shown-price', target: p, cents: true
       endcapture

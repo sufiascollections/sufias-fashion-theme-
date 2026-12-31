@@ -48,7 +48,7 @@
         "validFrom": {{ product.published_at | default: product.created_at | date: '%Y-%m-%d' | json }},
         "priceValidUntil": {{ price_valid | json }},
         "itemCondition": "https://schema.org/NewCondition",
-        "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+        {% capture vstock %}{% render 'sf-in-stock', item: v %}{% endcapture %}"availability": "https://schema.org/{% if vstock contains 'yes' %}InStock{% else %}OutOfStock{% endif %}",
         "seller": { "@id": {{ shop.url | append: '/#organization' | json }} },
         "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": {{ settings.moq_order | default: 12 }}, "unitCode": "C62" },
         "shippingDetails": [{

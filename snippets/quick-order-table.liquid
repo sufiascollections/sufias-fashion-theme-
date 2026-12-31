@@ -6,7 +6,8 @@
     {%- for p in products -%}
     <tbody class="quick-order__group">
       {%- for v in p.variants -%}
-      <tr class="{% unless v.available %}is-unavailable{% endunless %}">
+      {%- capture vstock -%}{% render 'sf-in-stock', item: v %}{%- endcapture -%}
+      <tr class="{% unless vstock contains 'yes' %}is-unavailable{% endunless %}">
         {%- if forloop.first -%}
         <th scope="rowgroup" rowspan="{{ p.variants.size }}" class="quick-order__product">
           <a href="{{ p.url }}">
@@ -15,9 +16,9 @@
           </a>
         </th>
         {%- endif -%}
-        <td>{{ v.title | remove: ' / Free Size' | remove: 'Free Size / ' }}{% unless v.available %} <small class="text-muted">{{ 'products.sold_out' | t }}</small>{% endunless %}</td>
+        <td>{{ v.title | remove: ' / Free Size' | remove: 'Free Size / ' }}{% unless vstock contains 'yes' %} <small class="text-muted">{{ 'products.sold_out' | t }}</small>{% endunless %}</td>
         <td>{{ v.price | money }}</td>
-        <td><input class="qty__input" type="number" inputmode="numeric" min="0" step="1" value="0" data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-title="{{ p.title | escape }} – {{ v.title | escape }}" aria-label="{{ 'wholesale.qty' | t }} {{ p.title | escape }} {{ v.title | escape }}"{% unless v.available %} disabled{% endunless %}></td>
+        <td><input class="qty__input" type="number" inputmode="numeric" min="0" step="1" value="0" data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-title="{{ p.title | escape }} – {{ v.title | escape }}" aria-label="{{ 'wholesale.qty' | t }} {{ p.title | escape }} {{ v.title | escape }}"{% unless vstock contains 'yes' %} disabled{% endunless %}></td>
       </tr>
       {%- endfor -%}
     </tbody>

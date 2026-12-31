@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prints yes when a product or variant (item) can be ordered. In Pakistan this is Shopify's own "available".
+  Outside Pakistan Shopify calls everything unavailable, because the store's shipping zone covers Pakistan only, while international
+  orders are sent from the theme's own cart. There the real stock counts.
+{%- endcomment -%}
+{%- liquid
+  if item.available
+    echo 'yes'
+  elsif localization.country.iso_code != 'PK'
+    if item.variants
+      for iv in item.variants
+        if iv.inventory_management != 'shopify' or iv.inventory_policy == 'continue' or iv.inventory_quantity > 0
+          echo 'yes'
+          break
+        endif
+      endfor
+    elsif item.inventory_management != 'shopify' or item.inventory_policy == 'continue' or item.inventory_quantity > 0
+      echo 'yes'
+    endif
+  endif
+-%}

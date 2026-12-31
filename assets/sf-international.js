@@ -317,7 +317,7 @@ function cartPage(){
   const urls=[...new Set(order().map(x=>x.url))],fresh=new Map();
   await Promise.all(urls.map(async u=>{
    try{
-    const r=await fetch(u+'.js',{cache:'no-store'});
+    const r=await fetch(u+'?view=sf-stock',{cache:'no-store'});
     if(r.ok)for(const v of (await r.json()).variants)fresh.set(v.id,v);
     else if(r.status===404)order().filter(x=>x.url===u).forEach(x=>gone.add(x.id))
    }catch{}

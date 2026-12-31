@@ -1,0 +1,2 @@
+{%- layout none -%}
+{"variants":[{%- for v in product.variants -%}{%- capture stock -%}{% render 'sf-in-stock', item: v %}{%- endcapture -%}{"id":{{ v.id }},"price":{{ v.price }},"available":{% if stock contains 'yes' %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}

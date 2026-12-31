@@ -56,7 +56,8 @@
   </div>
 
   <div class="product__info">
-    <p class="eyebrow">{% if code != '' %}{{ 'wholesale.design' | t }} {{ code }} · {% endif %}{% if product.available == false %}{{ 'products.sold_out' | t }}{% elsif is_booking %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</p>
+    {%- capture pstock -%}{% render 'sf-in-stock', item: product %}{%- endcapture -%}
+    <p class="eyebrow">{% if code != '' %}{{ 'wholesale.design' | t }} {{ code }} · {% endif %}{% if pstock == blank %}{{ 'products.sold_out' | t }}{% elsif is_booking %}{{ 'wholesale.booking' | t }}{% else %}{{ 'products.ready_stock' | t }}{% endif %}</p>
     <h1 class="product__title">{{ product.title }}</h1>
     <div class="product__pricing">
       {% render 'price', target: product %}
@@ -72,7 +73,7 @@
     </ul>
 
     <ul class="product__assure">
-      {%- if product.available -%}<li>{% render 'icon', name: 'truck' %}<span>{% if is_booking %}{{ 'wholesale.booking_note' | t }}{% else %}{{ settings.dispatch_note }}{% endif %}</span></li>{%- endif -%}
+      {%- if pstock contains 'yes' -%}<li>{% render 'icon', name: 'truck' %}<span>{% if is_booking %}{{ 'wholesale.booking_note' | t }}{% else %}{{ settings.dispatch_note }}{% endif %}</span></li>{%- endif -%}
       <li>{% render 'icon', name: 'tag' %}<span>{{ settings.shipping_note }}</span></li>
       {%- if settings.maps_url != blank -%}<li>{% render 'icon', name: 'check' %}<span><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ 'general.google_reviews' | t }}</a></span></li>{%- endif -%}
     </ul>
@@ -103,21 +104,22 @@
             <thead><tr><th scope="col">{{ 'wholesale.variant' | t }}</th><th scope="col">{{ 'wholesale.price' | t }}</th><th scope="col">{{ 'wholesale.qty' | t }}</th></tr></thead>
             <tbody>
               {%- for v in product.variants -%}
-              <tr class="{% unless v.available %}is-unavailable{% endunless %}">
+              {%- capture vstock -%}{% render 'sf-in-stock', item: v %}{%- endcapture -%}
+              <tr class="{% unless vstock contains 'yes' %}is-unavailable{% endunless %}">
                 <th scope="row"><span class="order-grid__label"{% if v.featured_media %} data-show-media="{{ v.featured_media.preview_image | image_url: width: 1600 }}"{% endif %}>
                   {%- if v.featured_media -%}{{ v.featured_media.preview_image | image_url: width: 80 | image_tag: loading: 'lazy', class: 'order-grid__thumb', alt: v.title }}{%- endif -%}
                   <span>{{ v.title | remove: ' / Free Size' | remove: 'Free Size / ' }}</span>
-                  {%- unless v.available -%}<small class="text-muted"> {{ 'products.sold_out' | t }}</small>{%- endunless -%}
+                  {%- unless vstock contains 'yes' -%}<small class="text-muted"> {{ 'products.sold_out' | t }}</small>{%- endunless -%}
                 </span></th>
                 <td>{{ v.price | money }}</td>
                 <td>
                   <div class="qty">
-                    <button type="button" class="qty__btn" data-step="-1" aria-label="{{ 'wholesale.decrease' | t }} {{ v.title | escape }}"{% unless v.available %} disabled{% endunless %}>−</button>
+                    <button type="button" class="qty__btn" data-step="-1" aria-label="{{ 'wholesale.decrease' | t }} {{ v.title | escape }}"{% unless vstock contains 'yes' %} disabled{% endunless %}>−</button>
                     <input class="qty__input" type="number" inputmode="numeric" min="0" step="1" value="0"
                       name="qty-{{ v.id }}" data-variant-id="{{ v.id }}" data-price="{{ v.price }}" data-title="{{ v.title | escape }}"
                       {% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}max="{{ v.inventory_quantity }}"{% endif %}
-                      aria-label="{{ 'wholesale.qty' | t }} {{ v.title | escape }}"{% unless v.available %} disabled{% endunless %}>
-                    <button type="button" class="qty__btn" data-step="1" aria-label="{{ 'wholesale.increase' | t }} {{ v.title | escape }}"{% unless v.available %} disabled{% endunless %}>+</button>
+                      aria-label="{{ 'wholesale.qty' | t }} {{ v.title | escape }}"{% unless vstock contains 'yes' %} disabled{% endunless %}>
+                    <button type="button" class="qty__btn" data-step="1" aria-label="{{ 'wholesale.increase' | t }} {{ v.title | escape }}"{% unless vstock contains 'yes' %} disabled{% endunless %}>+</button>
                   </div>
                 </td>
               </tr>

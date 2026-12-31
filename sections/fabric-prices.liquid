@@ -19,6 +19,7 @@
       <tbody>
         {%- for h in handles -%}
           {%- assign live = collections[h].products | where: 'available' | sort: 'price' -%}
+          {%- if live.size == 0 and localization.country.iso_code != 'PK' -%}{%- assign live = collections[h].products | sort: 'price' -%}{%- endif -%}
           {%- if live.size > 0 -%}
             {%- liquid
               assign low = 0
