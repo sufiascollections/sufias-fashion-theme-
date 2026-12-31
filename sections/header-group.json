@@ -26,7 +26,9 @@
     "new_year": {
       "type": "new-year-banner",
       "settings": {
-        "btn_link": "/collections/all"
+        "btn_link": "/collections/all",
+        "heading": "Wishing you a Happy New Year",
+        "text": "From Sufias Fashion. Made in Lahore since 2009."
       }
     }
   },

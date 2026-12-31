@@ -51,12 +51,16 @@
   .ny-banner__skyline{position:absolute;left:0;bottom:-1px;display:block;height:38px;opacity:.55;pointer-events:none}
   .ny-banner__inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1rem;padding-top:1rem;padding-bottom:1.5rem}
   .ny-banner p{margin:0;grid-column:1;transition:opacity .4s cubic-bezier(.16,1,.3,1)}
-  .ny-banner.is-logo p{opacity:0}
+  .ny-banner p{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+  .ny-banner .ny-banner__year{transition-delay:.1s}
+  .ny-banner .ny-banner__text{transition-delay:.2s}
+  .ny-banner.is-logo p{opacity:0;transform:translateY(10px);transition-delay:0s}
+  .ny-banner__text::before{content:"";display:block;width:34px;height:1px;margin-bottom:.4rem;background:{{ section.settings.gold }}}
   .ny-banner__logo{position:absolute;opacity:0;background:#FFFDF8;border-radius:3px;box-shadow:0 0 0 9px #FFFDF8;pointer-events:none;max-width:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
   .ny-banner.is-logo-in .ny-banner__logo{opacity:1}
   .ny-banner__skyline{transition:opacity .4s cubic-bezier(.16,1,.3,1)}
   .ny-banner.is-logo .ny-banner__skyline{opacity:0}
-  .ny-banner__heading{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:1.3rem;line-height:1.2}
+  .ny-banner__heading{text-shadow:0 0 10px {{ section.settings.bg }};font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:1.3rem;line-height:1.2}
   .ny-banner .ny-banner__year{font-family:var(--font-heading);font-weight:700;font-size:3.7rem;line-height:1;font-variant-numeric:lining-nums;color:{{ section.settings.gold }}}
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     .ny-banner .ny-banner__year{justify-self:start;background:linear-gradient(105deg,{{ section.settings.gold }} 0 40%,#FFFBEA 50%,{{ section.settings.gold }} 60% 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -165,7 +169,7 @@
   }
   function logoEnd(){lg=null;lt=0;r.classList.remove('is-logo','is-logo-in')}
   function logoDraw(t){
-    if(!lg){lt+=t;if(lt>270&&!R.length)logoStart();return}
+    if(!lg){lt+=t;if(lt>270)logoStart();return}
     lg.t+=t;var n=lg.t,out=n-340,dim=1;
     if(lg.im&&n>62&&out<=0){r.classList.add('is-logo-in');dim=Math.max(0,1-(n-62)/40)}
     if(out>0)r.classList.remove('is-logo','is-logo-in');
@@ -178,13 +182,13 @@
     });
     x.globalAlpha=1;
   }
-  function launch(){var l=Math.random()<.5,s=W<700;R.push({x:W*(s?.42+Math.random()*.53:l?.05+Math.random()*.2:.76+Math.random()*.2),y:H-20,w:(Math.random()-.5)*.3,e:H*(.18+Math.random()*.3),s:2.8,k:C[Math.floor(Math.random()*C.length)]})}
-  function still(){boom(W*(W<700?.58:.15),H*.4,C[0]);boom(W*.86,H*.36,C[2]);F=[];for(var i=0;i<34;i++){step(1);draw()}}
+  function launch(){var l=Math.random()<.5,s=W<700;R.push({x:W*(s?(lg?.64+Math.random()*.33:.42+Math.random()*.53):l?.02+Math.random()*.08:.89+Math.random()*.09),y:H-20,w:(Math.random()-.5)*.3,e:H*(.18+Math.random()*.3),s:2.8,k:C[Math.floor(Math.random()*C.length)]})}
+  function still(){boom(W*(W<700?.58:.07),H*.4,C[0]);boom(W*(W<700?.86:.93),H*.36,C[2]);F=[];for(var i=0;i<34;i++){step(1);draw()}}
   function loop(now){
     var t=Math.max(.2,Math.min((now-last)/16.7,3));last=now;
-    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,'+(1-Math.pow(lg?.7:.92,t))+')';x.fillRect(0,0,W,H);
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,'+(1-Math.pow(lg?.86:.92,t))+')';x.fillRect(0,0,W,H);
     x.globalCompositeOperation='source-over';
-    if(!lg&&lt<230&&P.length<190&&now>next){launch();next=now+(Math.random()<.25?220:800+Math.random()*600)}
+    if(P.length<260&&now>next){launch();next=now+(Math.random()<.3?220:600+Math.random()*450)}
     step(t);draw();logoDraw(t);raf=requestAnimationFrame(loop);
   }
   function sync(){
