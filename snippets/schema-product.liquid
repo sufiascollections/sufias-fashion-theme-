@@ -39,7 +39,7 @@
         {%- if on == 'color' or on == 'colour' %}"color": {{ v.options[forloop.index0] | json }},{% endif -%}
         {%- if on == 'size' %}"size": {{ v.options[forloop.index0] | json }},{% endif -%}
       {%- endfor %}
-      "image": {{ v.featured_media.preview_image | default: product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless localization.market.handle == 'international-sufias' %},
+      "image": {{ v.featured_media.preview_image | default: product.featured_media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless routes.root_url contains 'en-global' %},
       "offers": {
         "@type": "Offer",
         "url": {{ shop.url | append: v.url | json }},

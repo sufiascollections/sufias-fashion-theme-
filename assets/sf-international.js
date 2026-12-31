@@ -373,7 +373,7 @@ async function rates(){
 function use(r){
  settled=true;rate=0;
  /* If Shopify itself already prices this page for another market, adding the markup here would count it twice. */
- if(r&&region.currency==='PKR'&&(region.country==='PK'||region.root)){
+ if(r&&region.currency==='PKR'){
   /* A currency worth less than one rupee per unit is shown in US dollars. */
   const own=r.rates[codes[code]];ccy=own>0&&own<=1?codes[code]:'USD';
   const v=r.rates[ccy];

@@ -63,7 +63,7 @@
   endcase
 
   assign sf_intl = false
-  if localization.market.handle == 'international-sufias'
+  if routes.root_url contains 'en-global'
     assign sf_intl = true
     capture sf_seo
       render 'sf-intl-seo'
