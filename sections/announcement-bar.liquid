@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'announce'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 {%- if section.settings.text != blank -%}
 <div class="announcement" role="region" aria-label="{{ 'general.announcement' | t }}">
   <div class="container announcement__inner">
@@ -8,6 +18,7 @@
     {%- if section.settings.secondary != blank -%}<p class="announcement__secondary">{{ section.settings.secondary }}</p>{%- endif -%}
   </div>
 </div>
+{%- endif -%}
 {%- endif -%}
 {% schema %}
 {

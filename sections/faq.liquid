@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-faq', part: 'faq'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 <section class="section faq">
   <div class="container container--narrow">
     <div class="section__head"><h2>{{ section.settings.heading }}</h2></div>
@@ -21,6 +31,7 @@
   ]
 }
 </script>
+{%- endif -%}
 {%- endif -%}
 {% schema %}
 {

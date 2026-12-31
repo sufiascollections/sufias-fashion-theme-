@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'tiers'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 <section class="section tier-pricing">
   <div class="container">
     <div class="section__head">
@@ -41,6 +51,7 @@
     {%- if section.settings.btn_label != blank -%}<p class="center"><a class="btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a></p>{%- endif -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Wholesale price tiers",

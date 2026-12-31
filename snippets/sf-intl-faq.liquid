@@ -1,0 +1,53 @@
+{%- comment -%} Questions and answers for the international address only (sufias.com/en-global). Items split by ||, question and answer by ::. {%- endcomment -%}
+{%- capture q_min -%}What is the minimum order outside Pakistan?::18 pieces per order. You can mix any designs, fabrics and colours to reach 18. Suits and abayas count together.{%- endcapture -%}
+{%- capture q_where -%}Which countries do you deliver to?::We deliver from Lahore, Pakistan to all countries except India.{%- endcapture -%}
+{%- capture q_cost -%}How much is international delivery?::Delivery is charged by the weight of your order, and 18 pieces weigh about 13 kg. Choose Economy, Standard or Express in the cart. You see the exact charge in your currency before you send the order.{%- endcapture -%}
+{%- capture q_time -%}How long does international delivery take?::Delivery takes 20 to 25 days. If the suits are for Eid, a wedding or a season launch, order early.{%- endcapture -%}
+{%- capture q_pay -%}How do I pay from abroad?::Pay 40% in advance or choose cash on delivery. After you send your order, we contact you to confirm it and explain how to pay.{%- endcapture -%}
+{%- capture q_cur -%}Which currency are the prices in?::Prices are shown in the currency of your country. In countries where the currency is weaker than the Pakistani rupee, prices are in US dollars. Prices are fixed as listed.{%- endcapture -%}
+{%- capture q_how -%}How do I place an order?::Open a design, choose your colours and quantities, and add them to the cart. When you have 18 pieces or more, choose your delivery option, fill in your address and send the order on the website.{%- endcapture -%}
+{%- capture q_sample -%}Can I see samples before a full order?::Yes. Sample orders start from 12 suits. A single sample piece is possible at double the charges. Message us on WhatsApp to arrange it: +92 301 4509210.{%- endcapture -%}
+{%- capture q_ret -%}Can I return or exchange suits?::We do not take returns on international orders. Exchange is available. Message us on WhatsApp with your order details and photos of the suit.{%- endcapture -%}
+{%- capture q_size -%}Which sizes do you have?::Sizes are S, M and L. Some suits and most abayas are free size. The size is shown on each design page.{%- endcapture -%}
+{%- capture q_label -%}Which label is on the suits?::All suits come with the Sufias label. We are not taking orders for other brand labels at the moment.{%- endcapture -%}
+{%- capture q_maker -%}Are you a manufacturer?::Yes. Sufias has made ladies wear in Lahore since 2009. We embroider and stitch in our own workshop in Kot Lakhpat, on a 24-head embroidery machine.{%- endcapture -%}
+{%- capture q_fab -%}Which embroidered fabrics can I order?::Winter cotton, sheesha silk, chiffon and lawn, as 3 piece sets with a shirt, trouser and dupatta. You can mix all of them in one order.{%- endcapture -%}
+{%- capture raw -%}
+{%- if request.page_type == 'index' -%}
+{{ q_min }}||{{ q_where }}||{{ q_cost }}||{{ q_time }}||{{ q_pay }}||{{ q_maker }}
+{%- elsif page.handle == 'faq' -%}
+{{ q_min }}||{{ q_where }}||{{ q_how }}||{{ q_cost }}||{{ q_time }}||{{ q_pay }}||{{ q_cur }}||{{ q_sample }}||{{ q_ret }}||{{ q_size }}||{{ q_label }}||{{ q_maker }}
+{%- elsif page.handle == 'wholesale' -%}
+{{ q_min }}||{{ q_cost }}||{{ q_pay }}||{{ q_sample }}||{{ q_ret }}
+{%- elsif page.handle == 'wholesale-embroidered-suits-pakistan' -%}
+{{ q_maker }}||{{ q_fab }}||{{ q_min }}||{{ q_time }}
+{%- endif -%}
+{%- endcapture -%}
+{%- assign raw = raw | strip -%}
+{%- if raw != blank -%}
+{%- assign items = raw | split: '||' -%}
+<section class="section faq">
+  <div class="container container--narrow">
+    <div class="section__head"><h2>International order questions</h2></div>
+    {%- for item in items -%}
+      {%- assign qa = item | split: '::' -%}
+      <details class="faq__item"{% if forloop.first %} open{% endif %}>
+        <summary>{{ qa[0] | strip }} {% render 'icon', name: 'chevron' %}</summary>
+        <div class="rte"><p>{{ qa[1] | strip }}</p></div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in items -%}
+    {%- assign qa = item | split: '::' -%}
+    { "@type": "Question", "name": {{ qa[0] | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | strip | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

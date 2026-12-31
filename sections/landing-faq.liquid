@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-faq', part: 'faq'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 {%- capture raw -%}{% render 'landing-faq', page: page %}{%- endcapture -%}
 {%- assign items = raw | strip | split: '||' -%}
 {%- if items.size > 0 -%}
@@ -25,6 +35,7 @@
   ]
 }
 </script>
+{%- endif -%}
 {%- endif -%}
 {% schema %}
 {

@@ -1,3 +1,4 @@
+{%- assign eg = false -%}{%- if routes.root_url contains 'en-global' -%}{%- assign eg = true -%}{%- endif -%}
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
@@ -18,7 +19,7 @@
       <div class="footer__col" {{ block.shopify_attributes }}>
         <p class="footer__heading">{{ block.settings.heading | default: block.settings.menu.title }}</p>
         <ul>
-          {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- for link in block.settings.menu.links -%}{%- if eg -%}{%- if link.url contains 'lahore' or link.url contains 'karachi' or link.url contains 'rawalpindi' or link.url contains '3-piece-wholesale-suits-pakistan' -%}{%- continue -%}{%- endif -%}{%- endif -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
         </ul>
       </div>
     {%- endfor -%}

@@ -1,3 +1,4 @@
+{%- assign eg = false -%}{%- if routes.root_url contains 'en-global' -%}{%- assign eg = true -%}{%- endif -%}
 {% render 'breadcrumbs' %}
 <article class="section container container--narrow article">
   <header>
@@ -8,7 +9,7 @@
     <div class="article__image">{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 800px, 100vw', alt: article.image.alt | default: article.title }}</div>
   {%- endif -%}
   <div class="rte">{% render 'order-rule', text: article.content %}</div>
-  {%- if section.settings.cta_heading != blank -%}
+  {%- if eg -%}{% render 'sf-intl-text', part: 'article' %}{%- elsif section.settings.cta_heading != blank -%}
   <aside class="article__cta">
     <p class="h4">{{ section.settings.cta_heading }}</p>
     <p>{{ section.settings.cta_text }}</p>

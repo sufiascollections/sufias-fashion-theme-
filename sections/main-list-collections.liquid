@@ -1,6 +1,7 @@
+{%- assign eg = false -%}{%- if routes.root_url contains 'en-global' -%}{%- assign eg = true -%}{%- endif -%}
 {% render 'breadcrumbs' %}
 <section class="section container">
-  <h1>{{ 'collection.all_title' | t }}</h1>
+  <h1>{% if eg %}Pakistani Clothing Wholesale by Fabric{% else %}{{ 'collection.all_title' | t }}{% endif %}</h1>
   <div class="grid grid--cats">
     {%- for c in collections -%}
       {%- if c.handle != 'frontpage' and c.handle != 'party-wear' and c.products_count > 0 -%}

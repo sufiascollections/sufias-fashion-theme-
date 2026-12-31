@@ -1,0 +1,131 @@
+{%- comment -%}
+  Section text for the international address only (sufias.com/en-global). An empty result means: keep the section's own text.
+  Nothing here is used on the Pakistan address.
+{%- endcomment -%}
+{%- assign g = routes.root_url -%}
+{%- assign main_pages = 'faq,wholesale,wholesale-embroidered-suits-pakistan' | split: ',' -%}
+{%- assign on = false -%}
+{%- if request.page_type == 'index' or main_pages contains page.handle -%}{%- assign on = true -%}{%- endif -%}
+{%- case part -%}
+{%- when 'announce' -%}
+<div class="announcement" role="region" aria-label="{{ 'general.announcement' | t }}">
+  <div class="container announcement__inner">
+    <div class="announcement__slides announcement__slides--auto"><p>International orders from 18 pieces, any mix of designs and colours. Economy, Standard or Express delivery.</p><p>Prices are fixed as listed and shown in your currency.</p></div>
+    <p class="announcement__secondary">WhatsApp {{ settings.phone }}</p>
+  </div>
+</div>
+{%- when 'tiers' -%}
+<span hidden></span>
+{%- when 'trust' -%}
+<section class="trust">
+  <div class="container trust__grid">
+    <div class="trust__item">{% render 'icon', name: 'factory' %}<div><p class="trust__title">Made in our own workshop</p><p class="trust__text">24-head embroidery machine in Lahore</p></div></div>
+    <div class="trust__item">{% render 'icon', name: 'tag' %}<div><p class="trust__title">Wholesale prices</p><p class="trust__text">Shown in your currency</p></div></div>
+    <div class="trust__item">{% render 'icon', name: 'truck' %}<div><p class="trust__title">International delivery</p><p class="trust__text">Economy, Standard or Express</p></div></div>
+    <div class="trust__item">{% render 'icon', name: 'return' %}<div><p class="trust__title">Exchange available</p><p class="trust__text">Message us on WhatsApp</p></div></div>
+  </div>
+</section>
+{%- when 'how' -%}
+{%- if on -%}
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section__head"><h2>How to order from outside Pakistan</h2></div>
+    <ol class="steps">
+      <li class="step"><span class="step__num">1</span><h3 class="step__title">Pick designs and colours</h3><div class="step__text"><p>Open any design, set the colours and quantities, and add them to your cart.</p></div></li>
+      <li class="step"><span class="step__num">2</span><h3 class="step__title">Reach 18 pieces</h3><div class="step__text"><p>18 pieces is the minimum for international orders. Mix suits, abayas, fabrics and colours as you like.</p></div></li>
+      <li class="step"><span class="step__num">3</span><h3 class="step__title">Choose your delivery</h3><div class="step__text"><p>Compare Economy, Standard and Express in the cart. The charge goes by weight and shows in your currency before you send the order.</p></div></li>
+      <li class="step"><span class="step__num">4</span><h3 class="step__title">Confirm and receive</h3><div class="step__text"><p>We contact you to confirm the order and payment: 40% in advance or cash on delivery. Delivery takes 20 to 25 days.</p></div></li>
+    </ol>
+  </div>
+</section>
+{%- endif -%}
+{%- when 'photo' -%}
+{%- if request.page_type == 'index' -%}
+<section class="section">
+  <div class="container iwt">
+    <div class="iwt__media"><img src="{{ 'private-label-machine-1500.webp' | asset_url }}" srcset="{{ 'private-label-machine-800.webp' | asset_url }} 800w, {{ 'private-label-machine-1500.webp' | asset_url }} 1500w" sizes="(min-width: 750px) 50vw, 100vw" width="1500" height="1000" loading="lazy" alt="Multi-head computerised embroidery machine for Pakistani suits"></div>
+    <div class="iwt__body">
+      <p class="eyebrow">From the maker</p>
+      <h2>Embroidered in our own Lahore workshop</h2>
+      <div class="rte"><p>Our 24-head machine stitches the same design on 24 pieces at one time, so the thread colours and the placing of the motif stay the same. The suits are cut, stitched and pressed in the same place, and carry the Sufias label.</p></div>
+      <a class="btn" href="{{ g }}/pages/wholesale-embroidered-suits-pakistan">See embroidered suits</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{%- when 'cta' -%}
+{%- if on -%}
+<section class="section cta-banner">
+  <div class="container cta-banner__inner">
+    <div>
+      <h2>Ordering Pakistani suits from abroad?</h2>
+      <div class="cta-banner__text"><p>Start with 18 pieces in any mix of designs and colours. Not sure what to choose? Ask us on WhatsApp.</p></div>
+    </div>
+    <div class="cta-banner__actions">
+      <a class="btn btn--light" href="{{ g }}/collections/all">Shop all designs</a>
+      {%- if settings.whatsapp != blank -%}<a class="btn btn--wa" href="https://wa.me/{{ settings.whatsapp }}?text={{ 'Hello Sufias, I want to order from outside Pakistan. My country is: ' | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'whatsapp.chat' | t }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{%- when 'rich' -%}
+{%- if request.page_type == 'index' -%}
+<section class="section">
+  <div class="container container--narrow rte">
+    <h2>Pakistani suits manufacturer and wholesaler in Lahore</h2>
+    <p>Sufias designs, embroiders and stitches <a href="{{ g }}/collections/3-piece">Pakistani 3 piece suits</a> and <a href="{{ g }}/collections/abaya-collections">abayas</a> in Kot Lakhpat, Lahore, and has made ladies wear since 2009. Boutiques, online shops and families ordering together can buy straight from our workshop, from 18 pieces, with delivery to all countries except India.</p>
+    <p>Choose <a href="{{ g }}/collections/winter-collection">winter cotton</a>, <a href="{{ g }}/collections/lawn-3-piece">lawn</a>, <a href="{{ g }}/collections/shafoon">chiffon</a> or <a href="{{ g }}/collections/silk-collection">sheesha silk</a>, and mix them in one order.</p>
+  </div>
+</section>
+{%- endif -%}
+{%- when 'head' -%}
+{%- case page.handle -%}
+{%- when 'faq' -%}
+<h1>International Orders: Questions and Answers</h1><div class="rte"><p>Minimum order, delivery, payment and exchange for customers outside Pakistan. Still have a question? WhatsApp us on <a href="https://wa.me/{{ settings.whatsapp }}">{{ settings.phone }}</a>.</p></div>
+{%- when 'wholesale' -%}
+<p class="eyebrow">International wholesale</p><h1>Buy Pakistani Suits Wholesale from Abroad</h1><div class="rte"><p>Embroidered Pakistani suits and abayas straight from the maker in Lahore. The international minimum is 18 pieces, in any mix of designs and colours, and prices show in your currency.</p></div><p><a class="btn" href="{{ g }}/collections/all">Start an order</a></p>
+{%- when 'wholesale-embroidered-suits-pakistan' -%}
+<h1>Pakistani Embroidered Suits Wholesale</h1><div class="rte"><p>Winter cotton, chikankari, silk and chiffon 3 piece suits, embroidered in our own Lahore workshop. International orders start from 18 pieces, with Economy, Standard or Express delivery.</p></div><p><a class="btn" href="{{ g }}/collections/all">Shop embroidered suits</a></p>
+{%- endcase -%}
+{%- when 'copy' -%}
+{%- if page.handle == 'wholesale-embroidered-suits-pakistan' -%}
+<h2>Embroidery made on our own machine</h2>
+<p>We run a 24-head embroidery machine in our Lahore workshop. The same design is stitched on 24 pieces at one time, which keeps the thread colours and the placing of the motif the same. The suits are then cut, stitched and pressed in the same place.</p>
+<h2>Types of Pakistani embroidered suits</h2>
+<ul>
+<li><strong>Winter cotton with thread embroidery.</strong> Floral motifs on the neckline, sleeves and hem. See the <a href="{{ g }}/collections/winter-collection">winter suits</a>.</li>
+<li><strong>Chikankari style.</strong> Soft, light thread work on winter cotton, popular in pink, mauve and white tones.</li>
+<li><strong>Sheesha silk with silver or gold thread.</strong> Shiny fabric with worked sleeves, borders and dupatta. See the <a href="{{ g }}/collections/silk-collection">silk suits</a>.</li>
+<li><strong>Chiffon and organza.</strong> Light, flowing <a href="{{ g }}/collections/shafoon">chiffon suits</a> for weddings and formal events.</li>
+</ul>
+<h2>How to check embroidery quality</h2>
+<p>Use this short list when you compare suppliers, including us:</p>
+<ul>
+<li>Look at the back of the cloth. Loose thread should be trimmed and the backing should be neat.</li>
+<li>Pull the fabric gently near the motif. It should lie flat and not pucker.</li>
+<li>Compare two pieces of the same design. The motif should sit in the same place on both.</li>
+<li>Check in daylight that the shirt, trouser and dupatta match in colour.</li>
+</ul>
+<h2>Ordering from outside Pakistan</h2>
+<p>Mix any designs and colours to reach 18 pieces. You see the delivery charge in the cart before you send the order. Read <a href="{{ g }}/pages/wholesale">how international ordering works</a>.</p>
+{%- endif -%}
+{%- when 'page' -%}
+{%- if page.handle == 'about-us' -%}
+<h1>About Sufias</h1><div class="rte">
+<p>Sufias is a women's clothing brand from Lahore, Pakistan. We started in 2009. We make embroidered 3 piece suits and abayas in our own workshop in Kot Lakhpat, and sell them wholesale in Pakistan and abroad.</p>
+<h2>How we work with international customers</h2>
+<p>You see every design with its price in your currency, pick the colours you want, and order on the website from 18 pieces. Delivery is charged by weight, with Economy, Standard and Express options, to all countries except India. No account is needed.</p>
+<h2>Made in our own workshop</h2>
+<p>From embroidery to the final press, our suits are made in Lahore. Every suit carries the Sufias label.</p>
+<h2>Visit or contact us</h2>
+<p>Sufias Fashion, {{ settings.street }}, {{ settings.city }}, Pakistan.</p>
+<p>WhatsApp: <a href="https://wa.me/{{ settings.whatsapp }}">{{ settings.phone }}</a> · Email: <a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+<p><a href="{{ g }}/collections/all">Browse all designs</a> · <a href="{{ g }}/pages/wholesale">How to order</a> · <a href="{{ g }}/pages/faq">Questions and answers</a></p></div>
+{%- endif -%}
+{%- when 'article' -%}
+<aside class="article__cta">
+    <p class="h4">Order Pakistani suits from abroad</p>
+    <p>International orders start from 18 pieces, in any mix of designs and colours. Choose Economy, Standard or Express delivery in the cart.</p>
+    <a class="btn" href="{{ g }}/collections/all">Shop all designs</a>
+  </aside>
+{%- endcase -%}

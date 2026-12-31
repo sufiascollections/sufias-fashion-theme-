@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'cta'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 <section class="section cta-banner">
   <div class="container cta-banner__inner">
     <div>
@@ -10,6 +20,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Call to action banner",

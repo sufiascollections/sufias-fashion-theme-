@@ -1,3 +1,4 @@
+{%- assign eg = false -%}{%- if routes.root_url contains 'en-global' -%}{%- assign eg = true -%}{%- endif -%}
 {%- comment -%} Live wholesale price list by fabric. Prices are read from in-stock products, so they never go out of date. {%- endcomment -%}
 {%- assign handles = 'winter-collection,silk-collection,shafoon,lawn-3-piece,abaya-collections' | split: ',' -%}
 {%- assign names = 'Winter cotton 3 piece suits,Silk and sheesha silk 3 piece suits,Chiffon (shafoon) 3 piece suits,Lawn 3 piece suits,Abayas' | split: ',' -%}
@@ -15,7 +16,7 @@
   <div class="container container--narrow rte">
     <h2>{{ section.settings.heading }}</h2>
     <table>
-      <thead><tr><th scope="col">Fabric</th><th scope="col">Price per piece at 12 pieces</th><th scope="col">Price at 40 pieces</th></tr></thead>
+      <thead><tr><th scope="col">Fabric</th>{% if eg %}<th scope="col">Wholesale price per piece</th>{% else %}<th scope="col">Price per piece at 12 pieces</th><th scope="col">Price at 40 pieces</th>{% endif %}</tr></thead>
       <tbody>
         {%- for h in handles -%}
           {%- assign live = collections[h].products | where: 'available' | sort: 'price' -%}
@@ -50,13 +51,13 @@
             <tr>
               <td><a href="{{ collections[h].url }}">{{ names[forloop.index0] }}</a></td>
               <td><span data-own-price="{{ own_low }}{% if own_high != own_low %} to {{ own_high }}{% endif %}">{{ low | money_without_trailing_zeros }}{% if high > low %} to {{ high | money_without_trailing_zeros }}{% endif %}</span></td>
-              <td>from {{ best | money_without_trailing_zeros }}</td>
+              {% unless eg %}<td>from {{ best | money_without_trailing_zeros }}</td>{% endunless %}
             </tr>
           {%- endif -%}
         {%- endfor -%}
       </tbody>
     </table>
-    <p class="small text-muted">{{ section.settings.note }}</p>
+    <p class="small text-muted">{% if eg %}Live prices of designs in stock today. International orders start from 18 pieces.{% else %}{{ section.settings.note }}{% endif %}</p>
   </div>
 </section>
 {% schema %}

@@ -30,7 +30,16 @@
       assign crumbs_names = crumbs_names | append: '|||' | append: blog.title
       assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
     when 'page'
-      assign crumbs_names = crumbs_names | append: '|||' | append: page.title
+      assign pt = page.title
+      if routes.root_url contains 'en-global'
+        case page.handle
+          when 'wholesale'
+            assign pt = 'International wholesale'
+          when 'wholesale-embroidered-suits-pakistan'
+            assign pt = 'Embroidered suits wholesale'
+        endcase
+      endif
+      assign crumbs_names = crumbs_names | append: '|||' | append: pt
       assign crumbs_urls = crumbs_urls | append: '|||' | append: canonical_url
     else
       assign crumbs_names = crumbs_names | append: '|||' | append: page_title

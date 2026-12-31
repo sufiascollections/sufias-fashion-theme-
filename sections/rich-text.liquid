@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'rich'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 <section class="section">
   <div class="container container--narrow rte{% if section.settings.center %} center{% endif %}">
     {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
@@ -5,6 +15,7 @@
     {%- if section.settings.btn_label != blank -%}<p><a class="btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a></p>{%- endif -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Rich text",

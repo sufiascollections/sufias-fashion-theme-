@@ -1,3 +1,13 @@
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'trust'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
 <section class="trust">
   <div class="container trust__grid">
     {%- for block in section.blocks -%}
@@ -9,6 +19,7 @@
   </div>
   {%- if settings.maps_url != blank -%}<p class="container trust__reviews"><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ 'general.google_reviews' | t }} &rarr;</a></p>{%- endif -%}
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Trust bar",

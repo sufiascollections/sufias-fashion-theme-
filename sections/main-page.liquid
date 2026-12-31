@@ -1,7 +1,18 @@
 {%- if section.settings.breadcrumbs -%}{% render 'breadcrumbs' %}{%- endif -%}
 <section class="section container container--narrow page">
+{%- liquid
+  assign intl = ''
+  if routes.root_url contains 'en-global'
+    capture intl
+      render 'sf-intl-text', part: 'page'
+    endcapture
+    assign intl = intl | strip
+  endif
+-%}
+{%- if intl != blank -%}{{ intl }}{%- else -%}
   {%- unless page.content contains "<h1" -%}<h1>{{ page.title }}</h1>{%- endunless -%}
   <div class="rte">{{ page.content }}</div>
+{%- endif -%}
 </section>
 {% schema %}
 {

@@ -1,3 +1,4 @@
+{%- assign eg = false -%}{%- if routes.root_url contains 'en-global' -%}{%- assign eg = true -%}{%- endif -%}
 {%- comment -%} Sitewide Organization / ClothingStore / WebSite JSON-LD {%- endcomment -%}
 {%- liquid
   assign same_as = settings.same_as | newline_to_br | strip_newlines | split: '<br />'
@@ -18,14 +19,14 @@
       {%- endif %}
       {%- if settings.founding_year != blank %}"foundingDate": {{ settings.founding_year | json }},{% endif %}
       "alternateName": ["Sufias", "Sufias Fashion Lahore"],
-      "description": "Sufias Fashion is a manufacturer and wholesaler of embroidered 3 piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops and wholesalers across Pakistan order online with a 12 piece minimum, or 1 sample piece.",
+      {% if eg %}"description": "Sufias is a manufacturer and wholesaler of embroidered Pakistani 3 piece suits and abayas in Kot Lakhpat, Lahore. International orders start from 18 pieces.",{% else %}"description": "Sufias Fashion is a manufacturer and wholesaler of embroidered 3 piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops and wholesalers across Pakistan order online with a 12 piece minimum, or 1 sample piece.",{% endif %}
       "knowsAbout": ["Wholesale ladies suits", "3 piece suits wholesale", "Lawn suits wholesale", "Winter cotton suits", "Sheesha silk suits", "Machine embroidery"],
       "telephone": {{ settings.phone | json }},
       "email": {{ settings.email | json }},
       "priceRange": "Rs 2,500 - Rs 6,000",
       "currenciesAccepted": "PKR",
       "paymentAccepted": "Bank transfer, Cash on delivery",
-      "areaServed": [{ "@type": "Country", "name": "Pakistan" }],
+      {% unless eg %}"areaServed": [{ "@type": "Country", "name": "Pakistan" }],{% endunless %}
       "address": {
         "@type": "PostalAddress",
         "streetAddress": {{ settings.street | json }},
@@ -44,7 +45,7 @@
         "@type": "ContactPoint",
         "telephone": {{ settings.phone | json }},
         "contactType": "sales",
-        "areaServed": "PK",
+        {% unless eg %}"areaServed": "PK",{% endunless %}
         "availableLanguage": ["en", "ur"]
       }]
       {%- assign has_same = false -%}
@@ -59,7 +60,7 @@
       "url": {{ shop.url | json }},
       "name": {{ shop.name | strip | json }},
       "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
-      "inLanguage": "en-PK",
+      "inLanguage": "{% if eg %}en{% else %}en-PK{% endif %}",
       "potentialAction": {
         "@type": "SearchAction",
         "target": { "@type": "EntryPoint", "urlTemplate": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}" },
