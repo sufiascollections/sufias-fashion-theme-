@@ -351,7 +351,7 @@
         "type": "text",
         "id": "shipping_note",
         "label": "Shipping note",
-        "default": "Cash on delivery for 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Free delivery in Lahore. Other cities by PostEx, charged by weight at checkout."
+        "default": "Cash on delivery for 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Free delivery in Lahore. Rs 400 delivery to any other city by PostEx, for any order size."
       },
       {
         "type": "text",

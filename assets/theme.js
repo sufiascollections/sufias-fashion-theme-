@@ -509,8 +509,10 @@
   const sticky = document.querySelector('[data-sticky-buy]');
   const modes = document.querySelector('[data-tabs]');
   if (sticky && modes && 'IntersectionObserver' in window) {
-    const so = new IntersectionObserver(([en]) => { sticky.hidden = en.isIntersecting || en.boundingClientRect.top > 0; });
+    const so = new IntersectionObserver(([en]) => { sticky.hidden = en.isIntersecting; });
     so.observe(modes);
+    /* Packages are hidden abroad: there the button goes to the order box */
+    if (packs && packs.offsetParent) sticky.querySelector('[data-sticky-go]').href = '#packs';
   }
 
   /* Phones: hide the AI chat bubble (Microsoft Clarity) from the order box downwards.

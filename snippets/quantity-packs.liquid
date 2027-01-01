@@ -14,7 +14,7 @@
   endif
 -%}
 {%- if product.available and pkg != blank and product != pkg and product != settings.custom_fee_product -%}
-<div class="packs" data-packs>
+<div class="packs" id="packs" data-packs>
   <h2 class="packs__title">{{ 'packs.title' | t }}</h2>
   <div class="packs__list" role="group" aria-label="{{ 'packs.title' | t }}">
     {%- for v in pkg.variants -%}
@@ -69,6 +69,7 @@
     <button type="button" class="btn btn--block" data-pack-add hidden>{{ 'wholesale.add_to_order' | t }}</button>
     <a class="btn btn--wa btn--block" data-pack-wa href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" hidden>{% render 'icon', name: 'whatsapp' %} {{ 'packs.wa' | t }}</a>
   </div>
+  <p class="packs__promise">{% render 'icon', name: 'truck' %}<span>{% if priced and settings.small_packs %}{{ 'packs.promise' | t }}{% else %}{{ 'packs.promise_12' | t }}{% endif %}</span></p>
   <p class="packs__foot">{% if priced %}{{ 'packs.per_suit' | t }}{% else %}{{ 'packs.per_suit_cart' | t }}{% endif %}</p>
 </div>
 {%- endif -%}

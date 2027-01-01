@@ -486,3 +486,22 @@ details[open]>summary svg{transform:rotate(180deg)}
 /* Keep the WhatsApp button clear of the AI chat button on phones */
 @media (max-width:749px){#carthike-chat-button-container{bottom:96px!important}}
 .trust__reviews{margin:1rem auto 0;text-align:center;font-size:.95rem;font-weight:600}
+
+/* Phones: photo, price, packages and the order bar on the first screen of a product page */
+.packs__promise{display:flex;gap:.5rem;align-items:center;margin:.6rem 0 0;font-size:.85rem;font-weight:600}
+.packs__promise svg{flex:0 0 20px;width:20px;height:20px;color:var(--gold)}
+#packs{scroll-margin-top:90px}
+.sticky-buy .btn{white-space:nowrap}
+@media (max-width:749px){
+.section-main-product .breadcrumbs ol{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding-top:.5rem}
+.section-main-product .breadcrumbs li:last-child{overflow:hidden;text-overflow:ellipsis}
+.product{gap:.75rem;padding-top:.5rem}
+.product .gallery__main img{height:min(38svh,315px);object-fit:contain}
+.product .gallery__thumbs{display:none}
+.product .eyebrow{margin:0 0 .2rem}
+.product .product__title{font-size:1.2rem;margin:0 0 .3rem}
+.product .packs{margin:.5rem 0}
+.product .packs__title{margin-bottom:.4rem}
+.product .product__perpiece{margin-top:0}
+.product .pack{min-height:66px;padding:.35rem .2rem}
+}
