@@ -274,18 +274,46 @@ function cartPage(){
  const rates3=CLOSED?[]:[...all('[data-sf-rates]')].map((el,i)=>chooser(el,i,()=>facts()));
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
+ /* Buyer coupon: one fixed US dollar price for every piece, whatever the design. Delivery is added as usual. Only the code's SHA-256 is kept here. */
+ const COUPONS=[{hash:'e953157fddcef0dd1454d0b5e322e261287018f52a0f41d306f058570d3132eb',usd:16,country:'US',until:'2027-02-01T00:00:00+05:00'}],COUPON='sf.coupon.1';
+ const offers=COUPONS.filter(c=>c.country===code&&Date.now()<Date.parse(c.until));
+ let coupon=null;
+ const unit=x=>coupon?{pkr:0,kg:coupon.usd/PROFIT}:x.cents;
+ async function findCoupon(text){
+  const typed=String(text||'').trim().toUpperCase();if(!typed||!offers.length)return null;
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(typed)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const hit=offers.find(c=>c.hash===hash);return hit?{...hit,code:typed}:null
+ }
+ function couponBox(){
+  const host=$('[data-sf-coupon]',box);if(!host||!offers.length)return;
+  const input=$('input',host),apply=$('[data-sf-coupon-apply]',host),drop=$('[data-sf-coupon-remove]',host),note=$('[data-sf-coupon-note]',host);
+  const set=(found,text)=>{
+   coupon=found;note.textContent=text;drop.hidden=!found;
+   try{if(found)localStorage.setItem(COUPON,found.code);else localStorage.removeItem(COUPON)}catch{}
+   paintOrder()
+  };
+  const use=async()=>{
+   const found=await findCoupon(input.value).catch(()=>null);
+   set(found,found?'Coupon '+found.code+' applied: USD '+found.usd+' per suit, delivery extra.':input.value.trim()?'This coupon code is not valid.':'Enter your coupon code.')
+  };
+  apply.onclick=use;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();use()}};
+  drop.onclick=()=>{input.value='';set(null,'Coupon removed.')};
+  host.hidden=false;
+  let kept='';try{kept=localStorage.getItem(COUPON)||''}catch{}
+  if(kept){input.value=kept;use()}
+ }
  function facts(){
-  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]),ship=shipping(tier,n),grand=[...sum,...ship];
+  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[unit(x),x.qty]),ship=shipping(tier,n),grand=[...sum,...ship];
   const problem=CLOSED?NO_DELIVERY:!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order, no bargaining. Add '+(MIN-n)+' more.':'';
   all('[data-sf-count]').forEach(el=>{el.textContent=n});for(const [sel,v] of [['sum',sum],['ship',ship],['grand',grand]])all('[data-sf-'+sel+']').forEach(el=>el.replaceChildren(priceNode(v)));
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
-  mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[x.cents,x.qty]]));return li}));
+  mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[unit(x),x.qty]]));return li}));
   all('[data-sf-tier]').forEach(el=>{el.textContent=tier.title});rates3.forEach(update=>update(n));
   const via=tier.title+', '+AREA_NAMES[area]+', '+weight(n)+' kg: '+say(ship)+' (PKR '+Math.round(rate?rupees(charge(tier,n)):0).toLocaleString('en')+')';$('[data-sf-delivery]',box).value=via;
   blocked=!!problem;step();send.disabled=!!problem||checking||sending;
   $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(grand)+' (delivery included)';
-  $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+'; prices are Pakistan price x '+MARKUP;
-  $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[x.cents,1]])+' = '+say([[x.cents,x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,'Subtotal: '+say(sum),'International delivery: '+via,'Total: '+say(grand),'Payment: to be confirmed with the customer.',...(code===region.code?[]:['','Note: the internet connection was in '+named(region.code)+', but the device is set to '+name+' (VPN or travel). Please check the delivery country.'])].join('\n')
+  $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+(coupon?'; coupon '+coupon.code+': USD '+coupon.usd+' per piece':'; prices are Pakistan price x '+MARKUP);
+  $('[data-sf-body]',box).value=['INTERNATIONAL ORDER '+ref,'',...list.map((x,i)=>(i+1)+'. '+x.title+'\n   '+x.qty+' x '+say([[unit(x),1]])+' = '+say([[unit(x),x.qty]])+'\n   '+location.origin+x.url+'?variant='+x.id),'','Pieces: '+n,...(coupon?['Coupon: '+coupon.code+' (USD '+coupon.usd+' per piece, delivery extra)']:[]),'Subtotal: '+say(sum),'International delivery: '+via,'Total: '+say(grand),'Payment: to be confirmed with the customer.',...(code===region.code?[]:['','Note: the internet connection was in '+named(region.code)+', but the device is set to '+name+' (VPN or travel). Please check the delivery country.'])].join('\n')
  }
  let sending=false,blocked=false;
  /* /cart#checkout is the second page. It opens only for an order that can be placed. */
@@ -304,10 +332,10 @@ function cartPage(){
    const row=make('tr'),item=make('th','','cart__item'),info=make('div'),link=make('a',x.title),each=make('p','','text-muted'),q=make('td'),input=make('input','','qty__input'),drop=make('button','Remove','link-btn'),total=make('td');
    item.scope='row';link.href=x.url;
    if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';img.loading='lazy';item.append(img)}
-   if(gone.has(x.id))each.textContent='Sold out';else each.append(priceNode([[x.cents,1]]),' each');
+   if(gone.has(x.id))each.textContent='Sold out';else each.append(priceNode([[unit(x),1]]),' each');
    info.append(link,each);item.append(info);
    input.type='number';input.min=1;input.value=x.qty;input.setAttribute('aria-label','Quantity of '+x.title);
-   const cell=()=>total.replaceChildren(gone.has(x.id)?'':priceNode([[x.cents,x.qty]]));
+   const cell=()=>total.replaceChildren(gone.has(x.id)?'':priceNode([[unit(x),x.qty]]));
    input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}};
    input.onchange=()=>{x.qty=Math.min(9999,Math.max(1,parseInt(input.value,10)||1));input.value=x.qty;save(order().map(y=>y.id===x.id?{...y,qty:x.qty}:y));cell();facts()};
    drop.type='button';drop.onclick=()=>{save(order().filter(y=>y.id!==x.id));gone.delete(x.id);paintOrder()};
@@ -315,7 +343,7 @@ function cartPage(){
   }));
   facts()
  };
- paintOrder();
+ paintOrder();couponBox();
  /* Prices and stock may have changed since the item was added. */
  (async()=>{
   const urls=[...new Set(order().map(x=>x.url))],fresh=new Map();
@@ -333,7 +361,7 @@ function cartPage(){
  form.addEventListener('submit',e=>{
   facts();
   if(send.disabled){e.preventDefault();e.stopImmediatePropagation();return}
-  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:tier.title+' delivery: '+say(shipping(tier,pieces(good())))+'. Total: '+say([...good().map(x=>[x.cents,x.qty]),...shipping(tier,pieces(good()))])}))}catch{}
+  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[unit(x),x.qty]])),total:tier.title+' delivery: '+say(shipping(tier,pieces(good())))+'. Total: '+say([...good().map(x=>[unit(x),x.qty]),...shipping(tier,pieces(good()))])}))}catch{}
   setTimeout(()=>{sending=true;send.disabled=true;send.textContent='Sending…'});
   setTimeout(()=>{sending=false;send.textContent='Place order';facts()},15000)
  },true)

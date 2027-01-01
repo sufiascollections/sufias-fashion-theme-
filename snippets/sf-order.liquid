@@ -31,6 +31,12 @@
               <div><dt>Delivery (<span data-sf-tier></span>)</dt><dd data-sf-ship></dd></div>
               <div class="cart__grand"><dt>Total</dt><dd data-sf-grand></dd></div>
             </dl>
+            <div data-sf-coupon hidden>
+              <label>Coupon code<input type="text" form="sf-none" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" data-sf-coupon-code></label>
+              <p style="margin:.75rem 0"><button class="btn btn--block" type="button" data-sf-coupon-apply>Apply coupon</button></p>
+              <p class="small" role="status" data-sf-coupon-note></p>
+              <button class="link-btn" type="button" data-sf-coupon-remove hidden>Remove coupon</button>
+            </div>
             <p class="cart__moq" role="status" data-sf-problem></p>
             <a class="btn btn--block" href="#checkout" data-sf-next>Checkout</a>
           </aside>
