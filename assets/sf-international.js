@@ -40,8 +40,18 @@ css.textContent=`
 [data-sf-order] [hidden]{display:none!important}
 .sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a{text-decoration:underline}
 .sf-price{white-space:nowrap}
-.sf-ship{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding:1rem 1.25rem;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)}
-[data-sf-step=cart] .sf-ship{margin-top:1.5rem}.sf-ship p{margin:0}.sf-ship__note{color:var(--muted);font-size:.9rem}.sf-ship>strong{font-size:1.2rem;color:var(--accent)}
+.sf-ship{margin:0;padding:0;border:0;min-width:0}.sf-ship legend{padding:0;font-weight:600;font-size:1.15rem}
+.sf-ship__note{margin:.25rem 0 1rem;color:var(--muted);font-size:.9rem}[data-sf-step=cart] .sf-ship{margin-top:1.75rem}
+.sf-ship__grid{display:grid;gap:.75rem}.sf-ship .sf-ship__card{gap:.2rem .9rem}
+.sf-ship__card{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.9rem;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.sf-ship__card:hover{border-color:var(--accent)}.sf-ship__card input{grid-row:1/3;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.sf-ship__card:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.sf-ship__card:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sf-ship__name{font-weight:600;font-size:1.05rem}.sf-ship__hint{grid-column:2;color:var(--muted);font-size:.85rem;font-weight:400}.sf-ship__card strong{grid-column:3;grid-row:1/3;font-size:1.1rem;color:var(--accent)}
+@media (min-width:750px){.sf-ship__grid{grid-template-columns:repeat(3,1fr)}.sf-ship__card{grid-template-columns:1fr auto;align-content:start;row-gap:.2rem;padding:1.1rem 1.2rem}.sf-ship__card input{grid-column:2;grid-row:1}.sf-ship__name{grid-column:1;grid-row:1}.sf-ship__hint{grid-column:1/-1;grid-row:2}.sf-ship__card strong{grid-column:1/-1;grid-row:3;margin-top:.7rem;padding-top:.75rem;border-top:1px solid var(--border);font-size:1.3rem}}
+.sf-ship details{margin-top:.9rem;font-size:.88rem}.sf-ship summary{cursor:pointer;padding:.4rem 0;color:var(--muted)}
+.sf-ship table{width:100%;border-collapse:collapse}.sf-ship th,.sf-ship td{padding:.5rem .5rem .5rem 0;text-align:left;border-bottom:1px solid var(--border);font-weight:400}.sf-ship tr:first-child th{font-weight:600}
+@media (max-width:480px){.sf-ship table{font-size:.78rem}}
 @media (max-width:749px){.announcement__inner:has(.sf-region) p:first-child{display:none}.sf-region{text-align:center}}`;
 document.head.append(css);
 
@@ -52,7 +62,7 @@ const SKIP='script,style,noscript,template,textarea,.sf-price';
 const parts=new WeakMap();
 let rate=0,ccy='USD',format,digits=2,settled=false;
 const cents=s=>Math.round(parseFloat(s.replace(/,/g,''))*100);
-const local=c=>{const f=10**digits;return Math.round((typeof c==='object'?c.pkr:c/100*MARKUP)*rate*f+1e-7)/f};
+const local=c=>{const f=10**digits;return Math.round((typeof c==='object'?rupees(c):c/100*MARKUP)*rate*f+1e-7)/f};
 const say=list=>!settled?'…':rate?format.format(list.reduce((sum,[c,n])=>sum+local(c)*n,0)):'Price pending';
 /* Totals are the sum of the prices shown, so that they always add up. */
 function linesOf(el){
@@ -92,15 +102,44 @@ function convert(host){
 }
 const repaint=()=>document.querySelectorAll('.sf-price').forEach(el=>{const list=parts.get(el);if(list)el.textContent=say(list)});
 
-/* Delivery abroad, the same for every country: courier cost in rupees for 1 to 15 kg, then STEP for each further kg, plus the owner's PROFIT of
-   1 US dollar per kg. Part kilos count as a full kg. The 1.8 markup does not apply. */
-const COST=[12020,13581,14792,18151,19589,23603,27445,29242,32062,34882,36923,39209,43015,45808,48600],STEP=2792,PROFIT=1;
+/* Delivery abroad: the owner's rates in Pakistan rupees by weight: [first kg, each further kg], plus handling once per order. No markup on it. */
+/* On top: the owner's profit of 1 US dollar per kg. HANDLING is the courier's 150 plus the owner's 200 per order for daily rate changes. */
 let usd=0;
+const PROFIT=1,HANDLING=150+200,TIERS=[
+ {id:'economy',title:'Economy',hint:'Lowest cost, slower',NA:[1602,801],EU:[1773,858],ME:[2746,1373],AP:[2402,1201],RW:[2746,1373]},
+ {id:'standard',title:'Standard',hint:'Balanced cost and speed',NA:[2220,1110],EU:[2458,1190],ME:[3806,1903],AP:[3331,1665],RW:[3806,1903]},
+ {id:'express',title:'Express',hint:'Fastest, highest cost',NA:[3900,1950],EU:[4030,1950],ME:[6240,3120],AP:[5460,2730],RW:[6240,3120]}];
+const AREAS={NA:'US CA MX UM',EU:'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK',ME:'AE BH EG IL IQ JO KW LB OM PS QA SA TR YE',AP:'AF AU BD BN BT CC CK CN CX FJ HK ID IO JP KG KH KI KR KZ LA LK MM MN MO MV MY NC NF NP NR NU NZ PF PG PH PN SB SG TH TJ TK TL TM TO TV TW UZ VN VU WF WS'};
+const AREA_NAMES={NA:'North America',EU:'Europe',ME:'Middle East',AP:'Asia-Pacific',RW:'Rest of world'};
+const area=Object.keys(AREAS).find(k=>AREAS[k].split(' ').includes(code))||'RW';
 /* 12 pieces weigh 8.5 kg and 18 weigh 13 kg. Larger orders weigh the same per piece as 18. Rounded to 0.1 kg. */
 const weight=n=>Math.round((n>=18?n*13/18:n<=12?n*8.5/12:8.5+(n-12)*.75)*10)/10;
-const kilos=n=>{const kg=weight(n),full=Math.ceil(kg);return kg+' kg'+(full===kg?'':', charged as '+full+' kg')};
-const charge=n=>{const kg=Math.ceil(weight(n));return n>0?COST[Math.min(kg,15)-1]+Math.max(0,kg-15)*STEP+kg*PROFIT/usd:0};
-const shipping=n=>[[{pkr:charge(n)},1]];
+const rupees=c=>c.pkr+c.kg*PROFIT/usd;
+const charge=(t,n)=>n>0?{pkr:t[area][0]+Math.max(0,weight(n)-1)*t[area][1]+HANDLING,kg:weight(n)}:{pkr:0,kg:0};
+const shipping=(t,n)=>[[charge(t,n),1]];
+let tier=TIERS[0];
+try{tier=TIERS.find(t=>t.id===localStorage.getItem('sf.ship.1'))||tier}catch{}
+/* The three delivery options as cards. Returns a function that updates them for a number of pieces. */
+function chooser(host,key,changed){
+ const box=document.createElement('fieldset'),head=document.createElement('legend'),note=document.createElement('p'),grid=document.createElement('div'),more=document.createElement('details'),sum=document.createElement('summary'),table=document.createElement('table');
+ const text=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el};
+ box.className='sf-ship';head.textContent='Delivery to '+name;note.className='sf-ship__note';grid.className='sf-ship__grid';sum.textContent='How delivery is calculated';
+ const cards=TIERS.map(t=>{
+  const card=document.createElement('label'),input=document.createElement('input'),price=document.createElement('strong');
+  card.className='sf-ship__card';input.type='radio';input.name='sf-ship-'+key;input.value=t.id;input.setAttribute('form','sf-none');
+  input.onchange=()=>{tier=t;try{localStorage.setItem('sf.ship.1',t.id)}catch{}changed()};
+  card.append(input,text('span',t.title,'sf-ship__name'),text('span',t.hint,'sf-ship__hint'),price);grid.append(card);
+  return {t,input,price}
+ });
+ const row=(label,cell)=>{const tr=document.createElement('tr'),th=text('th',label);th.scope='row';tr.append(th,...TIERS.map(t=>{const td=document.createElement('td');td.append(cell(t));return td}));return tr};
+ const top=document.createElement('tr');top.append(document.createElement('td'),...TIERS.map(t=>{const th=text('th',t.title);th.scope='col';return th}));
+ table.append(top,row('First kg',t=>priceNode([[{pkr:t[area][0],kg:1},1]])),row('Each additional kg',t=>priceNode([[{pkr:t[area][1],kg:1},1]])),row('Handling per order',()=>priceNode([[{pkr:HANDLING,kg:0},1]])));
+ more.append(sum,table);box.append(head,note,grid,more);host.replaceChildren(box);
+ return n=>{
+  note.textContent=AREA_NAMES[area]+' rates for '+n+(n===1?' piece, ':' pieces, ')+weight(n)+' kg.';
+  for(const c of cards){c.input.checked=c.t===tier;c.price.replaceChildren(priceNode(shipping(c.t,n)))}
+ }
+}
 
 /* Wording: sentences about Pakistan's quantity discounts, and Rs delivery costs, do not apply abroad. */
 const DISCOUNT=/discount|\d\s?%\s*(?:off|less|lower|from|at|brings)|goes down by|lower price per|lower the price|costs? less(?: per (?:suit|piece))?:|orders of \d+, \d+ and \d+ pieces cost less|price tiers?|tier price|next level|comes off by itself|(?:send|share) (?:us )?(?:your|the|a) (?:list|order)\b[^.]*whatsapp|or send them on whatsapp/i;
@@ -154,12 +193,12 @@ function reword(){
   if(/pakistan/i.test(title?.textContent)){set(title,'International orders');set(text,CLOSED?NO_DELIVERY:'Order online from '+name)}
  }
  for(const step of document.querySelectorAll('.step__title'))if(/whatsapp/i.test(step.textContent)){
-  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. Delivery is charged by weight. We reply with how to pay.')
+  const box=step.parentElement.querySelector('p');set(step,'Checkout');if(box&&box!==step)set(box,'Send your order with your address. Choose Economy, Standard or Express delivery. We reply with how to pay.')
  }
  for(const li of document.querySelectorAll('.product__assure li'))if(/lahore|postex/i.test(li.textContent))
-  set(li.querySelector('span:last-child'),'International delivery is charged by weight. You see the exact charge in your cart before you order.');
+  set(li.querySelector('span:last-child'),'International delivery is charged by weight. Choose Economy, Standard or Express in your cart.');
  /* Pakistan's delivery terms and the old freight quote answer give way to the charge by weight. */
- const terms='Delivery outside Pakistan is charged by weight. You see the exact charge in your cart before you order.';
+ const terms='Delivery outside Pakistan is charged by weight. Choose Economy, Standard or Express, and see the exact charge in your cart before you order.';
  for(const p of document.querySelectorAll('main :is(p,li,span,div)'))if(!p.children.length){
   if(/freight quote/i.test(p.textContent))set(p,'Yes. '+terms);
   else if(/free (?:delivery )?in(?:side)? Lahore/i.test(p.textContent))set(p,p.textContent.replace(/(?:Delivery is )?free (?:delivery )?in(?:side)? Lahore[\s\S]*$/i,terms))
@@ -232,16 +271,17 @@ function cartPage(){
  const ref='SF-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
  /* The order goes to the country whose prices are shown. It cannot be changed, like the currency. */
  if(land.add)land.add(new Option(name,name,true,true));else land.value=name;
+ const rates3=CLOSED?[]:[...all('[data-sf-rates]')].map((el,i)=>chooser(el,i,()=>facts()));
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  function facts(){
-  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]),ship=shipping(n),grand=[...sum,...ship];
+  const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[x.cents,x.qty]),ship=shipping(tier,n),grand=[...sum,...ship];
   const problem=CLOSED?NO_DELIVERY:!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order, no bargaining. Add '+(MIN-n)+' more.':'';
   all('[data-sf-count]').forEach(el=>{el.textContent=n});for(const [sel,v] of [['sum',sum],['ship',ship],['grand',grand]])all('[data-sf-'+sel+']').forEach(el=>el.replaceChildren(priceNode(v)));
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
   mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[x.cents,x.qty]]));return li}));
-  if(!CLOSED)all('[data-sf-rates]').forEach(el=>{const card=make('div','','sf-ship'),info=make('div'),price=make('strong');info.append(make('p','Standard delivery to '+name),make('p',n+(n===1?' piece, ':' pieces, ')+kilos(n),'sf-ship__note'));price.append(priceNode(ship));card.append(info,price);el.replaceChildren(card)});
-  const via='Standard, '+kilos(n)+': '+say(ship)+' (PKR '+Math.round(charge(n)).toLocaleString('en')+')';$('[data-sf-delivery]',box).value=via;
+  all('[data-sf-tier]').forEach(el=>{el.textContent=tier.title});rates3.forEach(update=>update(n));
+  const via=tier.title+', '+AREA_NAMES[area]+', '+weight(n)+' kg: '+say(ship)+' (PKR '+Math.round(rate?rupees(charge(tier,n)):0).toLocaleString('en')+')';$('[data-sf-delivery]',box).value=via;
   blocked=!!problem;step();send.disabled=!!problem||checking||sending;
   $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(grand)+' (delivery included)';
   $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+'; prices are Pakistan price x '+MARKUP;
@@ -293,7 +333,7 @@ function cartPage(){
  form.addEventListener('submit',e=>{
   facts();
   if(send.disabled){e.preventDefault();e.stopImmediatePropagation();return}
-  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:'Delivery: '+say(shipping(pieces(good())))+'. Total: '+say([...good().map(x=>[x.cents,x.qty]),...shipping(pieces(good()))])}))}catch{}
+  try{sessionStorage.setItem('sf.sent',JSON.stringify({ref,email:$('[type=email]',form).value,lines:good().map(x=>x.qty+' × '+x.title+': '+say([[x.cents,x.qty]])),total:tier.title+' delivery: '+say(shipping(tier,pieces(good())))+'. Total: '+say([...good().map(x=>[x.cents,x.qty]),...shipping(tier,pieces(good()))])}))}catch{}
   setTimeout(()=>{sending=true;send.disabled=true;send.textContent='Sending…'});
   setTimeout(()=>{sending=false;send.textContent='Place order';facts()},15000)
  },true)
@@ -320,7 +360,7 @@ function bar(){
  b.className='sf-region';line=document.createElement('span');
  b.append(line);host.replaceChildren(a,b);label()
 }
-const label=()=>{if(line)line.textContent=name+': '+(!settled?'loading prices.':rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate&&!CLOSED?' Delivery '+say(shipping(MIN))+' for '+MIN+' pieces.':'')};
+const label=()=>{if(line)line.textContent=name+': '+(!settled?'loading prices.':rate?'estimated prices in '+ccy+'.':'local prices are not available right now.')+(rate&&!CLOSED?' Delivery from '+say(shipping(TIERS[0],MIN))+' for '+MIN+' pieces.':'')};
 
 /* Exchange rates */
 const fresh=r=>r?.base_code==='PKR'&&r.rates?.PKR===1&&Math.abs(Date.now()/1000-r.time_last_update_unix)<172800;
