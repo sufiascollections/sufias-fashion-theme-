@@ -112,8 +112,8 @@ const PROFIT=1,HANDLING=150+200,TIERS=[
 const AREAS={NA:'US CA MX UM',EU:'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK',ME:'AE BH EG IL IQ JO KW LB OM PS QA SA TR YE',AP:'AF AU BD BN BT CC CK CN CX FJ HK ID IO JP KG KH KI KR KZ LA LK MM MN MO MV MY NC NF NP NR NU NZ PF PG PH PN SB SG TH TJ TK TL TM TO TV TW UZ VN VU WF WS'};
 const AREA_NAMES={NA:'North America',EU:'Europe',ME:'Middle East',AP:'Asia-Pacific',RW:'Rest of world'};
 const area=Object.keys(AREAS).find(k=>AREAS[k].split(' ').includes(code))||'RW';
-/* 12 pieces weigh 8.5 kg and 18 weigh 13 kg. Larger orders weigh the same per piece as 18. Rounded to 0.1 kg. */
-const weight=n=>Math.round((n>=18?n*13/18:n<=12?n*8.5/12:8.5+(n-12)*.75)*10)/10;
+/* The owner's weight rule: 0.84 kg per piece plus 1 kg once per order, so 18 pieces are 16.12 kg. */
+const weight=n=>n>0?Math.round(n*84+100)/100:0;
 const rupees=c=>c.pkr+c.kg*PROFIT/usd;
 const charge=(t,n)=>n>0?{pkr:t[area][0]+Math.max(0,weight(n)-1)*t[area][1]+HANDLING,kg:weight(n)}:{pkr:0,kg:0};
 const shipping=(t,n)=>[[charge(t,n),1]];
