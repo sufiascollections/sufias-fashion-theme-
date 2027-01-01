@@ -103,9 +103,9 @@ function convert(host){
 const repaint=()=>document.querySelectorAll('.sf-price').forEach(el=>{const list=parts.get(el);if(list)el.textContent=say(list)});
 
 /* Delivery abroad: the owner's rates in Pakistan rupees by weight: [first kg, each further kg], plus handling once per order. No markup on it. */
-/* On top: the owner's profit of 1 US dollar per kg. HANDLING is the courier's 150 plus the owner's 200 per order for daily rate changes. */
+/* PROFIT is US dollars per kg on top. It was 1; the owner took it off on 1 January 2027. HANDLING is the courier's 150 plus the owner's 200 per order for daily rate changes. */
 let usd=0;
-const PROFIT=1,HANDLING=150+200,TIERS=[
+const PROFIT=0,HANDLING=150+200,TIERS=[
  {id:'economy',title:'Economy',hint:'Lowest cost, slower',NA:[1602,801],EU:[1773,858],ME:[2746,1373],AP:[2402,1201],RW:[2746,1373]},
  {id:'standard',title:'Standard',hint:'Balanced cost and speed',NA:[2220,1110],EU:[2458,1190],ME:[3806,1903],AP:[3331,1665],RW:[3806,1903]},
  {id:'express',title:'Express',hint:'Fastest, highest cost',NA:[3900,1950],EU:[4030,1950],ME:[6240,3120],AP:[5460,2730],RW:[6240,3120]}];
@@ -114,7 +114,7 @@ const AREA_NAMES={NA:'North America',EU:'Europe',ME:'Middle East',AP:'Asia-Pacif
 const area=Object.keys(AREAS).find(k=>AREAS[k].split(' ').includes(code))||'RW';
 /* The owner's weight rule: 0.84 kg per piece plus 1 kg once per order, so 18 pieces are 16.12 kg. */
 const weight=n=>n>0?Math.round(n*84+100)/100:0;
-const rupees=c=>c.pkr+c.kg*PROFIT/usd;
+const rupees=c=>c.pkr+(c.kg*PROFIT+(c.usd||0))/usd;
 const charge=(t,n)=>n>0?{pkr:t[area][0]+Math.max(0,weight(n)-1)*t[area][1]+HANDLING,kg:weight(n)}:{pkr:0,kg:0};
 const shipping=(t,n)=>[[charge(t,n),1]];
 let tier=TIERS[0];
@@ -275,10 +275,10 @@ function cartPage(){
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  /* Buyer coupon: one fixed US dollar price for every piece, whatever the design. Delivery is added as usual. Only the code's SHA-256 is kept here. */
- const COUPONS=[{hash:'e953157fddcef0dd1454d0b5e322e261287018f52a0f41d306f058570d3132eb',usd:16,country:'US',until:'2027-02-01T00:00:00+05:00'}],COUPON='sf.coupon.1';
+ const COUPONS=[{hash:'e953157fddcef0dd1454d0b5e322e261287018f52a0f41d306f058570d3132eb',usd:16,min:12,country:'US',until:'2027-02-01T00:00:00+05:00'}],COUPON='sf.coupon.1';
  const offers=COUPONS.filter(c=>c.country===code&&Date.now()<Date.parse(c.until));
  let coupon=null;
- const unit=x=>coupon?{pkr:0,kg:coupon.usd/PROFIT}:x.cents;
+ const unit=x=>coupon?{pkr:0,kg:0,usd:coupon.usd}:x.cents;
  async function findCoupon(text){
   const typed=String(text||'').trim().toUpperCase();if(!typed||!offers.length)return null;
   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(typed)))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -294,7 +294,7 @@ function cartPage(){
   };
   const use=async()=>{
    const found=await findCoupon(input.value).catch(()=>null);
-   set(found,found?'Coupon '+found.code+' applied: USD '+found.usd+' per suit, delivery extra.':input.value.trim()?'This coupon code is not valid.':'Enter your coupon code.')
+   set(found,found?'Coupon '+found.code+' applied: USD '+found.usd+' per suit, minimum '+(found.min||MIN)+' pieces, delivery extra.':input.value.trim()?'This coupon code is not valid.':'Enter your coupon code.')
   };
   apply.onclick=use;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();use()}};
   drop.onclick=()=>{input.value='';set(null,'Coupon removed.')};
@@ -304,7 +304,8 @@ function cartPage(){
  }
  function facts(){
   const every=order(),list=good(),n=pieces(list),sum=list.map(x=>[unit(x),x.qty]),ship=shipping(tier,n),grand=[...sum,...ship];
-  const problem=CLOSED?NO_DELIVERY:!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<MIN?'Minimum '+MIN+' pieces per order, no bargaining. Add '+(MIN-n)+' more.':'';
+  const least=coupon?.min||MIN;
+  const problem=CLOSED?NO_DELIVERY:!rate?'Prices are not available right now. Please try again soon.':every.length>list.length?'Please remove the sold out items.':n<least?'Minimum '+least+' pieces per order, no bargaining. Add '+(least-n)+' more.':'';
   all('[data-sf-count]').forEach(el=>{el.textContent=n});for(const [sel,v] of [['sum',sum],['ship',ship],['grand',grand]])all('[data-sf-'+sel+']').forEach(el=>el.replaceChildren(priceNode(v)));
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
   mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[unit(x),x.qty]]));return li}));
