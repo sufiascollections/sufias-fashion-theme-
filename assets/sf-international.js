@@ -165,8 +165,8 @@ function cut(el){
 function abroad(){
  const texts=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(texts.nextNode()){
-  const n=texts.currentNode;if(!/\b12\b/.test(n.data)||n.parentElement.closest(SKIP))continue;
-  const now=n.data.replace(/12 piece price/gi,'Wholesale price').replace(/12([- ])piece minimum/gi,MIN+'$1piece minimum').replace(/order packages of 12, 24 or 40 pieces/gi,'Order '+MIN+' pieces or more').replace(/orders of 12 to 25 pieces/gi,'Orders of '+MIN+' to 25 pieces').replace(/\b12 pieces\b/g,MIN+' pieces').replace(/(make up the|minimum of|mixed lots of) 12\b/g,'$1 '+MIN);
+  const n=texts.currentNode;if(!/\b(?:12|3)\b/.test(n.data)||n.parentElement.closest(SKIP))continue;
+  const now=n.data.replace(/12 piece price/gi,'Wholesale price').replace(/12([- ])piece minimum/gi,MIN+'$1piece minimum').replace(/order packages of (?:3, 6, )?12, 24 or 40 pieces/gi,'Order '+MIN+' pieces or more').replace(/orders of (?:12|3) to 25 pieces/gi,'Orders of '+MIN+' to 25 pieces').replace(/\b12 pieces\b/g,MIN+' pieces').replace(/(make up the|minimum of|mixed lots of) 12\b/g,'$1 '+MIN);
   if(now!==n.data)n.data=now
  }
  const least='Minimum '+MIN+' pieces per order. You can mix designs and colours.';
@@ -174,14 +174,14 @@ function abroad(){
  document.querySelectorAll('.product__moq').forEach(el=>{el.textContent=least});
  for(const el of document.querySelectorAll('.collection__count'))el.textContent=el.textContent.replace(/Order (?:from )?1 sample[^·]*/,'Minimum '+MIN+' pieces per order');
  for(const el of document.querySelectorAll('main summary'))if(/order only a sample|bigger orders get a better price/i.test(el.textContent))el.closest('details').remove();
- for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length&&el.textContent.trim()==='12+')el.textContent=MIN+'+';
+ for(const el of document.querySelectorAll('.hero__stats *'))if(!el.children.length&&/^(?:12|3)\+$/.test(el.textContent.trim()))el.textContent=MIN+'+';
  for(const el of document.querySelectorAll('main :is(p,li,h2,h3,h4)')){
   if(el.closest('.packs,form'))continue;
   if(/^\s*Order 1 sample, or \d+ pieces or more\s*$/.test(el.textContent)){el.textContent='Reach '+MIN+' pieces or more';continue}
   if(!/1 sample|\bpackages?\b/i.test(el.textContent))continue;
   if(/^(?:No\. |Yes, \d+ pieces\. )?(?:You can order|Order|Choose) (?:from )?1 sample/.test(el.textContent.trim())||/price per suit depends on the package|bigger packages cost less per suit\. see/i.test(el.textContent)){el.textContent=least;continue}
   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/with an? \d+ piece minimum, or 1 sample piece/g,'from '+MIN+' pieces').replace(/1 sample piece, or (?:take )?\d+(?:, 24 or 40)? pieces(?: or more)?/g,MIN+' pieces or more').replace(/choose your package and set/g,'set').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
+  while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(/with an? \d+ piece minimum, or 1 sample piece/g,'from '+MIN+' pieces').replace(/1 sample piece, or (?:take )?\d+(?:[, 0-9]+ or 40)? pieces(?: or more)?/g,MIN+' pieces or more').replace(/choose your package and set/g,'set').replace(/ in the 12 piece package/g,'').replace(/, and bigger packages cost less per suit/g,'').replace(/ Bigger packages cost less: see[^.]*/g,'')}
  }
 }
 function reword(){

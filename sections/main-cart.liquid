@@ -9,7 +9,7 @@
       assign pack_pieces = item.sku | split: '-' | last | times: item.quantity
       assign suit_count = suit_count | plus: pack_pieces
       assign pack_unit = item.sku | split: "-" | last | plus: 0
-      if pack_unit > 1 and pack_unit < settings.moq_order
+      if settings.small_packs != true and pack_unit > 1 and pack_unit < settings.moq_order
         assign small_pack = true
       endif
       continue

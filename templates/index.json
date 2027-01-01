@@ -29,7 +29,7 @@
         "s4": {
           "type": "stat",
           "settings": {
-            "value": "12+",
+            "value": "3+",
             "label": "pieces per order"
           }
         },
@@ -228,15 +228,15 @@
         "h2": {
           "type": "step",
           "settings": {
-            "title": "Order 1 sample, or 12 pieces or more",
-            "text": "<p>Choose 1 sample, or a package of 12, 24 or 40 pieces. For more than 40, add another package.</p>"
+            "title": "Order 1 sample, or 3 pieces or more",
+            "text": "<p>Choose 1 sample, or a package of 3, 6, 12, 24 or 40 pieces. For more than 40, add another package.</p>"
           }
         },
         "h3": {
           "type": "step",
           "settings": {
             "title": "Checkout or WhatsApp",
-            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. You can also send your list on WhatsApp and we confirm stock first.</p>"
+            "text": "<p>Cash on delivery for 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. You can also send your list on WhatsApp and we confirm stock first.</p>"
           }
         },
         "h4": {
@@ -279,7 +279,7 @@
       "type": "cta-banner",
       "settings": {
         "heading": "Buying suits in bulk for your shop?",
-        "text": "<p>Order packages of 12, 24 or 40 pieces straight from our Lahore workshop. The more you take, the less each suit costs.</p>",
+        "text": "<p>Order packages of 3, 6, 12, 24 or 40 pieces straight from our Lahore workshop. The more you take, the less each suit costs.</p>",
         "btn_label": "See bulk prices",
         "btn_link": "/pages/wholesale",
         "show_wa": true,
@@ -293,14 +293,14 @@
           "type": "qa",
           "settings": {
             "question": "What is the minimum wholesale order?",
-            "answer": "<p>You can order 1 sample piece, or 12 pieces or more. The packages are 12, 24 and 40 pieces, in any colours of a design. For more designs, or more than 40 pieces, add another package to the same order.</p>"
+            "answer": "<p>You can order 1 sample piece, or 3 pieces or more. The packages are 3, 6, 12, 24 and 40 pieces, in any colours of a design. For more designs, or more than 40 pieces, add another package to the same order.</p>"
           }
         },
         "q2": {
           "type": "qa",
           "settings": {
             "question": "How do I pay?",
-            "answer": "<p>Cash on delivery is available on orders of 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery.</p>"
+            "answer": "<p>Cash on delivery is available on orders of 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery.</p>"
           }
         },
         "q3": {
@@ -356,7 +356,7 @@
       "type": "rich-text",
       "settings": {
         "heading": "Wholesale ladies suits manufacturer in Lahore",
-        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops, wholesalers and distributors across Pakistan buy from us at factory prices, with a 12 piece minimum, or 1 sample piece, shipped across Pakistan. Orders of 12 to 25 pieces can be cash on delivery.</p>"
+        "text": "<p>Sufias Fashion designs, embroiders and stitches 3-piece ladies suits and abayas in Kot Lakhpat, Lahore. Boutiques, shops, wholesalers and distributors across Pakistan buy from us at factory prices, with a 3 piece minimum, or 1 sample piece, shipped across Pakistan. Orders of 3 to 25 pieces can be cash on delivery.</p>"
       }
     },
     "outfits": {

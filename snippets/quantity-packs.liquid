@@ -24,7 +24,17 @@
         assign pct = 0
         assign mode = 'wa'
         assign cents = 0
-        if qty == 0 or qty > 1 and qty < settings.moq_order
+        assign small = false
+        if qty > 1 and qty < settings.moq_order
+          assign small = true
+        endif
+        if qty == 0
+          continue
+        endif
+        if small and settings.small_packs != true
+          continue
+        endif
+        if small and priced == false
           continue
         endif
         if priced

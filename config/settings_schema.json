@@ -259,6 +259,13 @@
         "info": "Its variants are the package buttons on every product page. SKU PKG-12 means 12 pieces, price is for the whole package. Change package prices on that product."
       },
       {
+        "type": "checkbox",
+        "id": "small_packs",
+        "label": "Sell packages below the minimum (3 and 6 pieces)",
+        "default": false,
+        "info": "Shows and accepts the smaller packages of the package product. Loose suits still need the minimum pieces per order."
+      },
+      {
         "type": "number",
         "id": "pack_max",
         "label": "No package prices on products from Rs",
@@ -344,7 +351,7 @@
         "type": "text",
         "id": "shipping_note",
         "label": "Shipping note",
-        "default": "Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Free delivery in Lahore. Other cities by PostEx, charged by weight at checkout."
+        "default": "Cash on delivery for 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Free delivery in Lahore. Other cities by PostEx, charged by weight at checkout."
       },
       {
         "type": "text",

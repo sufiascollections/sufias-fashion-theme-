@@ -38,14 +38,14 @@
           "type": "step",
           "settings": {
             "title": "Enter quantities",
-            "text": "<p>Order 1 sample piece, or 12 pieces or more. Packages are 12, 24 or 40 pieces of a design, in any colours.</p>"
+            "text": "<p>Order 1 sample piece, or 3 pieces or more. Packages are 3, 6, 12, 24 or 40 pieces of a design, in any colours.</p>"
           }
         },
         "h3": {
           "type": "step",
           "settings": {
             "title": "Checkout or WhatsApp",
-            "text": "<p>Cash on delivery for 12 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Prefer WhatsApp? Send your list from the cart.</p>"
+            "text": "<p>Cash on delivery for 3 to 25 pieces. Above 25 pieces, pay either the full amount or 30% in advance by bank transfer. With 30%, the rest is paid on delivery. Prefer WhatsApp? Send your list from the cart.</p>"
           }
         },
         "h4": {
@@ -71,7 +71,7 @@
           "type": "qa",
           "settings": {
             "question": "Is there a minimum per design?",
-            "answer": "<p>Yes, 12 pieces. You can order 1 sample piece, or 12 pieces or more. For more designs, add a package of each to the same order.</p>"
+            "answer": "<p>Yes, 3 pieces. You can order 1 sample piece, or 3 pieces or more. For more designs, add a package of each to the same order.</p>"
           }
         },
         "q2": {
