@@ -80,6 +80,11 @@
 {%- endif -%}
 {%- when 'head' -%}
 {%- case page.handle -%}
+{%- when 'contact' -%}
+<h1>Contact Sufias</h1><div class="rte"><p>Questions about designs, prices or an international order? We are happy to help.</p>
+<p>WhatsApp and phone: <a href="https://wa.me/{{ settings.whatsapp }}">{{ settings.phone }}</a><br>Email: <a href="mailto:{{ settings.email }}">{{ settings.email }}</a><br>Hours: Monday to Saturday, 10:00 AM to 8:00 PM, Pakistan time (UTC+5)</p>
+<p>Sufias Fashion, {{ settings.street }}, {{ settings.city }}, Pakistan.</p>
+<p>For order support, send your order reference in the message. Minimum order, delivery and payment are explained in the <a href="{{ g }}/pages/faq">questions and answers</a>.</p></div>
 {%- when 'faq' -%}
 <h1>International Orders: Questions and Answers</h1><div class="rte"><p>Minimum order, delivery, payment and exchange for customers outside Pakistan. Still have a question? WhatsApp us on <a href="https://wa.me/{{ settings.whatsapp }}">{{ settings.phone }}</a>.</p></div>
 {%- when 'wholesale' -%}
