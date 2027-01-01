@@ -10,7 +10,7 @@
 {%- when 'announce' -%}
 <div class="announcement" role="region" aria-label="{{ 'general.announcement' | t }}">
   <div class="container announcement__inner">
-    <div class="announcement__slides announcement__slides--auto"><p>International orders from 18 pieces, any mix of designs and colours. Economy, Standard or Express delivery.</p><p>Prices are fixed as listed and shown in your currency.</p></div>
+    <div class="announcement__slides announcement__slides--auto"><p>International orders from 18 pieces, any mix of designs and colours. Delivery is charged by weight.</p><p>Prices are fixed as listed and shown in your currency.</p></div>
     <p class="announcement__secondary">WhatsApp {{ settings.phone }}</p>
   </div>
 </div>
@@ -21,7 +21,7 @@
   <div class="container trust__grid">
     <div class="trust__item">{% render 'icon', name: 'factory' %}<div><p class="trust__title">Made in our own workshop</p><p class="trust__text">24-head embroidery machine in Lahore</p></div></div>
     <div class="trust__item">{% render 'icon', name: 'tag' %}<div><p class="trust__title">Wholesale prices</p><p class="trust__text">Shown in your currency</p></div></div>
-    <div class="trust__item">{% render 'icon', name: 'truck' %}<div><p class="trust__title">International delivery</p><p class="trust__text">Economy, Standard or Express</p></div></div>
+    <div class="trust__item">{% render 'icon', name: 'truck' %}<div><p class="trust__title">International delivery</p><p class="trust__text">Charged by weight</p></div></div>
     <div class="trust__item">{% render 'icon', name: 'return' %}<div><p class="trust__title">Exchange available</p><p class="trust__text">Message us on WhatsApp</p></div></div>
   </div>
 </section>
@@ -33,7 +33,7 @@
     <ol class="steps">
       <li class="step"><span class="step__num">1</span><h3 class="step__title">Pick designs and colours</h3><div class="step__text"><p>Open any design, set the colours and quantities, and add them to your cart.</p></div></li>
       <li class="step"><span class="step__num">2</span><h3 class="step__title">Reach 18 pieces</h3><div class="step__text"><p>18 pieces is the minimum for international orders. Mix suits, abayas, fabrics and colours as you like.</p></div></li>
-      <li class="step"><span class="step__num">3</span><h3 class="step__title">Choose your delivery</h3><div class="step__text"><p>Compare Economy, Standard and Express in the cart. The charge goes by weight and shows in your currency before you send the order.</p></div></li>
+      <li class="step"><span class="step__num">3</span><h3 class="step__title">Check your delivery charge</h3><div class="step__text"><p>The cart shows the delivery charge in your currency before you send the order. It goes by the weight of your order.</p></div></li>
       <li class="step"><span class="step__num">4</span><h3 class="step__title">Confirm and receive</h3><div class="step__text"><p>We contact you to confirm the order and payment: 40% in advance or cash on delivery. Delivery takes 20 to 25 days.</p></div></li>
     </ol>
   </div>
@@ -90,7 +90,7 @@
 {%- when 'wholesale' -%}
 <p class="eyebrow">International wholesale</p><h1>Buy Pakistani Suits Wholesale from Abroad</h1><div class="rte"><p>Embroidered Pakistani suits and abayas straight from the maker in Lahore. The international minimum is 18 pieces, in any mix of designs and colours, and prices show in your currency.</p></div><p><a class="btn" href="{{ g }}/collections/all">Start an order</a></p>
 {%- when 'wholesale-embroidered-suits-pakistan' -%}
-<h1>Pakistani Embroidered Suits Wholesale</h1><div class="rte"><p>Winter cotton, chikankari, silk and chiffon 3 piece suits, embroidered in our own Lahore workshop. International orders start from 18 pieces, with Economy, Standard or Express delivery.</p></div><p><a class="btn" href="{{ g }}/collections/all">Shop embroidered suits</a></p>
+<h1>Pakistani Embroidered Suits Wholesale</h1><div class="rte"><p>Winter cotton, chikankari, silk and chiffon 3 piece suits, embroidered in our own Lahore workshop. International orders start from 18 pieces. Delivery is charged by weight.</p></div><p><a class="btn" href="{{ g }}/collections/all">Shop embroidered suits</a></p>
 {%- endcase -%}
 {%- when 'copy' -%}
 {%- if page.handle == 'wholesale-embroidered-suits-pakistan' -%}
@@ -119,7 +119,7 @@
 <h1>About Sufias</h1><div class="rte">
 <p>Sufias is a women's clothing brand from Lahore, Pakistan. We started in 2009. We make embroidered 3 piece suits and abayas in our own workshop in Kot Lakhpat, and sell them wholesale in Pakistan and abroad.</p>
 <h2>How we work with international customers</h2>
-<p>You see every design with its price in your currency, pick the colours you want, and order on the website from 18 pieces. Delivery is charged by weight, with Economy, Standard and Express options, to all countries except India. No account is needed.</p>
+<p>You see every design with its price in your currency, pick the colours you want, and order on the website from 18 pieces. Delivery is charged by weight, to all countries except India. No account is needed.</p>
 <h2>Made in our own workshop</h2>
 <p>From embroidery to the final press, our suits are made in Lahore. Every suit carries the Sufias label.</p>
 <h2>Visit or contact us</h2>
@@ -130,7 +130,7 @@
 {%- when 'article' -%}
 <aside class="article__cta">
     <p class="h4">Order Pakistani suits from abroad</p>
-    <p>International orders start from 18 pieces, in any mix of designs and colours. Choose Economy, Standard or Express delivery in the cart.</p>
+    <p>International orders start from 18 pieces, in any mix of designs and colours. The cart shows the delivery charge before you order.</p>
     <a class="btn" href="{{ g }}/collections/all">Shop all designs</a>
   </aside>
 {%- endcase -%}
