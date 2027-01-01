@@ -113,7 +113,8 @@ const AREAS={NA:'US CA MX UM',EU:'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES F
 const AREA_NAMES={NA:'North America',EU:'Europe',ME:'Middle East',AP:'Asia-Pacific',RW:'Rest of world'};
 const area=Object.keys(AREAS).find(k=>AREAS[k].split(' ').includes(code))||'RW';
 /* The owner's weight rule: 0.84 kg per piece plus 1 kg once per order, so 12 pieces are 11.08 kg. */
-const weight=n=>n>0?Math.round(n*84+100)/100:0;
+let minShipKg=0;
+const weight=n=>n>0?Math.max(minShipKg,Math.round(n*84+100)/100):0;
 const rupees=c=>c.pkr+(c.kg*PROFIT+(c.usd||0))/usd;
 const charge=(t,n)=>n>0?{pkr:t[area][0]+Math.max(0,weight(n)-1)*t[area][1]+HANDLING,kg:weight(n)}:{pkr:0,kg:0};
 const shipping=(t,n)=>[[charge(t,n),1]];
@@ -136,7 +137,7 @@ function chooser(host,key,changed){
  table.append(top,row('First kg',t=>priceNode([[{pkr:t[area][0],kg:1},1]])),row('Each additional kg',t=>priceNode([[{pkr:t[area][1],kg:1},1]])),row('Handling per order',()=>priceNode([[{pkr:HANDLING,kg:0},1]])));
  more.append(sum,table);box.append(head,note,grid,more);host.replaceChildren(box);
  return n=>{
-  note.textContent=AREA_NAMES[area]+' rates for '+n+(n===1?' piece, ':' pieces, ')+weight(n)+' kg.';
+  note.textContent=AREA_NAMES[area]+' rates for '+n+(n===1?' piece, ':' pieces, ')+(minShipKg?"billable weight (13 kg minimum) ":"")+weight(n)+' kg.';
   for(const c of cards){c.input.checked=c.t===tier;c.price.replaceChildren(priceNode(shipping(c.t,n)))}
  }
 }
@@ -275,7 +276,7 @@ function cartPage(){
  let checking=true;
  const good=()=>order().filter(x=>!gone.has(x.id));
  /* Buyer coupon: one fixed US dollar price for every piece, whatever the design. Delivery is added as usual. Only the code's SHA-256 is kept here. */
- const COUPONS=[{hash:'e953157fddcef0dd1454d0b5e322e261287018f52a0f41d306f058570d3132eb',usd:16,min:12,country:'US',until:'2027-02-01T00:00:00+05:00'}],COUPON='sf.coupon.1';
+ const COUPONS=[{hash:'e953157fddcef0dd1454d0b5e322e261287018f52a0f41d306f058570d3132eb',usd:16,min:12,minShipKg:13,country:'US',until:'2027-02-01T00:00:00+05:00'}],COUPON='sf.coupon.1';
  const offers=COUPONS.filter(c=>c.country===code&&Date.now()<Date.parse(c.until));
  let coupon=null;
  const unit=x=>coupon?{pkr:0,kg:0,usd:coupon.usd}:x.cents;
@@ -288,7 +289,7 @@ function cartPage(){
   const host=$('[data-sf-coupon]',box);if(!host||!offers.length)return;
   const input=$('input',host),apply=$('[data-sf-coupon-apply]',host),drop=$('[data-sf-coupon-remove]',host),note=$('[data-sf-coupon-note]',host);
   const set=(found,text)=>{
-   coupon=found;note.textContent=text;drop.hidden=!found;
+   coupon=found;minShipKg=found?.minShipKg??0;note.textContent=text;drop.hidden=!found;
    try{if(found)localStorage.setItem(COUPON,found.code);else localStorage.removeItem(COUPON)}catch{}
    paintOrder()
   };
@@ -310,7 +311,7 @@ function cartPage(){
   all('[data-sf-problem]').forEach(el=>{el.textContent=problem});next?.setAttribute('aria-disabled',String(!!problem));
   mini?.replaceChildren(...list.map(x=>{const li=make('li'),t=make('span',x.qty+' × '+x.title);if(/^https:\/\//.test(x.photo)){const img=make('img');img.src=x.photo;img.alt='';li.append(img)}li.append(t,priceNode([[unit(x),x.qty]]));return li}));
   all('[data-sf-tier]').forEach(el=>{el.textContent=tier.title});rates3.forEach(update=>update(n));
-  const via=tier.title+', '+AREA_NAMES[area]+', '+weight(n)+' kg: '+say(ship)+' (PKR '+Math.round(rate?rupees(charge(tier,n)):0).toLocaleString('en')+')';$('[data-sf-delivery]',box).value=via;
+  const via=tier.title+', '+AREA_NAMES[area]+', '+(minShipKg?"billable weight ":"")+weight(n)+' kg: '+say(ship)+' (PKR '+Math.round(rate?rupees(charge(tier,n)):0).toLocaleString('en')+')';$('[data-sf-delivery]',box).value=via;
   blocked=!!problem;step();send.disabled=!!problem||checking||sending;
   $('[data-sf-ref]',box).value=ref;$('[data-sf-pieces]',box).value=n;$('[data-sf-total]',box).value=say(grand)+' (delivery included)';
   $('[data-sf-rate]',box).value='1 PKR = '+rate+' '+ccy+(coupon?'; coupon '+coupon.code+': USD '+coupon.usd+' per piece':'; prices are Pakistan price x '+MARKUP);
