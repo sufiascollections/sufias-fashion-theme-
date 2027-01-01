@@ -38,7 +38,7 @@ css.textContent=`
 .sf-done__tick{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#e8f3ea;color:var(--success)}.sf-done__tick svg{width:36px;height:36px}
 .sf-done__ref{padding:.8rem 1.4rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:1.15rem}
 [data-sf-order] [hidden]{display:none!important}
-.sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a{text-decoration:underline}
+.sf-added{margin:.5rem 0 0;font-weight:600}.sf-added a:not(.btn){text-decoration:underline}.sf-added .btn{margin-top:.5rem}
 .sf-price{white-space:nowrap}
 .sf-ship{margin:0;padding:0;border:0;min-width:0}.sf-ship legend{padding:0;font-weight:600;font-size:1.15rem}
 .sf-ship__note{margin:.25rem 0 1rem;color:var(--muted);font-size:.9rem}[data-sf-step=cart] .sf-ship{margin-top:1.75rem}
@@ -247,8 +247,8 @@ function addFrom(form){
  let note=$('.sf-added',form);
  if(!note){note=make('p','','sf-added');note.setAttribute('role','status');($('.order-grid__actions',form)||$('.quick-order__bar',form)).append(note)}
  if(!ok){note.textContent='Your browser blocked saving the order. Please allow site storage and try again.';return}
- const go=make('a','Review and place order');go.href='/cart';
- note.replaceChildren(pieces(list)+' pieces in your order. ',go)
+ const go=make('a','View cart and checkout','btn btn--block');go.href='/cart';
+ note.replaceChildren(pieces(list)+' pieces in your cart.',go)
 }
 let paintOrder=()=>{};
 /* After sending: the order number and what was ordered, kept for this tab only. */
