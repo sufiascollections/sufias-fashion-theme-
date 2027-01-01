@@ -17,7 +17,7 @@
     <nav class="header__nav" id="MobileNav" aria-label="{{ 'general.main_menu' | t }}">
       <button class="header__close" type="button" data-nav-toggle><span class="visually-hidden">{{ 'general.close' | t }}</span>{% render 'icon', name: 'close' %}</button>
       <ul class="nav">
-        {%- for link in section.settings.menu.links -%}{%- if routes.root_url contains 'en-global' and link.url contains 'private-label' -%}{%- continue -%}{%- endif -%}
+        {%- for link in section.settings.menu.links -%}{%- if routes.root_url contains 'en-global' and link.title contains 'rivate label' -%}{%- continue -%}{%- endif -%}
           <li class="nav__item{% if link.links.size > 0 %} nav__item--parent{% endif %}">
             {%- if link.links.size > 0 -%}
               <details class="nav__dropdown">
