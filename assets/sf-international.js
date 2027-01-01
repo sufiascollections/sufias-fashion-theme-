@@ -112,7 +112,7 @@ const PROFIT=0,HANDLING=150+200,TIERS=[
 const AREAS={NA:'US CA MX UM',EU:'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK',ME:'AE BH EG IL IQ JO KW LB OM PS QA SA TR YE',AP:'AF AU BD BN BT CC CK CN CX FJ HK ID IO JP KG KH KI KR KZ LA LK MM MN MO MV MY NC NF NP NR NU NZ PF PG PH PN SB SG TH TJ TK TL TM TO TV TW UZ VN VU WF WS'};
 const AREA_NAMES={NA:'North America',EU:'Europe',ME:'Middle East',AP:'Asia-Pacific',RW:'Rest of world'};
 const area=Object.keys(AREAS).find(k=>AREAS[k].split(' ').includes(code))||'RW';
-/* The owner's weight rule: 0.84 kg per piece plus 1 kg once per order, so 18 pieces are 16.12 kg. */
+/* The owner's weight rule: 0.84 kg per piece plus 1 kg once per order, so 12 pieces are 11.08 kg. */
 const weight=n=>n>0?Math.round(n*84+100)/100:0;
 const rupees=c=>c.pkr+(c.kg*PROFIT+(c.usd||0))/usd;
 const charge=(t,n)=>n>0?{pkr:t[area][0]+Math.max(0,weight(n)-1)*t[area][1]+HANDLING,kg:weight(n)}:{pkr:0,kg:0};
@@ -210,7 +210,7 @@ function reword(){
 
 /* Orders: kept in this browser at the Pakistan base price and shown at the international price. They never enter Shopify's own cart, whose
    checkout would charge the Pakistan price. The cart page sends the order with the buyer's details to the store email. */
-const ORDER='sf.order.1',MIN=18,CLOSED=code==='IN',NO_DELIVERY='Sorry, we do not deliver to India.';
+const ORDER='sf.order.1',MIN=12,CLOSED=code==='IN',NO_DELIVERY='Sorry, we do not deliver to India.';
 const $=(sel,host=document)=>host.querySelector(sel);
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
 function order(){

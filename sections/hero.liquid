@@ -56,7 +56,7 @@
     {%- else -%}
       <h2 class="hero__title">{% if eg %}Pakistani suits wholesale, embroidered in our own Lahore workshop{% else %}{{ section.settings.heading }}{% endif %}</h2>
     {%- endif -%}
-    {%- if section.settings.text != blank -%}<div class="hero__text">{% if eg %}<p>Order online from outside Pakistan. 18 pieces or more, in any mix of designs and colours, with Economy, Standard or Express delivery.</p>{% else %}{{ section.settings.text }}{% endif %}</div>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="hero__text">{% if eg %}<p>Order online from outside Pakistan. 12 pieces or more, in any mix of designs and colours, with Economy, Standard or Express delivery.</p>{% else %}{{ section.settings.text }}{% endif %}</div>{%- endif -%}
     <div class="hero__actions">
       {%- if section.settings.btn1_label != blank -%}<a class="btn" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
       {%- if section.settings.btn2_label != blank -%}<a class="btn btn--outline" href="{{ section.settings.btn2_link | default: '/pages/wholesale' }}">{% if eg %}How to order{% else %}{{ section.settings.btn2_label }}{% endif %}</a>{%- endif -%}
@@ -64,7 +64,7 @@
     {%- if stats.size > 0 -%}
       <ul class="hero__stats">
         {%- for block in stats -%}
-          <li {{ block.shopify_attributes }}><strong>{% if eg and block.settings.value == '12+' %}18+{% else %}{{ block.settings.value }}{% endif %}</strong><span>{{ block.settings.label }}</span></li>
+          <li {{ block.shopify_attributes }}><strong>{% if eg and block.settings.value == '12+' %}12+{% else %}{{ block.settings.value }}{% endif %}</strong><span>{{ block.settings.label }}</span></li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
